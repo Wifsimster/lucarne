@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><linearGradient id="glow" gradientUnits="userSpaceOnUse" x1="139.2" y1="59.6" x2="139.2" y2="98.0"><stop offset="0" stop-color="#F8D2BF"/><stop offset="1" stop-color="#EFAA90"/></linearGradient>
+<filter id="ks29" x="-40%" y="-60%" width="180%" height="260%"><feGaussianBlur stdDeviation="10.0"/></filter>
+<clipPath id="c30"><rect x="874.0" y="464.0" width="180.0" height="270.0" rx="12"/></clipPath>
+<linearGradient id="g31" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3A55"/><stop offset="1" stop-color="#C98A6B"/></linearGradient>
+<clipPath id="c32"><rect x="1078.0" y="464.0" width="180.0" height="270.0" rx="12"/></clipPath>
+<linearGradient id="g33" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3B43"/><stop offset="1" stop-color="#6FA3A0"/></linearGradient>
+<clipPath id="c34"><rect x="1282.0" y="464.0" width="180.0" height="270.0" rx="12"/></clipPath>
+<linearGradient id="g35" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2E4F"/><stop offset="1" stop-color="#B07A8E"/></linearGradient>
+<clipPath id="c36"><rect x="1486.0" y="464.0" width="180.0" height="270.0" rx="12"/></clipPath>
+<linearGradient id="g37" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22303F"/><stop offset="1" stop-color="#7F96AE"/></linearGradient>
+<clipPath id="c38"><rect x="1690.0" y="464.0" width="180.0" height="270.0" rx="12"/></clipPath>
+<linearGradient id="g39" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D3326"/><stop offset="1" stop-color="#C2A272"/></linearGradient></defs><rect width="1920" height="1080" fill="#0D1017"/>
+<path d="M121.37,59.60 L149.26,59.60 A9.14,9.14 0 0 1 158.40,68.74 L158.40,96.63 Q158.40,98.00 157.03,98.00 L154.29,98.00 Q152.91,98.00 152.91,96.63 L152.91,68.74 A3.66,3.66 0 0 0 149.26,65.09 L121.37,65.09 Q120.00,65.09 120.00,63.71 L120.00,60.97 Q120.00,59.60 121.37,59.60 Z M128.92,73.31 Q128.92,71.49 130.51,72.39 L145.83,81.10 Q147.42,82.00 145.83,82.90 L130.51,91.61 Q128.92,92.51 128.92,90.69 Z" fill="url(#glow)"/><path d="M181.5832462173315 65.97627235213204H176.16715268225585V98.0H181.5832462173315ZM193.59837689133425 98.45134112792297C196.73627235213206 98.45134112792297 199.0359628610729 97.07582530949107 200.58341815680882 94.51822558459422V98.0H205.91354195323245V75.30398899587345H200.4759559834938V88.13497248968363C200.4759559834938 92.00361072902338 198.36969738651993 93.70151306740027 195.51120357634113 93.70151306740027C192.60972489683633 93.70151306740027 190.93331499312242 91.96062585969739 190.93331499312242 88.6292984869326V75.30398899587345H185.51722145804678V89.48899587345254C185.51722145804678 95.31344566712517 188.84854883081155 98.45134112792297 193.59837689133425 98.45134112792297ZM219.8844841815681 98.51581843191197C225.62296423658873 98.51581843191197 229.79249656121044 94.8191196698762 230.17936038514443 89.85436726272351H224.82774415405777C224.31192572214582 92.36898211829435 222.7859628610729 94.00240715268225 219.94896148555708 94.00240715268225C216.3812173314993 94.00240715268225 214.27495873452546 91.14391334250344 214.27495873452546 86.67348693259973C214.27495873452546 82.181568088033 216.4027097661623 79.3015818431912 219.94896148555708 79.3015818431912C222.7644704264099 79.3015818431912 224.4623727647868 80.99948418156808 224.87072902338377 83.42812929848694H230.17936038514443C229.70652682255846 78.37740715268225 225.57997936726272 74.78817056396149 219.8844841815681 74.78817056396149C213.24332187070152 74.78817056396149 208.7943878954608 79.66695323246218 208.7943878954608 86.67348693259973C208.7943878954608 93.68002063273728 213.24332187070152 98.51581843191197 219.8844841815681 98.51581843191197ZM239.85181568088032 98.36537138927098C243.5485144429161 98.36537138927098 245.46134112792296 96.81791609353508 246.53596286107287 94.7976272352132H246.6219325997249V98.0H251.95205639614855V82.52544704264099C251.95205639614855 77.79711141678129 248.44878954607975 74.85264786795048 242.53837001375513 74.85264786795048C236.60645804676753 74.85264786795048 232.90975928473176 77.8400962861073 232.6518500687758 82.353507565337H237.87451169188444C238.02495873452543 80.44068088033012 239.7873383768913 79.06516506189821 242.43090784044014 79.06516506189821C245.031492434663 79.06516506189821 246.57894773039888 80.44068088033012 246.57894773039888 82.375V82.546939477304C246.57894773039888 84.0943947730399 245.13895460797798 84.15887207702889 240.92643741403023 84.63170563961485C236.24108665749654 85.12603163686383 232.00707702888582 86.39408528198074 232.00707702888582 91.5522696011004C232.00707702888582 96.08717331499312 235.3384044016506 98.36537138927098 239.85181568088032 98.36537138927098ZM241.18434662998624 94.34628610729024C238.8201788170564 94.34628610729024 237.29421595598347 93.2931568088033 237.29421595598347 91.50928473177441C237.29421595598347 89.44601100412655 239.27151994497936 88.6078060522696 241.5927028885832 88.26392709766162C243.82791609353507 87.92004814305365 245.93417469050894 87.57616918844566 246.60044016506188 87.14632049518569V89.59645804676754C246.60044016506188 92.24002751031637 244.730598349381 94.34628610729024 241.18434662998624 94.34628610729024ZM255.86453920220083 98.0H261.28063273727645V85.14752407152682C261.28063273727645 81.60127235213204 263.27942916093536 79.81740027510315 265.8585213204952 79.81740027510315C266.9331430536451 79.81740027510315 268.00776478679506 79.92486244841815 268.416121045392 79.98933975240715V75.17503438789547C267.98627235213206 75.13204951856946 267.3844841815681 75.08906464924347 266.6537414030261 75.08906464924347C263.7307702888583 75.08906464924347 261.9898830811554 76.46458046767538 261.1516781292985 79.06516506189821H261.0872008253095V75.30398899587345H255.86453920220083ZM276.06828748280606 85.16901650618982C276.06828748280606 81.30037826685006 278.19603851444293 79.60247592847318 281.0330398899588 79.60247592847318C283.9345185694636 79.60247592847318 285.61092847317747 81.34336313617607 285.61092847317747 84.67469050894086V98.0H291.04851444291614V83.8149931224209C291.04851444291614 77.99054332874829 287.69569463548834 74.85264786795048 282.94586657496563 74.85264786795048C279.82946354883086 74.85264786795048 277.52977303989 76.22816368638239 275.9823177441541 78.78576341127922V75.30398899587345H270.65219394773044V98.0H276.06828748280606ZM304.9979642365887 98.51581843191197C310.30659559834936 98.51581843191197 314.5191127922971 95.44240027510317 315.37881017881705 90.99346629986245H310.30659559834936C309.6833149931224 92.92778541953233 307.8564580467675 94.23882393397524 305.12691884456666 94.23882393397524C301.4732049518569 94.23882393397524 299.36694635488305 91.7671939477304 299.23799174690504 88.07049518569464H315.658211829436V86.58751719394773C315.658211829436 79.62396836313617 311.31674002751026 74.78817056396149 304.78303988995873 74.78817056396149C298.4212792297111 74.78817056396149 293.9293603851444 79.77441540577716 293.9293603851444 86.67348693259973C293.9293603851444 93.55106602475928 298.18486244841813 98.51581843191197 304.9979642365887 98.51581843191197ZM299.28097661623104 84.33081155433287C299.64634800550203 81.08545392022009 301.7311141678129 79.0866574965612 304.8690096286107 79.0866574965612C308.0069050894085 79.0866574965612 310.1131636863824 81.08545392022009 310.4570426409903 84.33081155433287Z" fill="#F4F1EC"/>
+<text x="404.9" y="98.0" font-family="Inter" font-size="30" font-weight="500" fill="#B4BAC6" text-anchor="start">Accueil</text>
+<text x="559.6" y="98.0" font-family="Inter" font-size="30" font-weight="500" fill="#B4BAC6" text-anchor="start">Films</text>
+<text x="683.2" y="98.0" font-family="Inter" font-size="30" font-weight="500" fill="#B4BAC6" text-anchor="start">Séries</text>
+<circle cx="833.2" cy="85.6" r="9.6" fill="none" stroke="#F4F1EC" stroke-width="3"/><path d="M839.9,92.4 L848.8,101.2" stroke="#F4F1EC" stroke-width="3" stroke-linecap="round"/>
+<text x="863.2" y="98.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="start">Recherche</text>
+<rect x="821.2" y="114" width="198.4" height="4" rx="2" fill="#EFAA90"/>
+<text x="1800.0" y="98.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="end">Maison</text>
+<rect x="120" y="164" width="674" height="76" rx="20" fill="#171C26" stroke="#2E3646" stroke-width="2"/>
+<circle cx="160.8" cy="201.4" r="10.2" fill="none" stroke="#B4BAC6" stroke-width="3"/><path d="M168.0,208.7 L177.4,218.1" stroke="#B4BAC6" stroke-width="3" stroke-linecap="round"/>
+<text x="204.0" y="213.0" font-family="Inter" font-size="30" font-weight="500" fill="#F4F1EC" text-anchor="start">zqxw</text>
+<rect x="284.9" y="180" width="3" height="44" rx="1.5" fill="#EFAA90"/>
+<rect x="120.0" y="264.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="172.0" y="313.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">A</text>
+<rect x="234.0" y="264.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="286.0" y="313.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">B</text>
+<rect x="348.0" y="264.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="400.0" y="313.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">C</text>
+<rect x="462.0" y="264.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="514.0" y="313.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">D</text>
+<rect x="576.0" y="264.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="628.0" y="313.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">E</text>
+<rect x="690.0" y="264.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="742.0" y="313.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">F</text>
+<rect x="120.0" y="350.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="172.0" y="399.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">G</text>
+<rect x="234.0" y="350.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="286.0" y="399.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">H</text>
+<rect x="348.0" y="350.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="400.0" y="399.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">I</text>
+<rect x="462.0" y="350.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="514.0" y="399.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">J</text>
+<rect x="576.0" y="350.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="628.0" y="399.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">K</text>
+<rect x="690.0" y="350.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="742.0" y="399.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">L</text>
+<rect x="120.0" y="436.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="172.0" y="485.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">M</text>
+<rect x="234.0" y="436.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="286.0" y="485.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">N</text>
+<rect x="348.0" y="436.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="400.0" y="485.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">O</text>
+<rect x="462.0" y="436.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="514.0" y="485.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">P</text>
+<rect x="576.0" y="436.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="628.0" y="485.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">Q</text>
+<rect x="690.0" y="436.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="742.0" y="485.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">R</text>
+<rect x="120.0" y="522.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="172.0" y="571.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">S</text>
+<rect x="234.0" y="522.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="286.0" y="571.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">T</text>
+<rect x="348.0" y="522.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="400.0" y="571.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">U</text>
+<rect x="462.0" y="522.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="514.0" y="571.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">V</text>
+<rect x="690.0" y="522.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="742.0" y="571.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">X</text>
+<rect x="120.0" y="608.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="172.0" y="657.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">Y</text>
+<rect x="234.0" y="608.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="286.0" y="657.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">Z</text>
+<rect x="348.0" y="608.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="400.0" y="657.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">0</text>
+<rect x="462.0" y="608.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="514.0" y="657.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">1</text>
+<rect x="576.0" y="608.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="628.0" y="657.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">2</text>
+<rect x="690.0" y="608.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="742.0" y="657.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">3</text>
+<rect x="120.0" y="694.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="172.0" y="743.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">4</text>
+<rect x="234.0" y="694.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="286.0" y="743.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">5</text>
+<rect x="348.0" y="694.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="400.0" y="743.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">6</text>
+<rect x="462.0" y="694.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="514.0" y="743.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">7</text>
+<rect x="576.0" y="694.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="628.0" y="743.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">8</text>
+<rect x="690.0" y="694.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="742.0" y="743.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">9</text>
+<rect x="120.0" y="780.0" width="218.0" height="76" rx="20" fill="#212836"/>
+<text x="229.0" y="829.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">Espace</text>
+<rect x="348.0" y="780.0" width="218.0" height="76" rx="20" fill="#212836"/>
+<text x="457.0" y="829.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">Supprimer</text>
+<rect x="576.0" y="780.0" width="218.0" height="76" rx="20" fill="#212836"/>
+<text x="685.0" y="829.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">Tout effacer</text>
+<rect x="573.4" y="530.1" width="109.2" height="79.8" rx="21.0" fill="#000" opacity="0.45" filter="url(#ks29)"/>
+<rect x="573.4" y="520.1" width="109.2" height="79.8" rx="21.0" fill="#F4F1EC"/>
+<text x="628.0" y="571.5" font-family="Inter" font-size="31.5" font-weight="600" fill="#0D1017" text-anchor="middle">W</text>
+<text x="874.0" y="236.0" font-family="Inter Display" font-size="48" font-weight="600" fill="#F4F1EC" text-anchor="start">Aucun résultat pour « zqxw »</text>
+<text x="874.0" y="296.0" font-family="Inter" font-size="30" font-weight="400" fill="#B4BAC6" text-anchor="start">Vérifie l’orthographe ou essaie un titre plus court.</text>
+<text x="874.0" y="340.0" font-family="Inter" font-size="30" font-weight="400" fill="#B4BAC6" text-anchor="start">La recherche porte sur les films et les séries du serveur Maison.</text>
+<text x="874.0" y="440.0" font-family="Inter" font-size="36" font-weight="600" fill="#F4F1EC" text-anchor="start">Ajoutés récemment</text>
+<g clip-path="url(#c30)"><rect x="874" y="464" width="180" height="270" fill="url(#g31)"/><circle cx="928.0" cy="577.4" r="23.4" fill="#F3C9A6" opacity="0.9"/><path d="M874,653.0 C919.0,604.4 955.0,631.4 985.6,620.6 S1036.0,599.0 1054,626.0 L1054,734 L874,734 Z" fill="#27324A"/><path d="M874,685.4 C928.0,653.0 973.0,696.2 1054,663.8 L1054,734 L874,734 Z" fill="#1B2436"/></g>
+<text x="888.0" y="714.0" font-family="Inter Display" font-weight="700" font-size="24" fill="#FFFFFF" fill-opacity="0.94">Les Tilleuls</text>
+<g clip-path="url(#c32)"><rect x="1078" y="464" width="180" height="270" fill="url(#g33)"/><circle cx="1200.4" cy="577.4" r="23.4" fill="#E7F0E8" opacity="0.9"/><rect x="1078" y="631.4" width="180" height="102.6" fill="#1D3940"/><rect x="1099.6" y="647.6" width="90.0" height="3.2" fill="#E7F0E8" opacity="0.35"/><rect x="1115.8" y="667.9" width="75.6" height="3.2" fill="#E7F0E8" opacity="0.28"/><rect x="1132.0" y="688.1" width="61.2" height="3.2" fill="#E7F0E8" opacity="0.21"/><rect x="1148.2" y="708.4" width="46.8" height="3.2" fill="#E7F0E8" opacity="0.14"/></g>
+<text x="1092.0" y="714.0" font-family="Inter Display" font-weight="700" font-size="24" fill="#FFFFFF" fill-opacity="0.94">Vent d’ouest</text>
+<g clip-path="url(#c34)"><rect x="1282" y="464" width="180" height="270" fill="url(#g35)"/><circle cx="1336.0" cy="577.4" r="23.4" fill="#F1D3C8" opacity="0.9"/><rect x="1282.0" y="666.5" width="14.4" height="67.5" fill="#2E2442"/><rect x="1298.2" y="634.1" width="23.4" height="99.9" fill="#211A2E"/><rect x="1305.2" y="664.1" width="4.2" height="4.2" fill="#F1D3C8" opacity="0.7"/><rect x="1323.4" y="601.7" width="32.4" height="132.3" fill="#2E2442"/><rect x="1357.6" y="569.3" width="14.4" height="164.7" fill="#211A2E"/><rect x="1373.8" y="666.5" width="23.4" height="67.5" fill="#2E2442"/><rect x="1380.8" y="686.8" width="4.2" height="4.2" fill="#F1D3C8" opacity="0.7"/><rect x="1399.0" y="634.1" width="32.4" height="99.9" fill="#211A2E"/><rect x="1433.2" y="601.7" width="14.4" height="132.3" fill="#2E2442"/><rect x="1449.4" y="569.3" width="23.4" height="164.7" fill="#211A2E"/><rect x="1456.4" y="618.7" width="4.2" height="4.2" fill="#F1D3C8" opacity="0.7"/></g>
+<text x="1296.0" y="686.0" font-family="Inter Display" font-weight="700" font-size="24" fill="#FFFFFF" fill-opacity="0.94">Le Grand</text>
+<text x="1296.0" y="714.0" font-family="Inter Display" font-weight="700" font-size="24" fill="#FFFFFF" fill-opacity="0.94">Bassin</text>
+<g clip-path="url(#c36)"><rect x="1486" y="464" width="180" height="270" fill="url(#g37)"/><circle cx="1608.4" cy="577.4" r="23.4" fill="#DCE6F2" opacity="0.9"/><circle cx="1540.0" cy="666.5" r="121.5" fill="#1F2B39" opacity="0.9"/><circle cx="1621.0" cy="707.0" r="102.6" fill="#151E29" opacity="0.95"/></g>
+<text x="1500.0" y="714.0" font-family="Inter Display" font-weight="700" font-size="24" fill="#FFFFFF" fill-opacity="0.94">Minuit passé</text>
+<g clip-path="url(#c38)"><rect x="1690" y="464" width="180" height="270" fill="url(#g39)"/><circle cx="1744.0" cy="577.4" r="23.4" fill="#F5E2BC" opacity="0.9"/><path d="M1677.4,734 L1690.0,639.5 L1702.6,734 Z" fill="#352C20"/><path d="M1699.9,734 L1712.5,599.0 L1725.1,734 Z" fill="#231D15"/><path d="M1722.4,734 L1735.0,612.5 L1747.6,734 Z" fill="#352C20"/><path d="M1744.9,734 L1757.5,626.0 L1770.1,734 Z" fill="#231D15"/><path d="M1767.4,734 L1780.0,639.5 L1792.6,734 Z" fill="#352C20"/><path d="M1789.9,734 L1802.5,599.0 L1815.1,734 Z" fill="#231D15"/><path d="M1812.4,734 L1825.0,612.5 L1837.6,734 Z" fill="#352C20"/><path d="M1834.9,734 L1847.5,626.0 L1860.1,734 Z" fill="#231D15"/><path d="M1857.4,734 L1870.0,639.5 L1882.6,734 Z" fill="#352C20"/></g>
+<text x="1704.0" y="686.0" font-family="Inter Display" font-weight="700" font-size="24" fill="#FFFFFF" fill-opacity="0.94">Atlas des</text>
+<text x="1704.0" y="714.0" font-family="Inter Display" font-weight="700" font-size="24" fill="#FFFFFF" fill-opacity="0.94">marées</text>
+<text x="874.0" y="780.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">Les Tilleuls</text>
+<text x="1078.0" y="780.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">Vent d’ouest</text>
+<text x="1282.0" y="780.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">Le Grand Bas…</text>
+<text x="1486.0" y="780.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">Minuit passé</text>
+<text x="1690.0" y="780.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">Atlas des mar…</text></svg>

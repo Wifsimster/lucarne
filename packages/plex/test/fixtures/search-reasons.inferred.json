@@ -1,0 +1,106 @@
+{
+  "MediaContainer": {
+    "size": 4,
+    "Hub": [
+      {
+        "title": "Films",
+        "type": "movie",
+        "hubIdentifier": "movie",
+        "context": "hub.search.movie",
+        "size": 5,
+        "more": true,
+        "Metadata": [
+          {
+            "ratingKey": "311",
+            "type": "movie",
+            "title": "Film du réalisateur",
+            "year": 2010,
+            "thumb": "/library/metadata/311/thumb/1700000000",
+            "reason": "director",
+            "reasonTitle": "Jeanne Test"
+          },
+          {
+            "ratingKey": "312",
+            "type": "movie",
+            "title": "Titre traduit",
+            "year": 2011,
+            "thumb": "/library/metadata/312/thumb/1700000000",
+            "reason": "originalTitle",
+            "reasonTitle": "Original Title"
+          },
+          {
+            "ratingKey": "313",
+            "type": "movie",
+            "title": "Doublon",
+            "year": 2011,
+            "thumb": "/library/metadata/313/thumb/1700000000",
+            "reason": "section"
+          },
+          {
+            "ratingKey": "314",
+            "type": "movie",
+            "title": "Doublon",
+            "year": 2011,
+            "thumb": "/library/metadata/314/thumb/1700000000",
+            "reason": "section"
+          },
+          {
+            "ratingKey": "315",
+            "type": "movie",
+            "title": "Film d’un acteur",
+            "year": 2012,
+            "thumb": "/library/metadata/315/thumb/1700000000",
+            "reason": "actor",
+            "reasonTitle": "Paul Test"
+          }
+        ]
+      },
+      {
+        "title": "Séries",
+        "type": "show",
+        "hubIdentifier": "show",
+        "context": "hub.search.show",
+        "size": 1,
+        "more": false,
+        "Metadata": [
+          {
+            "ratingKey": "411",
+            "type": "show",
+            "title": "Série sans raison",
+            "year": 2015,
+            "thumb": "/library/metadata/411/thumb/1700000000"
+          }
+        ]
+      },
+      {
+        "title": "Épisodes",
+        "type": "episode",
+        "hubIdentifier": "episode",
+        "size": 1,
+        "more": false,
+        "Metadata": [
+          {
+            "ratingKey": "501",
+            "type": "episode",
+            "title": "Épisode 1",
+            "year": 2015,
+            "thumb": "/library/metadata/501/thumb/1700000000"
+          }
+        ]
+      },
+      {
+        "title": "Acteurs",
+        "type": "actor",
+        "hubIdentifier": "actor",
+        "size": 1,
+        "Metadata": [
+          {
+            "ratingKey": "601",
+            "type": "person",
+            "title": "Jeanne Test"
+          }
+        ]
+      }
+    ]
+  }
+}

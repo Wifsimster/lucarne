@@ -1,0 +1,32 @@
+{
+  "MediaContainer": {
+    "size": 2,
+    "Metadata": [
+      {
+        "ratingKey": "221",
+        "type": "episode",
+        "title": "Premiers pas",
+        "grandparentTitle": "Les Marmottes",
+        "grandparentRatingKey": "220",
+        "grandparentThumb": "/library/metadata/220/thumb/1700000004",
+        "parentRatingKey": "225",
+        "parentIndex": 1,
+        "index": 1,
+        "duration": 1500000,
+        "thumb": "/library/metadata/221/thumb/1700000004"
+      },
+      {
+        "ratingKey": "212",
+        "type": "episode",
+        "title": "Le retour des marées",
+        "grandparentTitle": "Les Tilleuls",
+        "grandparentRatingKey": "200",
+        "parentIndex": 2,
+        "index": 4,
+        "duration": 2700000,
+        "viewOffset": 780000,
+        "thumb": "/library/metadata/212/thumb/1700000002"
+      }
+    ]
+  }
+}

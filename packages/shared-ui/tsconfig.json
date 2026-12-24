@@ -1,0 +1,5 @@
+{
+  "extends": "../../apps/expo/tsconfig.json",
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["src/**/*.vega.ts", "src/**/*.vega.tsx", "src/**/*.kepler.ts"]
+}

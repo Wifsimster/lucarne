@@ -1,0 +1,68 @@
+[
+  {
+    "name": "NAS",
+    "clientIdentifier": "serveur-nas",
+    "provides": "server",
+    "owned": true,
+    "accessToken": "jeton-serveur-nas-factice",
+    "connections": [
+      {
+        "protocol": "http",
+        "address": "192.0.2.10",
+        "port": 32400,
+        "uri": "http://192.0.2.10:32400",
+        "local": true,
+        "relay": false
+      },
+      {
+        "protocol": "https",
+        "address": "192.0.2.10",
+        "port": 32400,
+        "uri": "https://192-0-2-10.aaaa1111.plex.direct:32400",
+        "local": true,
+        "relay": false
+      },
+      {
+        "protocol": "https",
+        "address": "198.51.100.7",
+        "port": 32400,
+        "uri": "https://198-51-100-7.aaaa1111.plex.direct:32400",
+        "local": false,
+        "relay": false
+      },
+      {
+        "protocol": "https",
+        "address": "203.0.113.9",
+        "port": 8443,
+        "uri": "https://203-0-113-9.aaaa1111.plex.direct:8443",
+        "local": false,
+        "relay": true
+      }
+    ]
+  },
+  {
+    "name": "Chez des amis",
+    "clientIdentifier": "serveur-partage",
+    "provides": "server,player",
+    "owned": false,
+    "accessToken": "jeton-serveur-partage-factice",
+    "connections": [
+      {
+        "protocol": "https",
+        "address": "198.51.100.20",
+        "port": 32400,
+        "uri": "https://198-51-100-20.bbbb2222.plex.direct:32400",
+        "local": false,
+        "relay": false
+      }
+    ]
+  },
+  {
+    "name": "Téléphone",
+    "clientIdentifier": "telephone",
+    "provides": "client,player",
+    "owned": true,
+    "accessToken": null,
+    "connections": []
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "MediaContainer": {
+    "size": 2,
+    "totalSize": 128,
+    "offset": 0,
+    "Metadata": [
+      {
+        "ratingKey": "103",
+        "type": "movie",
+        "title": "Le Grand Pré",
+        "year": 2026,
+        "duration": 5400000,
+        "thumb": "/library/metadata/103/thumb/1700000005"
+      },
+      {
+        "ratingKey": "104",
+        "type": "movie",
+        "title": "L’Orage de juin",
+        "year": 2018,
+        "duration": 6600000,
+        "thumb": "/library/metadata/104/thumb/1700000008"
+      }
+    ]
+  }
+}

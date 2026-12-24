@@ -1,0 +1,41 @@
+{
+  "preset": "react-native",
+  "testTimeout": 20000,
+  "haste": {
+    "defaultPlatform": "kepler",
+    "platforms": ["android", "ios", "kepler", "native"]
+  },
+  "setupFiles": [
+    "./node_modules/@amazon-devices/react-native-kepler/jest/setup.js",
+    "./test/setup.js"
+  ],
+  "testRegex": "/test/.*\\.(test|spec)\\.(ts|tsx|js)$",
+  "moduleFileExtensions": [
+    "vega.tsx",
+    "vega.ts",
+    "vega.js",
+    "ts",
+    "tsx",
+    "js",
+    "jsx",
+    "json",
+    "node"
+  ],
+  "moduleNameMapper": {
+    "^react-native$": "<rootDir>/node_modules/@amazon-devices/react-native-kepler",
+    "^react-native/(.*)$": "<rootDir>/node_modules/@amazon-devices/react-native-kepler/$1",
+    "^~/(.*)$": "<rootDir>/src/$1",
+    "^@react-navigation/(.*)$": "<rootDir>/node_modules/@amazon-devices/react-navigation__$1",
+    "^react-native-(gesture-handler|reanimated|worklets|safe-area-context|screens)$": "<rootDir>/node_modules/@amazon-devices/react-native-$1",
+    "^react-native-svg(.*)$": "<rootDir>/node_modules/@amazon-devices/react-native-svg$1",
+    "^@react-native-async-storage/async-storage$": "<rootDir>/node_modules/@amazon-devices/react-native-async-storage__async-storage",
+    "\\.(otf|ttf)$": "<rootDir>/test/fileMock.js"
+  },
+  "modulePaths": ["<rootDir>/node_modules"],
+  "roots": ["<rootDir>/src/", "<rootDir>/test/"],
+  "transformIgnorePatterns": [
+    "node_modules/(?!((jest-)?react-native[^/]*|@react-native(-community)?|@amazon-devices|@shopify|react-tv-space-navigation|@bam\\.tech)/)"
+  ],
+  "collectCoverage": false,
+  "coverageDirectory": ".tmp/coverage"
+}

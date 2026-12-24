@@ -1,0 +1,32 @@
+{
+  "MediaContainer": {
+    "size": 2,
+    "Metadata": [
+      {
+        "ratingKey": "211",
+        "type": "episode",
+        "title": "Les voisins",
+        "index": 3,
+        "parentIndex": 2,
+        "grandparentTitle": "Les Tilleuls",
+        "grandparentRatingKey": "200",
+        "duration": 2640000,
+        "viewCount": 1,
+        "thumb": "/library/metadata/211/thumb/1700000011",
+        "summary": "Les voisins se retrouvent autour d’un tilleul abattu par la tempête."
+      },
+      {
+        "ratingKey": "212",
+        "type": "episode",
+        "title": "Le retour des marées",
+        "index": 4,
+        "parentIndex": 2,
+        "grandparentTitle": "Les Tilleuls",
+        "grandparentRatingKey": "200",
+        "duration": 2700000,
+        "viewOffset": 780000,
+        "thumb": "/library/metadata/212/thumb/1700000002"
+      }
+    ]
+  }
+}

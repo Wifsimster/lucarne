@@ -1,0 +1,42 @@
+node_modules/
+.expo/
+logs/
+dist/
+web-build/
+.tmp/
+# Projets natifs générés par `expo prebuild`
+apps/*/android/
+apps/*/ios/
+# Sortie de build Vega (chemins propres à la machine)
+apps/vega/buildinfo.json
+apps/vega/build/
+
+# Yarn (cache global standard, rien dans le dépôt)
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+
+# Gestionnaires de paquets
+package-lock.json
+!tools/splash/package-lock.json
+npm-debug.*
+yarn-error.log
+
+# Secrets et signatures
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.env*
+
+*.orig.*
+.DS_Store
+*.code-workspace
+
+# Scène unique du build de mesure (générée par scripts/bench-tvos.sh build --scene)
+apps/vega/src/bench/selection.bench.ts
+__pycache__/
+apps/vega/src/bench/ficheSelection.bench.ts
+apps/vega/src/bench/pistesSelection.bench.ts
+apps/vega/src/bench/lecteurSelection.bench.ts

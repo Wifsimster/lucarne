@@ -1,0 +1,76 @@
+{
+  "name": "@lucarne/expo",
+  "main": "node_modules/expo/AppEntry.js",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "start": "EXPO_TV=1 expo start",
+    "android": "EXPO_TV=1 expo run:android",
+    "web": "expo start --web --port 8082",
+    "export:web": "expo export --platform web --output-dir dist",
+    "test": "jest",
+    "prebuild": "EXPO_TV=1 expo prebuild --clean --platform android",
+    "typecheck": "tsc --noEmit"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "testTimeout": 20000,
+    "setupFiles": [
+      "<rootDir>/jest.setup.js"
+    ],
+    "modulePaths": [
+      "<rootDir>/node_modules"
+    ],
+    "transformIgnorePatterns": [
+      "/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|native-base|@shopify/flash-list))",
+      "/node_modules/react-native-reanimated/plugin/"
+    ]
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~6.1.2",
+    "@lucarne/plex": "workspace:*",
+    "@lucarne/shared-ui": "workspace:*",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-navigation/native": "^7.0.0",
+    "@react-navigation/native-stack": "^7.0.0",
+    "@shopify/flash-list": "2.1.0",
+    "expo": "~54.0.37",
+    "expo-build-properties": "~1.0.10",
+    "expo-constants": "~18.0.14",
+    "expo-font": "~14.0.12",
+    "expo-splash-screen": "~31.0.13",
+    "expo-status-bar": "~3.0.9",
+    "expo-system-ui": "~6.0.9",
+    "mitt": "^3.0.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "npm:react-native-tvos@~0.81.5-0",
+    "react-native-keyevent": "^0.3.2",
+    "react-native-qrcode-svg": "6.3.54",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-screens": "~4.16.0",
+    "react-native-svg": "15.12.1",
+    "react-native-video": "patch:react-native-video@npm%3A6.19.1#~/.yarn/patches/react-native-video-npm-6.19.1-2c06079fd0.patch",
+    "react-native-web": "~0.21.0",
+    "react-tv-space-navigation": "patch:react-tv-space-navigation@npm%3A6.0.0-beta1#~/.yarn/patches/react-tv-space-navigation-npm-6.0.0-beta1-c506fb3dbf.patch"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.6",
+    "@react-native-tvos/config-tv": "^0.0.10",
+    "@testing-library/react-native": "^13.3.0",
+    "@types/jest": "^29.5.12",
+    "@types/react": "~19.1.0",
+    "babel-plugin-module-resolver": "^4.1.0",
+    "jest": "^29.2.1",
+    "jest-expo": "~54.0.18",
+    "react-test-renderer": "19.1.0",
+    "typescript": "~5.7.0"
+  },
+  "expo": {
+    "install": {
+      "exclude": [
+        "react-native"
+      ]
+    }
+  }
+}

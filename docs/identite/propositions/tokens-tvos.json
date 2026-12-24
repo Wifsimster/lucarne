@@ -1,0 +1,613 @@
+{
+  "$description": "Jetons de design de lucarne. Unités « ux » : pixels d'un écran de référence 1920×1080. Dans l'app, passer chaque valeur par scaleUxToDp() (modèle vega-video-sample, src/utils/pixelUtils.ts). Couleurs en hex sRGB ; alpha de 0 à 1.",
+  "color": {
+    "bg": {
+      "value": "#0D1017",
+      "usage": "fond de tous les écrans (nuit)"
+    },
+    "surface": {
+      "value": "#171C26",
+      "usage": "cartes sans image, panneaux"
+    },
+    "surfaceRaised": {
+      "value": "#212836",
+      "usage": "boutons au repos sur fond uni, puces, menus"
+    },
+    "border": {
+      "value": "#2E3646",
+      "usage": "filets décoratifs seulement, jamais porteurs de sens"
+    },
+    "text": {
+      "value": "#F4F1EC",
+      "usage": "texte principal, titres"
+    },
+    "textMuted": {
+      "value": "#B4BAC6",
+      "usage": "texte secondaire, titres de cartes hors focus"
+    },
+    "textSubtle": {
+      "value": "#8C95A5",
+      "usage": "métadonnées, onglets inactifs ; jamais sous 24 ux"
+    },
+    "accent": {
+      "value": "#EFAA90",
+      "usage": "lueur : barres de progression, onglet actif, marque. Petites surfaces seulement"
+    },
+    "accentLight": {
+      "value": "#F8D2BF",
+      "usage": "haut du dégradé de la marque"
+    },
+    "onAccent": {
+      "value": "#0D1017",
+      "usage": "texte posé sur l'accent"
+    },
+    "focusRing": {
+      "value": "#FFFFFF",
+      "usage": "anneau du mode Contraste renforcé seulement (réglage de lucarne, ou AccessibilityInfo.isHighTextContrastEnabled) : par défaut, le focus se lit sans anneau"
+    },
+    "focusFill": {
+      "value": "#F4F1EC",
+      "usage": "fond d'un bouton qui a le focus"
+    },
+    "onFocusFill": {
+      "value": "#0D1017",
+      "usage": "texte d'un bouton qui a le focus"
+    },
+    "danger": {
+      "value": "#FF8A8A",
+      "usage": "erreurs"
+    },
+    "scrim": {
+      "value": "#0D1017",
+      "alpha": 0.8,
+      "usage": "voile sous un texte posé sur une image"
+    },
+    "progressTrack": {
+      "value": "#F4F1EC",
+      "alpha": 0.28,
+      "usage": "rail de la barre de progression"
+    },
+    "focusSheen": {
+      "value": "#FFFFFF",
+      "alpha": 0.28,
+      "usage": "reflet du haut de la carte qui a le focus, en dégradé vers 0 sur focus.sheen.height"
+    },
+    "material": {
+      "value": "#141925",
+      "alpha": 0.8,
+      "usage": "matériau translucide posé sur l'image floutée (panneaux, saisons, lecteur). Texte : text et textMuted seulement"
+    },
+    "materialSolid": {
+      "value": "#171C26",
+      "alpha": 0.96,
+      "usage": "repli du matériau quand aucune image floutée n'est chargée"
+    },
+    "materialEdge": {
+      "value": "#F4F1EC",
+      "alpha": 0.12,
+      "usage": "filet du haut d'un panneau de matériau, décoratif"
+    },
+    "control": {
+      "value": "#F4F1EC",
+      "alpha": 0.14,
+      "usage": "bouton ou puce au repos posé sur une image voilée ou sur le matériau"
+    },
+    "focusEdge": {
+      "value": "#FFFFFF",
+      "alpha": 0.6,
+      "usage": "filet clair de focus.edge.height au bord haut de la carte qui a le focus, comme la lumière rasante de tvOS"
+    }
+  },
+  "contrast": {
+    "$description": "Rapports WCAG 2.x recalculés par src/build.py (luminance relative). Seuils : 4,5:1 pour tout texte, 3:1 pour l'anneau de focus et la progression (non-texte). Les paires du matériau supposent l'image floutée toute blanche, le pire cas. Les paires du matériau supposent l'image floutée toute blanche, le pire cas.",
+    "pairs": [
+      {
+        "fg": "text",
+        "bg": "bg",
+        "ratio": 16.89,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "text",
+        "bg": "surface",
+        "ratio": 15.15,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "text",
+        "bg": "surfaceRaised",
+        "ratio": 13.11,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "textMuted",
+        "bg": "bg",
+        "ratio": 9.77,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "textMuted",
+        "bg": "surface",
+        "ratio": 8.76,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "textMuted",
+        "bg": "surfaceRaised",
+        "ratio": 7.58,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "textSubtle",
+        "bg": "bg",
+        "ratio": 6.3,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "textSubtle",
+        "bg": "surface",
+        "ratio": 5.65,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "textSubtle",
+        "bg": "surfaceRaised",
+        "ratio": 4.89,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "accent",
+        "bg": "bg",
+        "ratio": 9.81,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "accent",
+        "bg": "surfaceRaised",
+        "ratio": 7.61,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "onAccent",
+        "bg": "accent",
+        "ratio": 9.81,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "onFocusFill",
+        "bg": "focusFill",
+        "ratio": 16.89,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "danger",
+        "bg": "bg",
+        "ratio": 8.39,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "danger",
+        "bg": "surfaceRaised",
+        "ratio": 6.51,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "focusRing",
+        "bg": "bg",
+        "ratio": 19.03,
+        "min": 3.0,
+        "ok": true
+      },
+      {
+        "fg": "focusRing",
+        "bg": "surface",
+        "ratio": 17.07,
+        "min": 3.0,
+        "ok": true
+      },
+      {
+        "fg": "text",
+        "bg": "scrim 80 % sur image blanche (#3D4045)",
+        "ratio": 9.24,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "textMuted",
+        "bg": "scrim 80 % sur image blanche (#3D4045)",
+        "ratio": 5.34,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "text",
+        "bg": "material 80 % sur image floutée blanche (#434751)",
+        "ratio": 8.25,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "textMuted",
+        "bg": "material 80 % sur image floutée blanche (#434751)",
+        "ratio": 4.77,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "accent",
+        "bg": "material 80 % sur image floutée blanche (#434751)",
+        "ratio": 4.79,
+        "min": 3.0,
+        "ok": true
+      },
+      {
+        "fg": "text",
+        "bg": "materialSolid sur image blanche (#20252F)",
+        "ratio": 13.63,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "text",
+        "bg": "control sur material, pire cas (#5C5F67)",
+        "ratio": 5.67,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "fg": "text",
+        "bg": "control sur voile 0,8 d'image blanche (#57595C)",
+        "ratio": 6.24,
+        "min": 4.5,
+        "ok": true
+      }
+    ]
+  },
+  "font": {
+    "family": {
+      "value": "Inter",
+      "license": "OFL-1.1",
+      "source": "https://github.com/rsms/inter",
+      "files": [
+        "Inter-Regular",
+        "Inter-Medium",
+        "Inter-SemiBold",
+        "InterDisplay-SemiBold",
+        "InterDisplay-Bold"
+      ]
+    },
+    "features": {
+      "value": [
+        "tnum"
+      ],
+      "usage": "chiffres tabulaires pour durées et code PIN"
+    }
+  },
+  "type": {
+    "$description": "Tailles en ux (1080p), relevées pour la lecture à 3 m. Amazon : texte courant ≥ 28 px en 1080p. Libellés courts d'une ligne : 24 au minimum. Rien en dessous de 24.",
+    "code": {
+      "size": 96,
+      "lineHeight": 104,
+      "weight": 700,
+      "family": "Inter Display",
+      "letterSpacing": 0.12,
+      "usage": "code plex.tv/link"
+    },
+    "hero": {
+      "size": 76,
+      "lineHeight": 84,
+      "weight": 700,
+      "family": "Inter Display",
+      "letterSpacing": -0.01,
+      "usage": "titre du hero de l'accueil et des fiches film et série"
+    },
+    "display": {
+      "size": 56,
+      "lineHeight": 64,
+      "weight": 600,
+      "family": "Inter Display",
+      "usage": "titre d'une fiche épisode, titre de saison"
+    },
+    "title": {
+      "size": 48,
+      "lineHeight": 56,
+      "weight": 600,
+      "family": "Inter Display",
+      "usage": "titre d'écran (connexion, erreur, bibliothèque)"
+    },
+    "rowTitle": {
+      "size": 36,
+      "lineHeight": 44,
+      "weight": 600,
+      "family": "Inter",
+      "usage": "titre de rangée"
+    },
+    "body": {
+      "size": 30,
+      "lineHeight": 44,
+      "weight": 400,
+      "family": "Inter",
+      "usage": "phrases, résumés"
+    },
+    "label": {
+      "size": 30,
+      "lineHeight": 38,
+      "weight": 500,
+      "family": "Inter",
+      "usage": "boutons, onglets, titre de la carte qui a le focus"
+    },
+    "meta": {
+      "size": 24,
+      "lineHeight": 32,
+      "weight": 500,
+      "family": "Inter",
+      "usage": "titres de cartes, durée restante, épisode, puce 4K HDR. Minimum absolu"
+    }
+  },
+  "space": {
+    "$description": "Échelle d'espacement en ux, multiples de 8.",
+    "xs": 8,
+    "sm": 16,
+    "md": 24,
+    "lg": 32,
+    "xl": 48,
+    "xxl": 64
+  },
+  "layout": {
+    "screen": {
+      "width": 1920,
+      "height": 1080
+    },
+    "safeArea": {
+      "x": 96,
+      "y": 54,
+      "usage": "5 % de chaque bord (Amazon). Aucun texte ni élément qui a le focus au-delà ; seules les cartes suivantes d'une rangée débordent à droite ou en bas pour annoncer le défilement"
+    },
+    "focusInset": {
+      "value": 24,
+      "usage": "réserve entre la zone sûre et le contenu : tout débordement d'une carte focalisée tient dans 24 ux : affiche à 1,15 sans anneau (20 ux en hauteur), avec l'anneau du Contraste renforcé l'échelle est plafonnée pour que l'anneau et la légende restent dans la réserve"
+    },
+    "content": {
+      "x": 120,
+      "y": 54,
+      "width": 1680,
+      "usage": "bord gauche de tout contenu (titres, rangées, logotype) = 96 + 24"
+    },
+    "grid": {
+      "columns": 12,
+      "gutter": 24,
+      "column": 118,
+      "usage": "écrans fixes (connexion, fiche, erreurs). Les rangées défilantes suivent card.*, pas la grille"
+    },
+    "rowGap": {
+      "value": 56,
+      "usage": "de la dernière ligne de base d'une rangée au haut de la boîte du titre suivant"
+    },
+    "rowTitleGap": {
+      "value": 24,
+      "usage": "de la ligne de base du titre de rangée au haut des cartes"
+    },
+    "hero": {
+      "height": 600,
+      "textColumns": 7,
+      "summaryLines": 2,
+      "usage": "accueil : le hero montre la carte qui a le focus dans Reprendre ou À suivre ; la première rangée commence sous lui"
+    },
+    "detail": {
+      "textColumns": 7,
+      "summaryLines": 3,
+      "usage": "fiches : titre, métadonnées, résumé et boutons sur les 7 premières colonnes, l'image de fond derrière"
+    },
+    "buttonHeight": {
+      "value": 68,
+      "usage": "label 38 + 2 × 15"
+    }
+  },
+  "card": {
+    "resume": {
+      "width": 384,
+      "height": 216,
+      "gap": 32,
+      "ratio": "16:9",
+      "usage": "rangée Reprendre"
+    },
+    "landscape": {
+      "width": 288,
+      "height": 162,
+      "gap": 24,
+      "ratio": "16:9",
+      "usage": "rangée À suivre (hub On Deck)"
+    },
+    "poster": {
+      "width": 180,
+      "height": 270,
+      "gap": 24,
+      "ratio": "2:3",
+      "usage": "Ajoutés récemment, bibliothèques"
+    },
+    "radius": 12,
+    "progressHeight": 6,
+    "imageRequest": "demander /photo/:/transcode à la taille d'affichage, jamais l'image d'origine (1 Go de RAM)"
+  },
+  "radius": {
+    "$description": "sm puces, md cartes, lg boutons (presque une pilule à 68 de haut), xl panneaux de matériau",
+    "sm": 8,
+    "md": 12,
+    "lg": 20,
+    "xl": 32,
+    "pill": 999
+  },
+  "focus": {
+    "scale": 1.1,
+    "scaleLandscape": 1.12,
+    "scalePoster": 1.15,
+    "scaleButton": 1.05,
+    "pressedScale": 0.97,
+    "ringWidth": 4,
+    "ringOffset": 4,
+    "ringRadius": {
+      "value": 20,
+      "usage": "mode Contraste renforcé : rayon de la carte + offset + épaisseur (12 + 4 + 4), coins concentriques"
+    },
+    "shadow": {
+      "color": "#000000",
+      "alpha": 0.7,
+      "offsetY": 28,
+      "blur": 56
+    },
+    "shadowFallback": {
+      "value": "live",
+      "usage": "technique de l'ombre de la carte qui a le focus, du plus coûteux au plus sûr : live (shadow* en direct), image (PNG pré-calculé par variante de carte, posé sous la carte et agrandi avec elle) ou none (échelle seule). live par défaut : choisi après la mesure du ticket 07.1 sur la clé (ombre vue sous la carte, 0 image saccadée) ; image reste le repli si l'ombre disparaît"
+    },
+    "sheen": {
+      "height": 0.5,
+      "usage": "part de la hauteur de la carte couverte par le reflet focusSheen"
+    },
+    "edge": {
+      "height": 3,
+      "usage": "épaisseur du filet focusEdge au bord haut de la carte qui a le focus"
+    },
+    "dim": {
+      "opacity": 0.55,
+      "usage": "opacité des cartes qui n'ont pas le focus tant qu'une carte du groupe (grille ou rangée) l'a : la carte qui a le focus ressort à 3 m. Opacité seulement, jamais de changement de mise en page"
+    },
+    "parallax": {
+      "shift": 8,
+      "overscan": 1.04,
+      "durationMs": 600,
+      "enabled": false,
+      "usage": "palier 2 : l'image glisse de 8 ux dans le sens du dernier appui, dans une image agrandie à 1,04. Coupée par défaut, et toujours avec le mouvement réduit"
+    },
+    "durationMs": 200,
+    "easing": "cubic-bezier(0.2, 0, 0, 1)",
+    "unfocused": "le focus se lit par l'échelle (1,10 reprendre, 1,12 à suivre, 1,15 affiche), l'ombre, le reflet, le filet clair, les cartes voisines atténuées (dim) et le titre qui passe en text"
+  },
+  "motion": {
+    "easing": {
+      "douce": "cubic-bezier(0.2, 0, 0, 1)",
+      "montee": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "focus": {
+      "durationMs": 200,
+      "easing": "douce",
+      "usage": "prise du focus : échelle, ombre, reflet"
+    },
+    "focusOut": {
+      "durationMs": 150,
+      "easing": "douce",
+      "usage": "perte du focus"
+    },
+    "press": {
+      "durationMs": 100,
+      "easing": "montee",
+      "usage": "appui sur OK"
+    },
+    "screen": {
+      "durationMs": 200,
+      "usage": "fondu entre écrans ; aucune animation par-dessus la lecture"
+    },
+    "hero": {
+      "delayMs": 400,
+      "durationMs": 400,
+      "easing": "montee",
+      "usage": "le hero suit la carte qui a le focus après 400 ms d'arrêt, en fondu enchaîné. Jamais de défilement automatique"
+    },
+    "panel": {
+      "durationMs": 250,
+      "slide": 24,
+      "easing": "douce",
+      "usage": "apparition d'un panneau de matériau : fondu et glissement de 24 ux"
+    },
+    "skip": {
+      "fadeMs": 250,
+      "idleMs": 5000,
+      "countdownS": 10,
+      "easing": "douce",
+      "usage": "bouton Passer le générique et Épisode suivant du lecteur : fondu d'apparition et de disparition, disparition après 5 s sans appui, compte à rebours de 10 s avant l'épisode suivant"
+    },
+    "reduced": {
+      "focusDurationMs": 0,
+      "crossfadeMs": 120,
+      "slide": 0,
+      "parallax": false,
+      "usage": "réglage « Réduire les animations » de lucarne, ou AccessibilityInfo.isReduceMotionEnabled() s'il répond sur la clé : l'échelle change sans animation, fondus de 120 ms, ni glissement ni parallaxe"
+    }
+  },
+  "gradient": {
+    "$description": "Voiles posés sur l'image de fond (hero, fiches). Couleur bg ; offset de 0 à 1 le long de l'axe, alpha de 0 à 1. Rendu par experimental_backgroundImage (linear-gradient, pris en charge par Vega en RN 0.83) ; en repli, une image PNG de 16 × 256 étirée.",
+    "heroSide": {
+      "axis": "x",
+      "stops": [
+        {
+          "offset": 0,
+          "alpha": 0.92
+        },
+        {
+          "offset": 0.58,
+          "alpha": 0.8
+        },
+        {
+          "offset": 0.86,
+          "alpha": 0
+        }
+      ],
+      "usage": "voile de gauche : le texte reste dans les 7 premières colonnes, où il vaut au moins 0,8"
+    },
+    "heroBottom": {
+      "axis": "y",
+      "stops": [
+        {
+          "offset": 0.4,
+          "alpha": 0
+        },
+        {
+          "offset": 0.72,
+          "alpha": 0.86
+        },
+        {
+          "offset": 1,
+          "alpha": 1
+        }
+      ],
+      "usage": "voile du bas : les rangées se posent sur bg"
+    }
+  },
+  "image": {
+    "$description": "Tailles demandées à /photo/:/transcode (1 Go de RAM : 4 octets par pixel décodé).",
+    "backdrop": {
+      "width": 1280,
+      "height": 720,
+      "usage": "fond net du hero et des fiches, agrandi à 1920 × 1080 ; 3,7 Mo décodé"
+    },
+    "backdropBlur": {
+      "width": 320,
+      "height": 180,
+      "blur": 12,
+      "usage": "fond du matériau, flouté par le serveur Plex, agrandi à l'écran ; 0,23 Mo décodé"
+    }
+  },
+  "elevation": {
+    "panel": {
+      "color": "#000000",
+      "alpha": 0.45,
+      "offsetY": 16,
+      "blur": 48,
+      "usage": "panneau de matériau posé sur la fiche ou le lecteur"
+    }
+  }
+}

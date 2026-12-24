@@ -1,0 +1,3 @@
+# Rapide : format des fichiers indexés et thème à jour avec docs/identite/.
+corepack yarn lint-staged
+corepack yarn workspace @lucarne/shared-ui theme:check

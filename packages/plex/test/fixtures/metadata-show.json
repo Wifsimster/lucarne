@@ -1,0 +1,19 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "Metadata": [
+      {
+        "ratingKey": "200",
+        "type": "show",
+        "title": "Les Tilleuls",
+        "year": 2022,
+        "summary": "Chronique d’un village de bord de Loire sur quatre saisons.",
+        "childCount": 2,
+        "leafCount": 9,
+        "viewedLeafCount": 4,
+        "thumb": "/library/metadata/200/thumb/1700000002",
+        "art": "/library/metadata/200/art/1700000002"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@lucarne/plex",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "../../apps/expo/node_modules/.bin/tsc --noEmit -p tsconfig.json",
+    "test": "node --experimental-strip-types --test 'test/*.test.ts'"
+  }
+}

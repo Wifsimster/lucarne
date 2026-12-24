@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><clipPath id="c52"><rect x="120.0" y="232.0" width="288.0" height="162.0" rx="12"/></clipPath>
+<linearGradient id="g53" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3A55"/><stop offset="1" stop-color="#C98A6B"/></linearGradient>
+<linearGradient id="s54" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D1017" stop-opacity="0"/><stop offset="1" stop-color="#0D1017" stop-opacity="0.75"/></linearGradient>
+<filter id="sh55" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="20.0"/></filter>
+<clipPath id="c56"><rect x="569.6" y="223.9" width="316.8" height="178.2" rx="12"/></clipPath>
+<linearGradient id="g57" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3A55"/><stop offset="1" stop-color="#C98A6B"/></linearGradient>
+<linearGradient id="s58" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D1017" stop-opacity="0"/><stop offset="1" stop-color="#0D1017" stop-opacity="0.75"/></linearGradient>
+<linearGradient id="sheen59" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<filter id="sh60" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="20.0"/></filter>
+<clipPath id="c61"><rect x="1033.6" y="223.9" width="316.8" height="178.2" rx="12"/></clipPath>
+<linearGradient id="g62" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3A55"/><stop offset="1" stop-color="#C98A6B"/></linearGradient>
+<linearGradient id="s63" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D1017" stop-opacity="0"/><stop offset="1" stop-color="#0D1017" stop-opacity="0.75"/></linearGradient>
+<linearGradient id="sheen64" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<clipPath id="c65"><rect x="1497.6" y="223.9" width="316.8" height="178.2" rx="12"/></clipPath>
+<linearGradient id="g66" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3A55"/><stop offset="1" stop-color="#C98A6B"/></linearGradient>
+<linearGradient id="s67" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D1017" stop-opacity="0"/><stop offset="1" stop-color="#0D1017" stop-opacity="0.75"/></linearGradient>
+<clipPath id="c68"><rect x="120.0" y="590.0" width="180.0" height="270.0" rx="12"/></clipPath>
+<linearGradient id="g69" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2E4F"/><stop offset="1" stop-color="#B07A8E"/></linearGradient>
+<filter id="sh70" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="20.0"/></filter>
+<clipPath id="c71"><rect x="347.0" y="576.5" width="198.0" height="297.0" rx="12"/></clipPath>
+<linearGradient id="g72" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2E4F"/><stop offset="1" stop-color="#B07A8E"/></linearGradient>
+<linearGradient id="sheen73" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<filter id="sh74" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="12.0"/></filter>
+<clipPath id="c75"><rect x="586.0" y="581.0" width="192.1" height="288.1" rx="12"/></clipPath>
+<linearGradient id="g76" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2E4F"/><stop offset="1" stop-color="#B07A8E"/></linearGradient>
+<linearGradient id="sheen77" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<clipPath id="c78"><rect x="819.0" y="576.5" width="198.0" height="297.0" rx="12"/></clipPath>
+<linearGradient id="g79" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2E4F"/><stop offset="1" stop-color="#B07A8E"/></linearGradient>
+<linearGradient id="sheen80" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<filter id="bs81" x="-30%" y="-60%" width="160%" height="260%"><feGaussianBlur stdDeviation="10.0"/></filter>
+<filter id="bs82" x="-30%" y="-60%" width="160%" height="260%"><feGaussianBlur stdDeviation="10.0"/></filter>
+<linearGradient id="g83" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2440"/><stop offset="1" stop-color="#5D6FA8"/></linearGradient>
+<clipPath id="art84"><rect x="1140" y="590" width="660" height="300" rx="12"/></clipPath>
+<clipPath id="mc85"><rect x="1290" y="614" width="486" height="252" rx="32"/></clipPath>
+<filter id="mb86" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="36"/></filter>
+<filter id="ps87" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="24.0"/></filter></defs><rect width="1920" height="1080" fill="#0D1017"/>
+<text x="120.0" y="120.0" font-family="Inter Display" font-size="48" font-weight="600" fill="#F4F1EC" text-anchor="start">États du focus</text>
+<text x="455.8" y="120.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">sans anneau : échelle, ombre, reflet, titre en text</text>
+<text x="120.0" y="188.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Repos</text>
+<g clip-path="url(#c52)"><rect x="120.0" y="232" width="288" height="162" fill="url(#g53)"/><circle cx="206.4" cy="300.0" r="21.1" fill="#F3C9A6" opacity="0.9"/><path d="M120.0,345.4 C192.0,316.24 249.6,332.44 298.56,325.96 S379.2,313.0 408.0,329.2 L408.0,394 L120.0,394 Z" fill="#27324A"/><path d="M120.0,364.84000000000003 C206.39999999999998,345.4 278.4,371.32 408.0,351.88 L408.0,394 L120.0,394 Z" fill="#1B2436"/><rect x="120.0" y="321.1" width="288.0" height="72.9" fill="url(#s54)"/><rect x="136.0" y="372.0" width="256.0" height="6" rx="3" fill="#F4F1EC" fill-opacity="0.28"/><rect x="136.0" y="372.0" width="148.5" height="6" rx="3" fill="#EFAA90"/></g>
+<text x="120.0" y="438.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">Les Tilleuls</text>
+<text x="584.0" y="188.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Focus · 1,10, ombre, reflet</text>
+<rect x="569.6" y="243.9" width="316.8" height="178.2" rx="12" fill="#000000" opacity="0.6" filter="url(#sh55)"/>
+<g clip-path="url(#c56)"><rect x="569.6" y="223.9" width="316.8" height="178.20000000000002" fill="url(#g57)"/><circle cx="664.6" cy="298.7" r="23.2" fill="#F3C9A6" opacity="0.9"/><path d="M569.6,348.64 C648.8000000000001,316.564 712.1600000000001,334.384 766.0160000000001,327.25600000000003 S854.72,313.0 886.4000000000001,330.82 L886.4000000000001,402.1 L569.6,402.1 Z" fill="#27324A"/><path d="M569.6,370.024 C664.64,348.64 743.84,377.15200000000004 886.4000000000001,355.76800000000003 L886.4000000000001,402.1 L569.6,402.1 Z" fill="#1B2436"/><rect x="569.6" y="321.9" width="316.8" height="80.2" fill="url(#s58)"/><rect x="585.6" y="380.1" width="284.8" height="6" rx="3" fill="#F4F1EC" fill-opacity="0.28"/><rect x="585.6" y="380.1" width="165.2" height="6" rx="3" fill="#EFAA90"/><rect x="569.6" y="223.9" width="316.8" height="80.2" fill="url(#sheen59)"/></g>
+<text x="584.0" y="442.1" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="start">Les Tilleuls</text>
+<text x="584.0" y="476.1" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">S2 · É4 · encore 32 min</text>
+<text x="1048.0" y="188.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Focus + parallaxe (palier 2)</text>
+<rect x="1033.6" y="243.9" width="316.8" height="178.2" rx="12" fill="#000000" opacity="0.6" filter="url(#sh60)"/>
+<g clip-path="url(#c61)"><rect x="1035.264" y="220.336" width="329.47200000000004" height="185.32800000000003" fill="url(#g62)"/><circle cx="1134.1" cy="298.2" r="24.1" fill="#F3C9A6" opacity="0.9"/><path d="M1035.264,350.0656 C1117.6319999999998,316.70656 1183.5264,335.23936000000003 1239.5366399999998,327.82624000000004 S1331.7887999999998,313.0 1364.7359999999999,331.5328 L1364.7359999999999,405.66400000000004 L1035.264,405.66400000000004 Z" fill="#27324A"/><path d="M1035.264,372.30496000000005 C1134.1055999999999,350.0656 1216.4735999999998,379.71808000000004 1364.7359999999999,357.47872000000007 L1364.7359999999999,405.66400000000004 L1035.264,405.66400000000004 Z" fill="#1B2436"/><rect x="1033.6" y="321.9" width="316.8" height="80.2" fill="url(#s63)"/><rect x="1049.6" y="380.1" width="284.8" height="6" rx="3" fill="#F4F1EC" fill-opacity="0.28"/><rect x="1049.6" y="380.1" width="165.2" height="6" rx="3" fill="#EFAA90"/><rect x="1033.6" y="223.9" width="316.8" height="80.2" fill="url(#sheen64)"/></g>
+<text x="1048.0" y="442.1" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="start">Les Tilleuls</text>
+<text x="1048.0" y="476.1" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">S2 · É4 · encore 32 min</text>
+<path d="M1286.3999999999999,255.9 h36 m-11,-9 l11,9 l-11,9" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1274.4" y="263.9" font-family="Inter" font-size="24" font-weight="600" fill="#FFFFFF" text-anchor="end">dernier appui</text>
+<text x="1512.0" y="188.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Contraste renforcé : anneau</text>
+<g clip-path="url(#c65)"><rect x="1497.6" y="223.9" width="316.8" height="178.20000000000002" fill="url(#g66)"/><circle cx="1592.6" cy="298.7" r="23.2" fill="#F3C9A6" opacity="0.9"/><path d="M1497.6,348.64 C1576.8,316.564 1640.1599999999999,334.384 1694.0159999999998,327.25600000000003 S1782.7199999999998,313.0 1814.3999999999999,330.82 L1814.3999999999999,402.1 L1497.6,402.1 Z" fill="#27324A"/><path d="M1497.6,370.024 C1592.6399999999999,348.64 1671.84,377.15200000000004 1814.3999999999999,355.76800000000003 L1814.3999999999999,402.1 L1497.6,402.1 Z" fill="#1B2436"/><rect x="1497.6" y="321.9" width="316.8" height="80.2" fill="url(#s67)"/><rect x="1513.6" y="380.1" width="284.8" height="6" rx="3" fill="#F4F1EC" fill-opacity="0.28"/><rect x="1513.6" y="380.1" width="165.2" height="6" rx="3" fill="#EFAA90"/></g>
+<rect x="1491.6" y="217.9" width="328.8" height="190.2" rx="18.0" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<text x="1512.0" y="442.1" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="start">Les Tilleuls</text>
+<text x="1512.0" y="476.1" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">S2 · É4 · encore 32 min</text>
+<text x="120.0" y="546.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Repos</text>
+<g clip-path="url(#c68)"><rect x="120" y="590" width="180" height="270" fill="url(#g69)"/><circle cx="174.0" cy="703.4" r="23.4" fill="#F1D3C8" opacity="0.9"/><circle cx="174.0" cy="792.5" r="121.5" fill="#2E2442" opacity="0.9"/><circle cx="255.0" cy="833.0" r="102.6" fill="#211A2E" opacity="0.95"/><text x="136.0" y="634.0" font-family="Inter Display" font-weight="700" font-size="26" fill="#FFFFFF" fill-opacity="0.92">Sept lunes</text></g>
+<text x="356.0" y="546.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Focus</text>
+<rect x="347.0" y="596.5" width="198.0" height="297.0" rx="12" fill="#000000" opacity="0.6" filter="url(#sh70)"/>
+<g clip-path="url(#c71)"><rect x="347.0" y="576.5" width="198.00000000000003" height="297.0" fill="url(#g72)"/><circle cx="406.4" cy="701.2" r="25.7" fill="#F1D3C8" opacity="0.9"/><circle cx="406.4" cy="799.2" r="133.7" fill="#2E2442" opacity="0.9"/><circle cx="495.5" cy="843.8" r="112.9" fill="#211A2E" opacity="0.95"/><text x="363.0" y="620.5" font-family="Inter Display" font-weight="700" font-size="26" fill="#FFFFFF" fill-opacity="0.92">Sept lunes</text><rect x="347.0" y="576.5" width="198.0" height="133.7" fill="url(#sheen73)"/></g>
+<text x="592.0" y="546.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Appui · 0,97</text>
+<rect x="586.0" y="593.0" width="192.1" height="288.1" rx="12" fill="#000000" opacity="0.6" filter="url(#sh74)"/>
+<g clip-path="url(#c75)"><rect x="585.97" y="580.955" width="192.06" height="288.09" fill="url(#g76)"/><circle cx="643.6" cy="702.0" r="25.0" fill="#F1D3C8" opacity="0.9"/><circle cx="643.6" cy="797.0" r="129.6" fill="#2E2442" opacity="0.9"/><circle cx="730.0" cy="840.2" r="109.5" fill="#211A2E" opacity="0.95"/><text x="602.0" y="625.0" font-family="Inter Display" font-weight="700" font-size="26" fill="#FFFFFF" fill-opacity="0.92">Sept lunes</text><rect x="586.0" y="581.0" width="192.1" height="129.6" fill="url(#sheen77)"/></g>
+<text x="828.0" y="546.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Repli : échelle seule</text>
+<g clip-path="url(#c78)"><rect x="819.0" y="576.5" width="198.00000000000003" height="297.0" fill="url(#g79)"/><circle cx="878.4" cy="701.2" r="25.7" fill="#F1D3C8" opacity="0.9"/><circle cx="878.4" cy="799.2" r="133.7" fill="#2E2442" opacity="0.9"/><circle cx="967.5" cy="843.8" r="112.9" fill="#211A2E" opacity="0.95"/><text x="835.0" y="620.5" font-family="Inter Display" font-weight="700" font-size="26" fill="#FFFFFF" fill-opacity="0.92">Sept lunes</text><rect x="819.0" y="576.5" width="198.0" height="133.7" fill="url(#sheen80)"/></g>
+<text x="120.0" y="930.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Boutons : repos sur fond uni, repos sur image, focus, appui</text>
+<rect x="120.0" y="958.0" width="232.5" height="68" rx="20" fill="#212836"/>
+<text x="236.3" y="1003.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">Réessayer</text>
+<rect x="392.5" y="958.0" width="305.7" height="68" rx="20" fill="#F4F1EC" fill-opacity="0.14"/>
+<text x="545.4" y="1003.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">Depuis le début</text>
+<rect x="729.7" y="966.3" width="355.3" height="71.4" rx="21.0" fill="#000" opacity="0.45" filter="url(#bs81)"/>
+<rect x="729.7" y="956.3" width="355.3" height="71.4" rx="21.0" fill="#F4F1EC"/>
+<text x="907.4" y="1003.5" font-family="Inter" font-size="31.5" font-weight="600" fill="#0D1017" text-anchor="middle">Reprendre à 41:12</text>
+<rect x="1113.4" y="967.4" width="344.6" height="69.3" rx="20.4" fill="#000" opacity="0.45" filter="url(#bs82)"/>
+<rect x="1113.4" y="957.4" width="344.6" height="69.3" rx="20.4" fill="#F4F1EC"/>
+<text x="1285.7" y="1003.2" font-family="Inter" font-size="30.6" font-weight="600" fill="#0D1017" text-anchor="middle">Reprendre à 41:12</text>
+<g clip-path="url(#art84)"><g id="art"><rect x="1140" y="590" width="660" height="300" fill="url(#g83)"/><circle cx="1588.8" cy="716.0" r="39.0" fill="#C9D3F5" opacity="0.9"/><rect x="1140" y="776.0" width="660" height="114.0" fill="#252038"/><rect x="1219.2" y="794.0" width="330.0" height="3.6" fill="#C9D3F5" opacity="0.35"/><rect x="1278.6" y="816.5" width="277.2" height="3.6" fill="#C9D3F5" opacity="0.28"/><rect x="1338.0" y="839.0" width="224.4" height="3.6" fill="#C9D3F5" opacity="0.21"/><rect x="1397.4" y="861.5" width="171.6" height="3.6" fill="#C9D3F5" opacity="0.14"/></g></g>
+<text x="1140.0" y="546.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Panneau de matériau sur image floutée</text>
+<rect x="1290" y="630" width="486" height="252" rx="32" fill="#000" opacity="0.45" filter="url(#ps87)"/>
+<g clip-path="url(#mc85)"><use href="#art" filter="url(#mb86)"/><rect x="1290" y="614" width="486" height="252" fill="#141925" fill-opacity="0.8"/><rect x="1290" y="614" width="486" height="2" fill="#F4F1EC" fill-opacity="0.12"/></g>
+<text x="1322.0" y="672.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="start">Audio et sous-titres</text>
+<rect x="1306" y="696" width="454" height="48" rx="12" fill="#F4F1EC"/>
+<text x="1322.0" y="730.0" font-family="Inter" font-size="30" font-weight="600" fill="#0D1017" text-anchor="start">Français 5.1</text>
+<text x="1322.0" y="782.0" font-family="Inter" font-size="30" font-weight="500" fill="#F4F1EC" text-anchor="start">Anglais 5.1</text>
+<text x="1322.0" y="834.0" font-family="Inter" font-size="30" font-weight="500" fill="#F4F1EC" text-anchor="start">Sous-titres : aucun</text>
+<rect x="96" y="54" width="1728" height="972" fill="none" stroke="#38E1FF" stroke-width="2" stroke-dasharray="10 6"/>
+<rect x="120" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="262" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="404" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="546" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="688" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="830" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="972" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1114" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1256" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1398" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1540" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1682" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/></svg>

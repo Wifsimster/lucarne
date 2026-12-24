@@ -1,0 +1,72 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [],
+  "categories": {
+    "correctness": "off"
+  },
+  "env": {
+    "builtin": true
+  },
+  "ignorePatterns": ["**/node_modules/**", "**/dist/**", "**/build/**", "docs/**", ".yarn/**"],
+  "overrides": [
+    {
+      "files": ["**/*.ts", "**/*.tsx"],
+      "rules": {
+        "prefer-const": "error",
+        "react/jsx-filename-extension": [
+          "error",
+          {
+            "extensions": [".tsx"]
+          }
+        ],
+        "no-unused-vars": [
+          "error",
+          {
+            "argsIgnorePattern": "^_"
+          }
+        ],
+        "react/rules-of-hooks": "error",
+        "react/exhaustive-deps": "error",
+        "typescript/no-explicit-any": "error"
+      },
+      "plugins": ["react", "typescript"]
+    },
+    {
+      "files": ["**/*.mjs"],
+      "rules": {
+        "prefer-const": "error"
+      },
+      "env": {
+        "es2026": true
+      }
+    },
+    {
+      "files": [
+        "packages/**/*.ts",
+        "packages/**/*.tsx",
+        "packages/**/*.mjs",
+        "apps/**/src/**/*.ts",
+        "apps/**/src/**/*.tsx"
+      ],
+      "rules": {
+        "no-console": "error"
+      }
+    },
+    {
+      "files": [
+        "apps/vega/src/bench/log.ts",
+        "packages/shared-ui/src/utils/playerLog.ts",
+        "packages/shared-ui/src/utils/navLog.ts"
+      ],
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
+      "files": ["packages/**/scripts/**"],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ]
+}

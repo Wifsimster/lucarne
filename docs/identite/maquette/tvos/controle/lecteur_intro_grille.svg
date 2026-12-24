@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><linearGradient id="g88" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22303F"/><stop offset="1" stop-color="#7F96AE"/></linearGradient>
+<linearGradient id="vbottom" x1="0" y1="0" x2="0" y2="1"><stop offset="0.4" stop-color="#0D1017" stop-opacity="0"/><stop offset="0.72" stop-color="#0D1017" stop-opacity="0.86"/><stop offset="1" stop-color="#0D1017" stop-opacity="1"/></linearGradient>
+<clipPath id="mc89"><rect x="1384.919921875" y="742" width="415.080078125" height="164" rx="32"/></clipPath>
+<filter id="mb90" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="36"/></filter>
+<filter id="ps91" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="24.0"/></filter>
+<filter id="bs92" x="-30%" y="-60%" width="160%" height="260%"><feGaussianBlur stdDeviation="10.0"/></filter></defs><rect width="1920" height="1080" fill="#0D1017"/>
+<g id="art"><rect x="0" y="0" width="1920" height="1080" fill="url(#g88)"/><circle cx="1305.6" cy="453.6" r="140.4" fill="#DCE6F2" opacity="0.9"/><path d="M0,756.0 C480.0,561.6 864.0,669.6 1190.4,626.4 S1728.0,540.0 1920,648.0 L1920,1080 L0,1080 Z" fill="#1F2B39"/><path d="M0,885.5999999999999 C576.0,756.0 1056.0,928.8 1920,799.2 L1920,1080 L0,1080 Z" fill="#151E29"/></g>
+<rect width="1920" height="1080" fill="url(#vbottom)"/>
+<text x="120.0" y="966.0" font-family="Inter" font-size="24" font-weight="600" fill="#F4F1EC" text-anchor="start">Les Tilleuls · S2 · É4</text>
+<text x="1800.0" y="966.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="end">encore 41 min</text>
+<rect x="120" y="986" width="1680" height="6" rx="3" fill="#F4F1EC" fill-opacity="0.28"/>
+<rect x="120" y="986" width="48.0" height="6" rx="3" fill="#EFAA90"/>
+<rect x="1384.919921875" y="758" width="415.080078125" height="164" rx="32" fill="#000" opacity="0.45" filter="url(#ps91)"/>
+<g clip-path="url(#mc89)"><use href="#art" filter="url(#mb90)"/><rect x="1384.919921875" y="742" width="415.080078125" height="164" fill="#141925" fill-opacity="0.8"/><rect x="1384.919921875" y="742" width="415.080078125" height="2" fill="#F4F1EC" fill-opacity="0.12"/></g>
+<text x="1408.9" y="790.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Générique · encore 46 s</text>
+<rect x="1399.7" y="822.3" width="385.4" height="71.4" rx="21.0" fill="#000" opacity="0.45" filter="url(#bs92)"/>
+<rect x="1399.7" y="812.3" width="385.4" height="71.4" rx="21.0" fill="#F4F1EC"/>
+<text x="1592.5" y="859.5" font-family="Inter" font-size="31.5" font-weight="600" fill="#0D1017" text-anchor="middle">Passer le générique</text>
+<rect x="96" y="54" width="1728" height="972" fill="none" stroke="#38E1FF" stroke-width="2" stroke-dasharray="10 6"/>
+<rect x="120" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="262" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="404" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="546" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="688" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="830" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="972" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1114" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1256" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1398" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1540" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1682" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/></svg>

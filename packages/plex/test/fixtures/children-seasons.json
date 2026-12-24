@@ -1,0 +1,29 @@
+{
+  "MediaContainer": {
+    "size": 2,
+    "Metadata": [
+      {
+        "ratingKey": "300",
+        "type": "season",
+        "title": "Épisodes spéciaux",
+        "index": 0,
+        "parentRatingKey": "200",
+        "parentTitle": "Les Tilleuls",
+        "leafCount": 1,
+        "viewedLeafCount": 1,
+        "thumb": "/library/metadata/300/thumb/1700000009"
+      },
+      {
+        "ratingKey": "201",
+        "type": "season",
+        "title": "Saison 2",
+        "index": 2,
+        "parentRatingKey": "200",
+        "parentTitle": "Les Tilleuls",
+        "leafCount": 8,
+        "viewedLeafCount": 3,
+        "thumb": "/library/metadata/201/thumb/1700000010"
+      }
+    ]
+  }
+}

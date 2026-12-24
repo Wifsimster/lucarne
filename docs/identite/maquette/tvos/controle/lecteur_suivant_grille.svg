@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><linearGradient id="g93" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3B43"/><stop offset="1" stop-color="#6FA3A0"/></linearGradient>
+<linearGradient id="vbottom" x1="0" y1="0" x2="0" y2="1"><stop offset="0.4" stop-color="#0D1017" stop-opacity="0"/><stop offset="0.72" stop-color="#0D1017" stop-opacity="0.86"/><stop offset="1" stop-color="#0D1017" stop-opacity="1"/></linearGradient>
+<clipPath id="mc94"><rect x="1040" y="696" width="760" height="210" rx="32"/></clipPath>
+<filter id="mb95" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="36"/></filter>
+<filter id="ps96" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="24.0"/></filter>
+<clipPath id="c97"><rect x="1064.0" y="720.0" width="288.0" height="162.0" rx="12"/></clipPath>
+<linearGradient id="g98" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2E4F"/><stop offset="1" stop-color="#B07A8E"/></linearGradient>
+<filter id="bs99" x="-30%" y="-60%" width="160%" height="260%"><feGaussianBlur stdDeviation="10.0"/></filter>
+<clipPath id="cd100"><rect x="1040" y="696" width="760" height="210" rx="32"/></clipPath></defs><rect width="1920" height="1080" fill="#0D1017"/>
+<g id="art"><rect x="0" y="0" width="1920" height="1080" fill="url(#g93)"/><circle cx="1305.6" cy="453.6" r="140.4" fill="#E7F0E8" opacity="0.9"/><rect x="0" y="669.6" width="1920" height="410.4" fill="#1D3940"/><rect x="230.39999999999998" y="734.4" width="960.0" height="13.0" fill="#E7F0E8" opacity="0.35"/><rect x="403.2" y="815.4" width="806.4" height="13.0" fill="#E7F0E8" opacity="0.28"/><rect x="576.0" y="896.4" width="652.8" height="13.0" fill="#E7F0E8" opacity="0.21"/><rect x="748.8000000000001" y="977.4" width="499.2" height="13.0" fill="#E7F0E8" opacity="0.14"/></g>
+<rect width="1920" height="1080" fill="url(#vbottom)"/>
+<text x="120.0" y="966.0" font-family="Inter" font-size="24" font-weight="600" fill="#F4F1EC" text-anchor="start">Les Tilleuls · S2 · É4</text>
+<text x="1800.0" y="966.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="end">encore 1 min</text>
+<rect x="120" y="986" width="1680" height="6" rx="3" fill="#F4F1EC" fill-opacity="0.28"/>
+<rect x="120" y="986" width="1634.7" height="6" rx="3" fill="#EFAA90"/>
+<rect x="1040" y="712" width="760" height="210" rx="32" fill="#000" opacity="0.45" filter="url(#ps96)"/>
+<g clip-path="url(#mc94)"><use href="#art" filter="url(#mb95)"/><rect x="1040" y="696" width="760" height="210" fill="#141925" fill-opacity="0.8"/><rect x="1040" y="696" width="760" height="2" fill="#F4F1EC" fill-opacity="0.12"/></g>
+<g clip-path="url(#c97)"><rect x="1064" y="720" width="288" height="162" fill="url(#g98)"/><circle cx="1150.4" cy="788.0" r="21.1" fill="#F1D3C8" opacity="0.9"/><path d="M1043.8,882 L1064.0,825.3 L1084.2,882 Z" fill="#2E2442"/><path d="M1079.8,882 L1100.0,801.0 L1120.2,882 Z" fill="#211A2E"/><path d="M1115.8,882 L1136.0,809.1 L1156.2,882 Z" fill="#2E2442"/><path d="M1151.8,882 L1172.0,817.2 L1192.2,882 Z" fill="#211A2E"/><path d="M1187.8,882 L1208.0,825.3 L1228.2,882 Z" fill="#2E2442"/><path d="M1223.8,882 L1244.0,801.0 L1264.2,882 Z" fill="#211A2E"/><path d="M1259.8,882 L1280.0,809.1 L1300.2,882 Z" fill="#2E2442"/><path d="M1295.8,882 L1316.0,817.2 L1336.2,882 Z" fill="#211A2E"/><path d="M1331.8,882 L1352.0,825.3 L1372.2,882 Z" fill="#2E2442"/></g>
+<text x="1384.0" y="744.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Épisode suivant · dans 8 s</text>
+<text x="1384.0" y="786.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="start">5 · Le four à bois</text>
+<rect x="1376.3" y="822.3" width="325.5" height="71.4" rx="21.0" fill="#000" opacity="0.45" filter="url(#bs99)"/>
+<rect x="1376.3" y="812.3" width="325.5" height="71.4" rx="21.0" fill="#F4F1EC"/>
+<text x="1539.0" y="859.5" font-family="Inter" font-size="31.5" font-weight="600" fill="#0D1017" text-anchor="middle">Épisode suivant</text>
+<g clip-path="url(#cd100)"><rect x="1040" y="900" width="760" height="6" fill="#F4F1EC" fill-opacity="0.28"/><rect x="1040" y="900" width="152.0" height="6" fill="#EFAA90"/></g>
+<rect x="96" y="54" width="1728" height="972" fill="none" stroke="#38E1FF" stroke-width="2" stroke-dasharray="10 6"/>
+<rect x="120" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="262" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="404" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="546" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="688" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="830" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="972" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1114" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1256" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1398" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1540" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1682" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/></svg>

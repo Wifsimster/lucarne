@@ -1,0 +1,93 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "Hub": [
+      {
+        "key": "/hubs/continueWatching/items",
+        "hubIdentifier": "home.continue",
+        "title": "Reprendre",
+        "type": "mixed",
+        "size": 3,
+        "Metadata": [
+          {
+            "ratingKey": "101",
+            "type": "movie",
+            "title": "La Lanterne du phare",
+            "year": 2019,
+            "duration": 7200000,
+            "viewOffset": 2472000,
+            "thumb": "/library/metadata/101/thumb/1700000001",
+            "art": "/library/metadata/101/art/1700000001",
+            "Media": [
+              {
+                "id": 1001,
+                "videoResolution": "1080",
+                "container": "mkv",
+                "videoCodec": "h264",
+                "audioCodec": "ac3",
+                "Part": [
+                  {
+                    "id": 2001,
+                    "key": "/library/parts/2001/1700000001/file.mkv",
+                    "duration": 7200000,
+                    "container": "mkv",
+                    "Stream": [
+                      { "id": 3001, "streamType": 1, "codec": "h264" },
+                      {
+                        "id": 3002,
+                        "streamType": 2,
+                        "codec": "ac3",
+                        "channels": 6,
+                        "language": "Français",
+                        "languageTag": "fr",
+                        "languageCode": "fra",
+                        "displayTitle": "Français (AC3 5.1)",
+                        "selected": true
+                      },
+                      {
+                        "id": 3003,
+                        "streamType": 2,
+                        "codec": "aac",
+                        "channels": 2,
+                        "language": "English",
+                        "languageTag": "en",
+                        "languageCode": "eng",
+                        "displayTitle": "English (AAC Stereo)"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ratingKey": "212",
+            "type": "episode",
+            "title": "Le retour des marées",
+            "grandparentTitle": "Les Tilleuls",
+            "grandparentRatingKey": "200",
+            "grandparentThumb": "/library/metadata/200/thumb/1700000002",
+            "parentRatingKey": "201",
+            "parentTitle": "Saison 2",
+            "parentIndex": 2,
+            "index": 4,
+            "duration": 2700000,
+            "viewOffset": 780000,
+            "thumb": "/library/metadata/212/thumb/1700000002"
+          },
+          {
+            "ratingKey": "102",
+            "type": "movie",
+            "title": "Sous la neige",
+            "year": 2021,
+            "duration": 6000000,
+            "viewOffset": 600000,
+            "thumb": "/library/metadata/102/thumb/1700000003",
+            "art": "/library/metadata/102/art/1700000003"
+          },
+          { "ratingKey": "9", "type": "track", "title": "Ignorée" }
+        ]
+      }
+    ]
+  }
+}

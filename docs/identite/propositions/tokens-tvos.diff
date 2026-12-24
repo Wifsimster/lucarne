@@ -1,0 +1,41 @@
+--- a/docs/identite/tokens.json
++++ b/docs/identite/tokens.json
+@@ -99,7 +99,7 @@
+     }
+   },
+   "contrast": {
+-    "$description": "Rapports WCAG 2.x recalculés par src/build.py (luminance relative). Seuils : 4,5:1 pour tout texte, 3:1 pour l'anneau de focus et la progression (non-texte). Les paires du matériau supposent l'image floutée toute blanche, le pire cas.",
++    "$description": "Rapports WCAG 2.x recalculés par src/build.py (luminance relative). Seuils : 4,5:1 pour tout texte, 3:1 pour l'anneau de focus et la progression (non-texte). Les paires du matériau supposent l'image floutée toute blanche, le pire cas. Les paires du matériau supposent l'image floutée toute blanche, le pire cas.",
+     "pairs": [
+       {
+         "fg": "text",
+@@ -478,6 +478,14 @@
+       "height": 0.5,
+       "usage": "part de la hauteur de la carte couverte par le reflet focusSheen"
+     },
++    "edge": {
++      "height": 3,
++      "usage": "épaisseur du filet focusEdge au bord haut de la carte qui a le focus"
++    },
++    "dim": {
++      "opacity": 0.55,
++      "usage": "opacité des cartes qui n'ont pas le focus tant qu'une carte du groupe (grille ou rangée) l'a : la carte qui a le focus ressort à 3 m. Opacité seulement, jamais de changement de mise en page"
++    },
+     "parallax": {
+       "shift": 8,
+       "overscan": 1.04,
+@@ -487,14 +495,6 @@
+     },
+     "durationMs": 200,
+     "easing": "cubic-bezier(0.2, 0, 0, 1)",
+-    "edge": {
+-      "height": 3,
+-      "usage": "épaisseur du filet focusEdge au bord haut de la carte qui a le focus"
+-    },
+-    "dim": {
+-      "opacity": 0.55,
+-      "usage": "opacité des cartes qui n'ont pas le focus tant qu'une carte du groupe (grille ou rangée) l'a : la carte qui a le focus ressort à 3 m. Opacité seulement, jamais de changement de mise en page"
+-    },
+     "unfocused": "le focus se lit par l'échelle (1,10 reprendre, 1,12 à suivre, 1,15 affiche), l'ombre, le reflet, le filet clair, les cartes voisines atténuées (dim) et le titre qui passe en text"
+   },
+   "motion": {

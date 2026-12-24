@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "lucarne",
+    "slug": "lucarne",
+    "scheme": "lucarne",
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#0D1017",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "experiments": {
+      "tsconfigPaths": false
+    },
+    "android": {
+      "package": "ovh.battistella.lucarne"
+    },
+    "web": {
+      "name": "lucarne",
+      "backgroundColor": "#0D1017",
+      "favicon": "./assets/icon.png"
+    },
+    "plugins": [
+      "./plugins/withKotlinJvmTarget",
+      "./plugins/withKeyEvent",
+      [
+        "@react-native-tvos/config-tv",
+        {
+          "androidTVBanner": "./assets/tv-banner.png"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "2.0.21",
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 34,
+            "minSdkVersion": 24
+          }
+        }
+      ],
+      [
+        "react-native-video",
+        {
+          "enableNotificationControls": false,
+          "enableBackgroundAudio": false,
+          "enableADSExtension": false,
+          "enableCacheExtension": false,
+          "androidExtensions": {
+            "useExoplayerRtsp": false,
+            "useExoplayerSmoothStreaming": true,
+            "useExoplayerHls": true,
+            "useExoplayerDash": false
+          }
+        }
+      ]
+    ]
+  }
+}

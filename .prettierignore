@@ -1,0 +1,8 @@
+docs/
+**/node_modules/
+**/dist/
+yarn.lock
+.yarn/
+# Généré par packages/shared-ui/scripts/generate-theme.mjs
+packages/shared-ui/src/theme/tokens.ts
+packages/shared-ui/src/theme/fonts.ts

@@ -1,0 +1,9 @@
+{
+  "extends": "../../apps/vega/tsconfig.json",
+  "compilerOptions": {
+    "typeRoots": ["../../apps/vega/node_modules/@types", "../../apps/vega/node_modules"],
+    "types": ["@amazon-devices/react-native-kepler"]
+  },
+  "include": ["src/**/*.vega.ts", "src/**/*.vega.tsx", "src/**/*.kepler.ts", "src/index.ts"],
+  "exclude": []
+}

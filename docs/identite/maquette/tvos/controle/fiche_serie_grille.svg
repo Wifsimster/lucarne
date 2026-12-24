@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><linearGradient id="g36" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F3B2A"/><stop offset="1" stop-color="#93A673"/></linearGradient>
+<linearGradient id="vside" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0D1017" stop-opacity="0.92"/><stop offset="0.58" stop-color="#0D1017" stop-opacity="0.8"/><stop offset="0.86" stop-color="#0D1017" stop-opacity="0"/></linearGradient>
+<linearGradient id="vbottom" x1="0" y1="0" x2="0" y2="1"><stop offset="0.4" stop-color="#0D1017" stop-opacity="0"/><stop offset="0.72" stop-color="#0D1017" stop-opacity="0.86"/><stop offset="1" stop-color="#0D1017" stop-opacity="1"/></linearGradient>
+<clipPath id="mc37"><path d="M0,1080 L0,584 Q0,552 32,552 L1888,552 Q1920,552 1920,584 L1920,1080 Z"/></clipPath>
+<filter id="mb38" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="36"/></filter>
+<filter id="sh39" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="20.0"/></filter>
+<clipPath id="c40"><rect x="100.8" y="653.2" width="422.4" height="237.6" rx="12"/></clipPath>
+<linearGradient id="g41" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2E4F"/><stop offset="1" stop-color="#B07A8E"/></linearGradient>
+<linearGradient id="s42" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D1017" stop-opacity="0"/><stop offset="1" stop-color="#0D1017" stop-opacity="0.75"/></linearGradient>
+<linearGradient id="sheen43" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<clipPath id="c44"><rect x="536.0" y="664.0" width="384.0" height="216.0" rx="12"/></clipPath>
+<linearGradient id="g45" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22303F"/><stop offset="1" stop-color="#7F96AE"/></linearGradient>
+<clipPath id="c46"><rect x="952.0" y="664.0" width="384.0" height="216.0" rx="12"/></clipPath>
+<linearGradient id="g47" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D3326"/><stop offset="1" stop-color="#C2A272"/></linearGradient>
+<clipPath id="c48"><rect x="1368.0" y="664.0" width="384.0" height="216.0" rx="12"/></clipPath>
+<linearGradient id="g49" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2440"/><stop offset="1" stop-color="#5D6FA8"/></linearGradient>
+<clipPath id="c50"><rect x="1784.0" y="664.0" width="384.0" height="216.0" rx="12"/></clipPath>
+<linearGradient id="g51" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F3B2A"/><stop offset="1" stop-color="#93A673"/></linearGradient></defs><rect width="1920" height="1080" fill="#0D1017"/>
+<g id="art" transform="translate(1920,0) scale(-1,1)"><rect x="0" y="0" width="1920" height="1080" fill="url(#g36)"/><circle cx="576.0" cy="453.6" r="140.4" fill="#EEF2D8" opacity="0.9"/><path d="M-134.4,1080 L0.0,702.0 L134.4,1080 Z" fill="#283322"/><path d="M105.6,1080 L240.0,540.0 L374.4,1080 Z" fill="#1A2217"/><path d="M345.6,1080 L480.0,594.0 L614.4,1080 Z" fill="#283322"/><path d="M585.6,1080 L720.0,648.0 L854.4,1080 Z" fill="#1A2217"/><path d="M825.6,1080 L960.0,702.0 L1094.4,1080 Z" fill="#283322"/><path d="M1065.6,1080 L1200.0,540.0 L1334.4,1080 Z" fill="#1A2217"/><path d="M1305.6,1080 L1440.0,594.0 L1574.4,1080 Z" fill="#283322"/><path d="M1545.6,1080 L1680.0,648.0 L1814.4,1080 Z" fill="#1A2217"/><path d="M1785.6,1080 L1920.0,702.0 L2054.4,1080 Z" fill="#283322"/></g>
+<rect width="1920" height="1080" fill="url(#vside)"/>
+<rect width="1920" height="1080" fill="url(#vbottom)"/>
+<text x="120.0" y="150.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Séries</text>
+<text x="120.0" y="238.0" font-family="Inter Display" font-size="76" font-weight="700" fill="#F4F1EC" text-anchor="start" letter-spacing="-0.76">Les Tilleuls</text>
+<text x="120.0" y="296.0" font-family="Inter" font-size="30" font-weight="500" fill="#B4BAC6" text-anchor="start">3 saisons · 2022 · Comédie dramatique</text>
+<rect x="700.0" y="268" width="113.8" height="34" rx="8" fill="none" stroke="#B4BAC6" stroke-width="2"/>
+<text x="756.9" y="294.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="middle">4K HDR</text>
+<rect x="825.8" y="268" width="55.6" height="34" rx="8" fill="#EFAA90"/>
+<text x="853.6" y="294.0" font-family="Inter" font-size="24" font-weight="600" fill="#0D1017" text-anchor="middle">VF</text>
+<text x="120.0" y="358.0" font-family="Inter" font-size="30" font-weight="400" fill="#B4BAC6" text-anchor="start">Dans un village de la Drôme, une famille tient la dernière</text>
+<text x="120.0" y="402.0" font-family="Inter" font-size="30" font-weight="400" fill="#B4BAC6" text-anchor="start">boulangerie du canton et refuse de la vendre.</text>
+<rect x="120.0" y="430.0" width="341.0" height="68" rx="20" fill="#F4F1EC" fill-opacity="0.14"/>
+<text x="290.5" y="475.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">Reprendre S2 · É4</text>
+<rect x="485.0" y="430.0" width="305.7" height="68" rx="20" fill="#F4F1EC" fill-opacity="0.14"/>
+<text x="637.8" y="475.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">Depuis le début</text>
+<rect x="814.7" y="430.0" width="367.2" height="68" rx="20" fill="#F4F1EC" fill-opacity="0.14"/>
+<text x="998.3" y="475.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">Audio et sous-titres</text>
+<g clip-path="url(#mc37)"><use href="#art" filter="url(#mb38)"/><rect x="0" y="552" width="1920" height="528" fill="#141925" fill-opacity="0.8"/><rect x="0" y="552" width="1920" height="2" fill="#F4F1EC" fill-opacity="0.12"/></g>
+<text x="203.0" y="616.0" font-family="Inter" font-size="30" font-weight="500" fill="#B4BAC6" text-anchor="middle">Saison 1</text>
+<rect x="301.9" y="582" width="171.9" height="48" rx="24" fill="#F4F1EC" fill-opacity="0.22"/>
+<text x="387.9" y="616.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">Saison 2</text>
+<text x="576.0" y="616.0" font-family="Inter" font-size="30" font-weight="500" fill="#B4BAC6" text-anchor="middle">Saison 3</text>
+<text x="1800.0" y="616.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="end">8 épisodes</text>
+<g clip-path="url(#c44)"><rect x="536" y="664" width="384" height="216" fill="url(#g45)"/><circle cx="797.1" cy="754.7" r="28.1" fill="#DCE6F2" opacity="0.9"/><path d="M509.1,880 L536.0,804.4 L562.9,880 Z" fill="#1F2B39"/><path d="M557.1,880 L584.0,772.0 L610.9,880 Z" fill="#151E29"/><path d="M605.1,880 L632.0,782.8 L658.9,880 Z" fill="#1F2B39"/><path d="M653.1,880 L680.0,793.6 L706.9,880 Z" fill="#151E29"/><path d="M701.1,880 L728.0,804.4 L754.9,880 Z" fill="#1F2B39"/><path d="M749.1,880 L776.0,772.0 L802.9,880 Z" fill="#151E29"/><path d="M797.1,880 L824.0,782.8 L850.9,880 Z" fill="#1F2B39"/><path d="M845.1,880 L872.0,793.6 L898.9,880 Z" fill="#151E29"/><path d="M893.1,880 L920.0,804.4 L946.9,880 Z" fill="#1F2B39"/></g>
+<text x="536.0" y="924.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">5 · Le four à bois</text>
+<g clip-path="url(#c46)"><rect x="952" y="664" width="384" height="216" fill="url(#g47)"/><circle cx="1067.2" cy="754.7" r="28.1" fill="#F5E2BC" opacity="0.9"/><rect x="952.0" y="826.0" width="30.7" height="54.0" fill="#352C20"/><rect x="986.6" y="800.1" width="49.9" height="79.9" fill="#231D15"/><rect x="1001.5" y="824.1" width="9.0" height="9.0" fill="#F5E2BC" opacity="0.7"/><rect x="1040.3" y="774.2" width="69.1" height="105.8" fill="#352C20"/><rect x="1113.3" y="748.2" width="30.7" height="131.8" fill="#231D15"/><rect x="1147.8" y="826.0" width="49.9" height="54.0" fill="#352C20"/><rect x="1162.8" y="842.2" width="9.0" height="9.0" fill="#F5E2BC" opacity="0.7"/><rect x="1201.6" y="800.1" width="69.1" height="79.9" fill="#231D15"/><rect x="1274.6" y="774.2" width="30.7" height="105.8" fill="#352C20"/><rect x="1309.1" y="748.2" width="49.9" height="131.8" fill="#231D15"/><rect x="1324.1" y="787.8" width="9.0" height="9.0" fill="#F5E2BC" opacity="0.7"/></g>
+<text x="952.0" y="924.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">6 · Retour de Lyon</text>
+<g clip-path="url(#c48)"><rect x="1368" y="664" width="384" height="216" fill="url(#g49)"/><circle cx="1629.1" cy="754.7" r="28.1" fill="#C9D3F5" opacity="0.9"/><circle cx="1483.2" cy="826.0" r="97.2" fill="#252038" opacity="0.9"/><circle cx="1656.0" cy="858.4" r="82.1" fill="#191628" opacity="0.95"/></g>
+<text x="1368.0" y="924.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">7 · L'inventaire</text>
+<g clip-path="url(#c50)"><rect x="1784" y="664" width="384" height="216" fill="url(#g51)"/><circle cx="1899.2" cy="754.7" r="28.1" fill="#EEF2D8" opacity="0.9"/><rect x="1784" y="797.92" width="384" height="82.08" fill="#283322"/><rect x="1830.08" y="810.9" width="192.0" height="2.6" fill="#EEF2D8" opacity="0.35"/><rect x="1864.64" y="827.1" width="161.3" height="2.6" fill="#EEF2D8" opacity="0.28"/><rect x="1899.2" y="843.3" width="130.6" height="2.6" fill="#EEF2D8" opacity="0.21"/><rect x="1933.76" y="859.5" width="99.8" height="2.6" fill="#EEF2D8" opacity="0.14"/></g>
+<text x="1784.0" y="924.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">8 · Les vendanges</text>
+<rect x="100.8" y="673.2" width="422.4" height="237.6" rx="12" fill="#000000" opacity="0.6" filter="url(#sh39)"/>
+<g clip-path="url(#c40)"><rect x="100.79999999999998" y="653.2" width="422.40000000000003" height="237.60000000000002" fill="url(#g41)"/><circle cx="227.5" cy="753.0" r="30.9" fill="#F1D3C8" opacity="0.9"/><path d="M100.79999999999998,819.52 C206.39999999999998,776.7520000000001 290.88,800.5120000000001 362.688,791.008 S480.96000000000004,772.0 523.2,795.76 L523.2,890.8000000000001 L100.79999999999998,890.8000000000001 Z" fill="#2E2442"/><path d="M100.79999999999998,848.032 C227.51999999999998,819.52 333.12,857.5360000000001 523.2,829.0240000000001 L523.2,890.8000000000001 L100.79999999999998,890.8000000000001 Z" fill="#211A2E"/><rect x="100.8" y="783.9" width="422.4" height="106.9" fill="url(#s42)"/><rect x="116.8" y="868.8" width="390.4" height="6" rx="3" fill="#F4F1EC" fill-opacity="0.28"/><rect x="116.8" y="868.8" width="226.4" height="6" rx="3" fill="#EFAA90"/><rect x="100.8" y="653.2" width="422.4" height="106.9" fill="url(#sheen43)"/></g>
+<text x="120.0" y="930.8" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="start">4 · La fête du village</text>
+<text x="120.0" y="966.8" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">42 min · encore 32 min</text>
+<text x="120.0" y="1006.8" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">Jeanne prend la tête du comité des fêtes, et le four tombe en panne la veille.</text>
+<rect x="96" y="54" width="1728" height="972" fill="none" stroke="#38E1FF" stroke-width="2" stroke-dasharray="10 6"/>
+<rect x="120" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="262" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="404" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="546" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="688" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="830" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="972" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1114" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1256" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1398" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1540" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/>
+<rect x="1682" y="54" width="118" height="972" fill="#38E1FF" opacity="0.06"/></svg>

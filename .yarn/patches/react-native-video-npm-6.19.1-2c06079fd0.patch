@@ -1,0 +1,13 @@
+diff --git a/android/src/main/java/com/brentvatne/exoplayer/ReactExoplayerView.java b/android/src/main/java/com/brentvatne/exoplayer/ReactExoplayerView.java
+index e16ac96d8a89055ee6e950777ce73388d22061ee..a36b6e916b2b1a17e23c6768b688ef4317638d57 100644
+--- a/android/src/main/java/com/brentvatne/exoplayer/ReactExoplayerView.java
++++ b/android/src/main/java/com/brentvatne/exoplayer/ReactExoplayerView.java
+@@ -288,7 +288,7 @@ public class ReactExoplayerView extends FrameLayout implements
+             long bufferedDuration = player.getBufferedPercentage() * player.getDuration() / 100;
+             long duration = player.getDuration();
+             long pos = player.getCurrentPosition();
+-            if (pos > duration) {
++            if (duration != C.TIME_UNSET && pos > duration) {
+                 pos = duration;
+             }
+ 

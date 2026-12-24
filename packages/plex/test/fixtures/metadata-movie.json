@@ -1,0 +1,90 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "Metadata": [
+      {
+        "ratingKey": "101",
+        "type": "movie",
+        "title": "La Lanterne du phare",
+        "year": 2019,
+        "summary": "Une gardienne reprend le phare de son père et découvre qu’un signal répond au sien, chaque nuit, depuis l’autre côté de la baie.",
+        "duration": 7200000,
+        "viewOffset": 2472000,
+        "viewCount": 0,
+        "contentRating": "fr/Tous publics",
+        "Genre": [{ "tag": "Drame" }, { "tag": "Mystère" }],
+        "thumb": "/library/metadata/101/thumb/1700000001",
+        "art": "/library/metadata/101/art/1700000001",
+        "Media": [
+          {
+            "id": 1001,
+            "videoResolution": "4k",
+            "container": "mkv",
+            "videoCodec": "hevc",
+            "audioCodec": "eac3",
+            "Part": [
+              {
+                "id": 2001,
+                "key": "/library/parts/2001/1700000001/file.mkv",
+                "duration": 7200000,
+                "container": "mkv",
+                "Stream": [
+                  { "id": 3001, "streamType": 1, "codec": "hevc" },
+                  {
+                    "id": 3002,
+                    "streamType": 2,
+                    "codec": "eac3",
+                    "channels": 6,
+                    "language": "Français",
+                    "languageTag": "fr",
+                    "languageCode": "fra",
+                    "displayTitle": "Français (EAC3 5.1)",
+                    "selected": true
+                  },
+                  {
+                    "id": 3003,
+                    "streamType": 2,
+                    "codec": "aac",
+                    "channels": 2,
+                    "language": "English",
+                    "languageTag": "en",
+                    "languageCode": "eng",
+                    "displayTitle": "English (AAC Stereo)"
+                  },
+                  {
+                    "id": 3004,
+                    "streamType": 3,
+                    "codec": "srt",
+                    "language": "Français",
+                    "languageTag": "fr",
+                    "languageCode": "fra",
+                    "displayTitle": "Français (SRT)",
+                    "forced": true
+                  },
+                  {
+                    "id": 3005,
+                    "streamType": 3,
+                    "codec": "srt",
+                    "language": "Français",
+                    "languageTag": "fr",
+                    "languageCode": "fra",
+                    "displayTitle": "Français (SRT)"
+                  },
+                  {
+                    "id": 3006,
+                    "streamType": 3,
+                    "codec": "srt",
+                    "language": "English",
+                    "languageTag": "en",
+                    "languageCode": "eng",
+                    "displayTitle": "English (SRT)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

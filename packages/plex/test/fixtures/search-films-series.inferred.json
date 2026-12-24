@@ -1,0 +1,62 @@
+{
+  "MediaContainer": {
+    "size": 2,
+    "Hub": [
+      {
+        "title": "Films",
+        "type": "movie",
+        "hubIdentifier": "movie",
+        "context": "hub.search.movie",
+        "size": 3,
+        "more": false,
+        "Metadata": [
+          {
+            "ratingKey": "301",
+            "type": "movie",
+            "title": "Été indien",
+            "year": 2018,
+            "thumb": "/library/metadata/301/thumb/1700000000"
+          },
+          {
+            "ratingKey": "302",
+            "type": "movie",
+            "title": "Les Étés de Marie",
+            "year": 2005,
+            "thumb": "/library/metadata/302/thumb/1700000000"
+          },
+          {
+            "ratingKey": "303",
+            "type": "movie",
+            "title": "Minuit à la gare",
+            "year": 2021,
+            "thumb": "/library/metadata/303/thumb/1700000000"
+          }
+        ]
+      },
+      {
+        "title": "Séries",
+        "type": "show",
+        "hubIdentifier": "show",
+        "context": "hub.search.show",
+        "size": 2,
+        "more": false,
+        "Metadata": [
+          {
+            "ratingKey": "401",
+            "type": "show",
+            "title": "L’Été des Tilleuls",
+            "year": 2020,
+            "thumb": "/library/metadata/401/thumb/1700000000"
+          },
+          {
+            "ratingKey": "402",
+            "type": "show",
+            "title": "Vent d’ouest",
+            "year": 2012,
+            "thumb": "/library/metadata/402/thumb/1700000000"
+          }
+        ]
+      }
+    ]
+  }
+}

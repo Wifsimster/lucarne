@@ -1,0 +1,47 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "Metadata": [
+      {
+        "ratingKey": "104",
+        "type": "movie",
+        "title": "L’Orage de juin",
+        "year": 2018,
+        "duration": 6600000,
+        "Media": [
+          {
+            "id": 1004,
+            "videoResolution": "1080",
+            "Part": [
+              {
+                "id": 2004,
+                "key": "/library/parts/2004/1700000008/file.mkv",
+                "Stream": [
+                  {
+                    "id": 3101,
+                    "streamType": 2,
+                    "codec": "dts",
+                    "channels": 6,
+                    "language": "English",
+                    "languageCode": "eng",
+                    "displayTitle": "English (DTS 5.1)",
+                    "selected": true
+                  },
+                  {
+                    "id": 3102,
+                    "streamType": 3,
+                    "codec": "srt",
+                    "language": "Français",
+                    "languageCode": "fra",
+                    "displayTitle": "Français (SRT)",
+                    "forced": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

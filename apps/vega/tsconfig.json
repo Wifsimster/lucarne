@@ -1,0 +1,26 @@
+{
+  "extends": "@react-native/typescript-config",
+  "compilerOptions": {
+    "types": ["jest", "@amazon-devices/react-native-kepler"],
+    "moduleSuffixes": [".vega", ".kepler", ""],
+    "paths": {
+      "react-native": ["./node_modules/@amazon-devices/react-native-kepler"],
+      "react-native/*": [
+        "./node_modules/@amazon-devices/react-native-kepler/*"
+      ],
+      "@react-navigation/*": [
+        "./node_modules/@amazon-devices/react-navigation__*"
+      ],
+      "react-native-svg": ["./node_modules/@amazon-devices/react-native-svg"],
+      "react-native-svg/*": [
+        "./node_modules/@amazon-devices/react-native-svg/*"
+      ],
+      "@react-native-async-storage/async-storage": [
+        "./node_modules/@amazon-devices/react-native-async-storage__async-storage"
+      ],
+      "*": ["./node_modules/@types/*", "./node_modules/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "test/**/*.ts", "test/**/*.tsx"],
+  "exclude": ["node_modules", "build"]
+}

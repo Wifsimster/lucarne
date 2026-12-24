@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><filter id="ks40" x="-40%" y="-60%" width="180%" height="260%"><feGaussianBlur stdDeviation="10.0"/></filter>
+<filter id="ks41" x="-40%" y="-60%" width="180%" height="260%"><feGaussianBlur stdDeviation="10.0"/></filter>
+<filter id="ks42" x="-40%" y="-60%" width="180%" height="260%"><feGaussianBlur stdDeviation="10.0"/></filter></defs><rect width="1920" height="1080" fill="#0D1017"/>
+<text x="120.0" y="120.0" font-family="Inter Display" font-size="48" font-weight="600" fill="#F4F1EC" text-anchor="start">Clavier de recherche</text>
+<text x="594.1" y="120.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">touches de 104 × 76, écart de 10, rayon lg, focus comme un bouton</text>
+<g transform="translate(120,220) scale(2.0)"><rect x="0.0" y="0.0" width="104.0" height="76" rx="20" fill="#212836"/><text x="52.0" y="49.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">G</text><rect x="114.0" y="0.0" width="104.0" height="76" rx="20" fill="#212836"/><text x="166.0" y="49.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">H</text><rect x="228.0" y="0.0" width="104.0" height="76" rx="20" fill="#212836"/><text x="280.0" y="49.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">I</text><rect x="0.0" y="86.0" width="104.0" height="76" rx="20" fill="#212836"/><text x="52.0" y="135.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">M</text><rect x="228.0" y="86.0" width="104.0" height="76" rx="20" fill="#212836"/><text x="280.0" y="135.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">O</text><rect x="0.0" y="172.0" width="104.0" height="76" rx="20" fill="#212836"/><text x="52.0" y="221.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">S</text><rect x="114.0" y="172.0" width="104.0" height="76" rx="20" fill="#212836"/><text x="166.0" y="221.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">T</text><rect x="228.0" y="172.0" width="104.0" height="76" rx="20" fill="#212836"/><text x="280.0" y="221.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">U</text><rect x="111.4" y="94.1" width="109.2" height="79.8" rx="21.0" fill="#000" opacity="0.45" filter="url(#ks40)"/><rect x="111.4" y="84.1" width="109.2" height="79.8" rx="21.0" fill="#F4F1EC"/><text x="166.0" y="135.6" font-family="Inter" font-size="31.5" font-weight="600" fill="#0D1017" text-anchor="middle">N</text></g>
+<text x="904.0" y="250.0" font-family="Inter" font-size="36" font-weight="600" fill="#F4F1EC" text-anchor="start">États d’une touche</text>
+<rect x="904.0" y="314.0" width="104.0" height="76" rx="20" fill="#212836"/>
+<text x="956.0" y="363.0" font-family="Inter" font-size="30" font-weight="600" fill="#F4F1EC" text-anchor="middle">N</text>
+<text x="1178.0" y="361.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Repos</text>
+<rect x="901.4" y="434.1" width="109.2" height="79.8" rx="21.0" fill="#000" opacity="0.45" filter="url(#ks41)"/>
+<rect x="901.4" y="424.1" width="109.2" height="79.8" rx="21.0" fill="#F4F1EC"/>
+<text x="956.0" y="475.6" font-family="Inter" font-size="31.5" font-weight="600" fill="#0D1017" text-anchor="middle">N</text>
+<text x="1178.0" y="473.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Focus · 1,05, ombre</text>
+<rect x="903.0" y="547.3" width="105.9" height="77.4" rx="20.4" fill="#000" opacity="0.45" filter="url(#ks42)"/>
+<rect x="903.0" y="537.3" width="105.9" height="77.4" rx="20.4" fill="#F4F1EC"/>
+<text x="956.0" y="587.2" font-family="Inter" font-size="30.6" font-weight="600" fill="#0D1017" text-anchor="middle">N</text>
+<text x="1178.0" y="585.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Appui · 0,97</text>
+<rect x="904.0" y="650.0" width="218.0" height="76" rx="20" fill="#212836" fill-opacity="0.5"/>
+<text x="1013.0" y="699.0" font-family="Inter" font-size="30" font-weight="500" fill="#8C95A5" text-anchor="middle">Supprimer</text>
+<text x="1178.0" y="697.0" font-family="Inter" font-size="24" font-weight="600" fill="#B4BAC6" text-anchor="start">Hors service</text>
+<text x="904.0" y="814.0" font-family="Inter" font-size="36" font-weight="600" fill="#F4F1EC" text-anchor="start">Règles</text>
+<text x="904.0" y="862.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">Focus : fond focusFill, libellé onFocusFill en 600, comme un bouton.</text>
+<text x="904.0" y="894.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">Supprimer et Tout effacer sont éteints tant que le champ est vide.</text>
+<text x="904.0" y="926.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">Majuscules sur les touches, minuscules dans le champ.</text>
+<text x="904.0" y="958.0" font-family="Inter" font-size="24" font-weight="500" fill="#B4BAC6" text-anchor="start">Sans accents : e trouve aussi é, è et ê.</text></svg>

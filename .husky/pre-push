@@ -1,0 +1,2 @@
+# Complet : la même vérification que scripts/check.sh (pas de CI distante pour l'instant).
+bash scripts/check.sh
