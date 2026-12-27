@@ -6,7 +6,7 @@ import {
   SpatialNavigationView,
   type SpatialNavigationNodeRef,
 } from 'react-tv-space-navigation';
-import type { PlexItem } from '@lucarne/plex';
+import type { EpisodeRelease, PlexItem } from '@lucarne/plex';
 import Backdrop from '../components/Backdrop';
 import ChoiceButton from '../components/ChoiceButton';
 import EpisodeRail, { EPISODE_RAIL_HEIGHT } from '../components/EpisodeRail';
@@ -16,7 +16,7 @@ import Material from '../components/Material';
 import Rise from '../components/Rise';
 import StateMessage from '../components/StateMessage';
 import { copy } from '../copy';
-import { episodeLabel, formatClock, qualityLabel, resumeIndex } from '../format';
+import { episodeLabel, formatClock, qualityLabel, releaseLabel, resumeIndex } from '../format';
 import { useBackAction } from '../hooks/useBackAction';
 import { genreName } from '../plex/genres';
 import { useLanguageBadges } from '../plex/useLanguageBadges';
@@ -56,6 +56,7 @@ interface SeriesViewProps {
   onRetryEpisodes: () => void;
   onPlay?: (item: PlexItem, fromStart: boolean) => void;
   isActive?: boolean;
+  release?: EpisodeRelease | null;
 }
 
 interface SeasonChipsProps {
@@ -121,6 +122,7 @@ export default function SeriesView({
   onRetryEpisodes,
   onPlay,
   isActive = true,
+  release = null,
 }: SeriesViewProps) {
   const { width: screenWidth } = useWindowDimensions();
   const panelSize = { width: screenWidth, height: ux(PANEL_HEIGHT + radius.xl) };
@@ -262,6 +264,11 @@ export default function SeriesView({
                 )}
                 <LanguageBadges badges={badges} />
               </View>
+              {release !== null && (
+                <Text style={styles.release} numberOfLines={1} testID="detail-next-release">
+                  {releaseLabel(release, new Date())}
+                </Text>
+              )}
               {item.summary !== '' && (
                 <Text style={styles.summary} numberOfLines={layout.hero.summaryLines}>
                   {item.summary}
@@ -388,6 +395,11 @@ const styles = StyleSheet.create({
   qualityText: {
     ...textStyle('meta'),
     color: colors.text,
+  },
+  release: {
+    ...textStyle('label'),
+    color: colors.text,
+    maxWidth: ux(TEXT_WIDTH),
   },
   summary: {
     ...textStyle('body'),

@@ -1,3 +1,4 @@
+import { localDay, type EpisodeRelease } from '@lucarne/plex';
 import {
   indexLetter,
   NON_LETTER,
@@ -449,4 +450,14 @@ export function trackText(track: PlexTrack): TrackText {
     .filter(Boolean)
     .join(' · ');
   return { title: headingOf(track, notes), detail: detail === '' ? null : detail };
+}
+
+export function releaseLabel(release: EpisodeRelease, now: Date): string {
+  const label = `S${release.season} · É${release.episode}`;
+  const [year, month, day] = release.date.split('-').map(Number);
+  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  if (release.date === localDay(now)) return copy.release.next(label, copy.release.today);
+  if (release.date === localDay(tomorrow)) return copy.release.next(label, copy.release.tomorrow);
+  const text = copy.release.day(new Date(year, month - 1, day).getDay(), day, month - 1);
+  return copy.release.next(label, year === now.getFullYear() ? text : `${text} ${year}`);
 }

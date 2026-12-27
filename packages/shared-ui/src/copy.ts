@@ -4,6 +4,22 @@ export interface HelloCopy {
   start: string;
 }
 
+const WEEKDAYS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+const MONTHS = [
+  'janvier',
+  'février',
+  'mars',
+  'avril',
+  'mai',
+  'juin',
+  'juillet',
+  'août',
+  'septembre',
+  'octobre',
+  'novembre',
+  'décembre',
+];
+
 export const copy = {
   hello: {
     title: 'Relier lucarne à Plex',
@@ -199,6 +215,13 @@ export const copy = {
     episodeCount: (count: number) => (count === 1 ? '1 épisode' : `${count} épisodes`),
     missing: 'Cette fiche n’existe plus sur le serveur.',
     episode: (season: number | null, episode: number | null) => `Saison ${season ?? '?'} · Épisode ${episode ?? '?'}`,
+  },
+  release: {
+    next: (label: string, day: string) => `Prochain épisode : ${label}, ${day}`,
+    today: 'aujourd’hui',
+    tomorrow: 'demain',
+    day: (weekday: number, day: number, month: number) =>
+      `${WEEKDAYS[weekday]} ${day === 1 ? '1er' : day} ${MONTHS[month]}`,
   },
   language: {
     VF: 'version française',

@@ -155,6 +155,12 @@ Textes affichés : `shared-ui/src/copy.ts`, repris de la micro-copie d'`identite
 - Aperçus web : `?apercu=fiche-serie` et `?apercu=fiche-serie-pire` (une saison, 40 épisodes, titres longs, un épisode sans image). Captures dans `docs/captures/fiche-serie/`.
 - Fiche d’épisode : même composant que la fiche film (`FilmDetail`, `DetailView` y envoie `movie` et `episode`). Fond : `art` de l’épisode, sinon `grandparentArt`, sinon la vignette. Sur-titre « Série · Saison 1 · Épisode 1 », pas de bouton Revenir (Retour ramène à la fiche série, focus sur l’épisode). Aperçus `?apercu=fiche-episode` et `?apercu=fiche-episode-pire`, captures dans `docs/captures/fiche-episode/`.
 
+## Prochain épisode
+
+- La fiche du dernier épisode présent sur le serveur, et la fiche série, affichent « Prochain épisode : S2 · É5, jeudi 3 janvier » (`hooks/useNextRelease.ts`, `releaseLabel`). Le serveur ne connaît pas les épisodes à venir : `PlexClient.releases` (`packages/plex/src/releases.ts`) lit les deux dernières saisons sur `metadata.provider.plex.tv` avec le jeton du compte, gardées une heure. Fiche d'épisode : aucune demande si `nextEpisode` trouve une suite sur le serveur.
+- Rien si la série n'a pas de `guid` `plex://show/…` (ancien agent), si aucune date n'est annoncée ou si Plex ne répond pas. Sur la fiche série, un épisode du jour est ignoré : il est peut-être déjà sur le serveur. La date est celle de la première diffusion.
+- **Pas essayé avec un compte réel** : le service répond (401 sans jeton) et accepte le navigateur, la forme des réponses vient de la documentation. Tests : `packages/plex/test/releases.test.ts`, `ProchaineSortie-test.tsx`.
+
 ## Accueil : hero (ticket 07.9)
 
 - `plex/homeHero.ts` (pur) choisit l'élément : première carte de la première rangée remplie (`initialHero`), suivi du focus dans Reprendre et À suivre seulement (`followsFocus`), élément gardé au rechargement s'il est encore dans sa rangée (`keepHero`). `hooks/useHomeHero.ts` applique le délai `motion.hero.delayMs` : chaque nouveau focus relance la minuterie, donc un défilement rapide ne demande qu'une image, celle de l'arrêt. Le focus dans Ajoutés récemment annule un changement en attente et ne change rien.

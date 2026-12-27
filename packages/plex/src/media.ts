@@ -167,6 +167,9 @@ export function parseItem(raw: unknown): PlexItem | null {
       .filter((m): m is PlexMedia => m !== null),
     markers: parseMarkers(raw.Marker),
     chapters: parseChapters(raw.Chapter),
+    guid: optionalText(raw.guid),
+    grandparentGuid: optionalText(raw.grandparentGuid),
+    releaseDate: optionalText(raw.originallyAvailableAt),
   };
 }
 
