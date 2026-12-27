@@ -2,6 +2,7 @@ import React, { useCallback, useRef } from 'react';
 import { Animated, Platform, StyleSheet, Text, ViewStyle } from 'react-native';
 import { SpatialNavigationFocusableView } from 'react-tv-space-navigation';
 import { colors, focus, layout, radius, space, textStyle, ux } from '../theme';
+import FocusRing from './FocusRing';
 import { useLift } from './useLift';
 
 export type Surface = 'plain' | 'image';
@@ -47,6 +48,7 @@ function ButtonBody({ text, surface, isFocused, pressRef }: ButtonBodyProps) {
         { transform: [{ scale }] },
       ]}>
       <Text style={[styles.label, isFocused ? styles.labelFocused : styles.labelIdle]}>{text}</Text>
+      {isFocused && <FocusRing radius={radius.lg} />}
     </Animated.View>
   );
 }

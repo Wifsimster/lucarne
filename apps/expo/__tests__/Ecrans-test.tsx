@@ -23,6 +23,8 @@ import { DetailView } from '@lucarne/shared-ui/src/screens/DetailScreen';
 import { helloWorst } from '@lucarne/shared-ui/src/dev/donnees';
 import { HelloView } from '@lucarne/shared-ui/src/screens/HelloScreen';
 import { SettingsView } from '@lucarne/shared-ui/src/screens/SettingsScreen';
+import { resetPreferencesForTests } from '@lucarne/shared-ui/src/settings/preferences';
+import { APP_VERSION } from '@lucarne/shared-ui/src/plex/device';
 import { ConnexionView } from '@lucarne/shared-ui/src/screens/ConnexionScreen';
 import type { ConnexionState } from '@lucarne/shared-ui/src/plex/useConnexion';
 import type { PlexItem, PlexServer } from '@lucarne/plex';
@@ -350,6 +352,8 @@ describe('écran Réglages', () => {
 
   beforeEach(async () => {
     onBack.mockClear();
+    await AsyncStorage.clear();
+    resetPreferencesForTests();
     render(
       <AccessibilityProvider system={system}>
         <SettingsView onBack={onBack} />
@@ -358,32 +362,83 @@ describe('écran Réglages', () => {
     await act(async () => {});
   });
 
-  it('met le focus sur Réduire les animations, avec un bouton nommé par action', () => {
-    expect(screen.getAllByRole('button')).toHaveLength(3);
-    expectFocused('Réduire les animations : désactivé');
-    expectNotFocused('Contraste renforcé : désactivé');
-    expectNotFocused(copy.settings.back);
-  });
+  const expectRowFocused = (label: string) => {
+    expect(screen.getAllByTestId('focus-ring')).toHaveLength(1);
+    expect(within(screen.getByLabelText(label)).queryAllByTestId('focus-ring')).toHaveLength(1);
+  };
 
-  it('OK bascule le réglage, et le texte du bouton le dit', async () => {
-    press(SupportedKeys.Enter);
-    await act(async () => {});
-    expect(screen.getByText('Réduire les animations : activé')).toBeTruthy();
-    press(SupportedKeys.Down);
-    press(SupportedKeys.Enter);
-    await act(async () => {});
-    expect(screen.getByText('Contraste renforcé : activé')).toBeTruthy();
-  });
+  const LABELS = [
+    'Passer les génériques : activé',
+    'Enchaîner les épisodes : activé',
+    'Qualité maximale : Automatique',
+    'Avance et recul : 10 s',
+    'Réduire les animations : désactivé',
+    'Contraste renforcé : désactivé',
+    copy.settings.back,
+  ];
 
-  it('descend jusqu’à Retour sans piège, et Retour revient', () => {
+  it('parcourt chaque réglage sans piège, un bouton nommé par action', () => {
+    expect(screen.getAllByRole('button')).toHaveLength(LABELS.length);
+    LABELS.forEach((label, index) => {
+      if (index > 0) press(SupportedKeys.Down);
+      expectRowFocused(label);
+    });
     press(SupportedKeys.Down);
-    press(SupportedKeys.Down);
-    expectFocused(copy.settings.back);
-    press(SupportedKeys.Down);
-    expectFocused(copy.settings.back);
+    expectRowFocused(copy.settings.back);
     press(SupportedKeys.Enter);
     expect(onBack).toHaveBeenCalledTimes(1);
   });
+
+  it('change chaque réglage avec la touche centrale, et le nom lu le dit', async () => {
+    const changed = [
+      'Passer les génériques : désactivé',
+      'Enchaîner les épisodes : désactivé',
+      'Qualité maximale : 1080p',
+      'Avance et recul : 15 s',
+      'Réduire les animations : activé',
+      'Contraste renforcé : activé',
+    ];
+    for (const [index, label] of changed.entries()) {
+      if (index > 0) press(SupportedKeys.Down);
+      press(SupportedKeys.Enter);
+      await act(async () => {});
+      expectRowFocused(label);
+    }
+  });
+
+  it('montre la version de l’appli', () => {
+    expect(screen.getByTestId('settings-version').props.children).toContain(APP_VERSION);
+  });
+
+  it('demande un second appui avant de déconnecter', async () => {
+    screen.unmount();
+    const onSignOut = jest.fn();
+    render(<SettingsView onBack={onBack} onSignOut={onSignOut} />);
+    await act(async () => {});
+    for (let i = 0; i < 6; i += 1) press(SupportedKeys.Down);
+    press(SupportedKeys.Enter);
+    expect(onSignOut).not.toHaveBeenCalled();
+    expectRowFocused(copy.settings.signOut.confirm);
+    press(SupportedKeys.Enter);
+    expect(onSignOut).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(Object.keys(copy.settings.update.status) as (keyof typeof copy.settings.update.status)[])(
+    'annonce l’état %s de la mise à jour, avec ou sans installateur',
+    async (status) => {
+      for (const installable of [true, false]) {
+        screen.unmount();
+        const select = jest.fn();
+        render(<SettingsView onBack={onBack} update={{ status, latest: '9.9.9', installable, select }} />);
+        await act(async () => {});
+        expect(screen.queryAllByTestId('settings-auto-update')).toHaveLength(installable ? 1 : 0);
+        for (let i = 0; i < (installable ? 7 : 6); i += 1) press(SupportedKeys.Down);
+        press(SupportedKeys.Enter);
+        expect(select).toHaveBeenCalledTimes(1);
+        expectMicroCopy();
+      }
+    },
+  );
 
   it('respecte la micro-copie', expectMicroCopy);
 });

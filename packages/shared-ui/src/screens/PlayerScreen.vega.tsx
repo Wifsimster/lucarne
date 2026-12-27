@@ -56,6 +56,7 @@ import {
   FIRST_FRAME_TIMEOUT_MS,
   type PlaybackFailure,
 } from '../components/player/failure';
+import { preferences } from '../settings/preferences';
 import { useNextEpisode } from '../hooks/useNextEpisode';
 import { usePlayback } from '../hooks/usePlayback';
 import { usePlayerExit } from '../hooks/usePlayerExit';
@@ -361,6 +362,7 @@ function ReadyPlayer({
         getDurationS: () => durationRef.current,
         onChange: setScrubTime,
         onCommit: (target) => seekRef.current(target, 0),
+        tapStepS: () => preferences().seekStepS,
       }),
     [],
   );
@@ -897,7 +899,8 @@ export default function PlayerScreen() {
         onChange: setSkipView,
         onNext: () => startNextRef.current(),
         onSkip: () => selectSkipRef.current(),
-        autoSkip: () => autoSkipRef.current,
+        autoSkip: () => autoSkipRef.current && preferences().autoSkip,
+        autoNext: () => preferences().autoNext,
       }),
     [],
   );

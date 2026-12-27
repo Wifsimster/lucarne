@@ -121,7 +121,7 @@ describe('FocusablePressable', () => {
 describe('ChoiceButton', () => {
   const noop = jest.fn();
 
-  it('garde le soulignement accent de l’onglet actif, sans fond, et le perd avec le focus', async () => {
+  it('marque l’onglet actif par un fond neutre, sans bordure de couleur', async () => {
     await renderButtons(
       true,
       <>
@@ -131,10 +131,10 @@ describe('ChoiceButton', () => {
         <ChoiceButton variant="tab" text="Séries" selected onSelect={noop} />
       </>,
     );
-    expect(styleOf('Séries').borderBottomColor).toBe(colors.accent);
-    expect(styleOf('Séries').backgroundColor).toBeUndefined();
+    expect(styleOf('Séries').backgroundColor).toBe(colors.control);
+    expect(styleOf('Séries').borderBottomColor).toBeUndefined();
     expect(styleOf('Films').backgroundColor).toBe(colors.focusFill);
-    expect(styleOf('Films').borderBottomColor).toBe('transparent');
+    expect(screen.getAllByTestId('focus-ring')).toHaveLength(1);
     await act(async () => RemoteControlManager.emitKeyDown(SupportedKeys.Down));
     expect(styleOf('Séries').backgroundColor).toBe(colors.focusFill);
   });

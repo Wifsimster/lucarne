@@ -2,6 +2,7 @@ import React, { useCallback, useRef } from 'react';
 import { Animated, Platform, StyleSheet, Text, View } from 'react-native';
 import { SpatialNavigationFocusableView } from 'react-tv-space-navigation';
 import { colors, focus, layout, radius, space, textStyle, ux } from '../../theme';
+import FocusRing from '../FocusRing';
 import { useLift, type PressRef } from '../useLift';
 
 export const ICON_INSET = (layout.buttonHeight - layout.player.icon) / 2;
@@ -34,6 +35,7 @@ function FaceContent({ label, icon, showLabel, isFocused }: FaceProps) {
           {label}
         </Text>
       )}
+      {isFocused && <FocusRing radius={radius.lg} />}
     </>
   );
 }

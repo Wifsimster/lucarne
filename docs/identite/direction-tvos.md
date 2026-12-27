@@ -35,7 +35,9 @@ Régénérer : `python3 src/tvos.py` (même chaîne que `src/mockup.py` : `fontT
 - En montant d'une rangée, le focus revient sur la carte qu'on avait quittée dans cette rangée, et non sur la plus proche à l'écran. tvOS fait ça par défaut, et c'est ce qu'on attend en revenant sur Reprendre. À vérifier dans `react-tv-space-navigation` (mémoire du dernier élément focalisé par nœud).
 - Le focus par défaut de l'accueil ne bouge pas : la première carte de Reprendre (principe « Le film d'abord » d'[identite.md](identite.md)).
 
-### 2. La carte qui se soulève, sans anneau
+### 2. La carte qui se soulève
+
+**Depuis le 27 décembre 2026**, à la demande du propriétaire, un liseré blanc (`focus.border`) entoure de nouveau tout élément qui a le focus, et le filet du bord haut (`focus.edge`) est retiré. Le reste de cette section tient toujours.
 
 **tvOS.** La carte qui a le focus s'agrandit, passe au-dessus de ses voisines avec une ombre douce et prend un léger reflet. Elle bouge un peu sous le doigt sur la surface tactile (parallaxe). Il n'y a pas d'anneau.
 
@@ -45,7 +47,6 @@ Régénérer : `python3 src/tvos.py` (même chaîne que `src/mockup.py` : `fontT
 - Échelle 1,10 pour Reprendre (`focus.scale`), 1,12 pour À suivre (`focus.scaleLandscape`) et 1,15 pour les affiches (`focus.scalePoster`), en 200 ms avec la courbe douce. L'anneau disparaît par défaut. Retour de Damien sur la clé, le 8 novembre 2026 : « je ne vois quasiment pas sur quel film je me trouve » dans les grilles. Une affiche de 180 × 270 à 1,15 déborde de 13,5 de chaque côté (écart de 24) et de 20 en hauteur (réserve de 24) : aucune carte voisine n'est recouverte.
 - Ombre plus haute et plus large : 70 %, décalée de 28, flou de 56 (`focus.shadow`).
 - Les cartes qui n'ont pas le focus passent à 55 % d'opacité tant qu'une carte de la grille ou de la rangée l'a (`focus.dim`). Opacité seulement : la mise en page ne bouge pas, la navigation non plus. Pas de désaturation : React Native sur Vega n'a pas de filtre, l'opacité sur le fond nuit donne le même effet.
-- Un filet clair de 3 au bord haut (`color.focusEdge`, `focus.edge`), comme la lumière rasante de tvOS.
 - Un reflet blanc à 28 % qui s'efface sur la moitié haute de la carte (`color.focusSheen`, `focus.sheen.height` = 0,5). C'est lui qui fait lire le focus sur un fond sombre, où l'ombre se voit peu.
 - Le titre sous la carte passe en `text`, en `label` graisse 600, et la ligne de métadonnées apparaît (déjà le cas).
 - Appui sur OK : la carte redescend à 0,97 de son échelle pendant 100 ms (`focus.pressedScale`, `motion.press`). On sent que l'appui est pris.
@@ -224,9 +225,9 @@ Rien de ce tableau n'a été mesuré sur la clé. Le ticket 07 commence par une 
 
 `textSubtle` reste interdit sur le matériau et sur les images (3,08:1). Le texte des fiches et du hero reste dans la zone où le voile vaut au moins 0,8, la valeur des paires `scrim` déjà vérifiées.
 
-**Un focus visible sans anneau.** Il tient à quatre signaux à la fois, pour qu'aucun ne repose sur la couleur seule : la taille (1,10, soit 38 px de plus sur une carte de 384), l'ombre, le reflet, et le titre qui passe en `text` gras avec sa ligne de métadonnées. On le vérifie à 3 m sur la télé du salon, sur un fond clair et sur un fond sombre. Si on ne trouve pas le focus d'un coup d'œil, l'anneau revient par défaut : c'est un jeton à changer.
+**Un focus visible.** En plus du liseré blanc, il tient à quatre signaux à la fois, pour qu'aucun ne repose sur la couleur seule : la taille (1,10, soit 38 px de plus sur une carte de 384), l'ombre, le reflet, et le titre qui passe en `text` gras avec sa ligne de métadonnées.
 
-**Contraste renforcé.** Un réglage de lucarne, activé aussi quand `AccessibilityInfo.isHighTextContrastEnabled()` répond vrai (implémenté sur Vega d'après la [doc AccessibilityInfo](https://developer.amazon.com/docs/react-native-vega/0.83/accessibilityinfo), privilège `com.amazon.devconf.privilege.accessibility` dans `manifest.toml`). Il remet l'anneau blanc de 4 et passe le matériau en `materialSolid`.
+**Contraste renforcé.** Un réglage de lucarne, activé aussi quand `AccessibilityInfo.isHighTextContrastEnabled()` répond vrai (implémenté sur Vega d'après la [doc AccessibilityInfo](https://developer.amazon.com/docs/react-native-vega/0.83/accessibilityinfo), privilège `com.amazon.devconf.privilege.accessibility` dans `manifest.toml`). Il détache le liseré de la carte et passe le matériau en `materialSolid`.
 
 **Mouvement réduit.** Un réglage de lucarne, « Réduire les animations ». `AccessibilityInfo.isReduceMotionEnabled` n'est pas dans la liste des fonctions implémentées sur Vega, et `useReducedMotion` de Reanimated n'y est pas pris en charge ([Reanimated sur Vega](https://developer.amazon.com/docs/vega-api/0.24/react-native-reanimated)) : on l'appelle dans un `try`, et le réglage de l'appli reste la source fiable. Avec le mouvement réduit, l'échelle change d'un coup, les fondus durent 120 ms, et il n'y a ni glissement ni parallaxe (`motion.reduced`). Le focus reste aussi visible, puisqu'il ne dépend pas du mouvement.
 

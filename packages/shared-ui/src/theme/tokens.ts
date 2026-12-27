@@ -24,7 +24,6 @@ export const colors = {
   materialSolid: 'rgba(23, 28, 38, 0.96)',
   materialEdge: 'rgba(244, 241, 236, 0.12)',
   control: 'rgba(244, 241, 236, 0.14)',
-  focusEdge: 'rgba(255, 255, 255, 0.6)',
 } as const;
 
 /** Fichiers de police embarqués (src/assets/fonts/<nom>.otf). Le nom sert de fontFamily. */
@@ -212,8 +211,9 @@ export const focus = {
   },
   durationMs: 200,
   easing: 'cubic-bezier(0.2, 0, 0, 1)',
-  edge: {
-    height: 3,
+  border: {
+    width: 4,
+    outset: 3,
   },
   dim: {
     opacity: 0.55,

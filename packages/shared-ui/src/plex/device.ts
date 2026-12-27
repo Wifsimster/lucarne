@@ -4,6 +4,8 @@ import type { PlexDevice } from '@lucarne/plex';
 const PRODUCT = 'lucarne';
 const VERSION = '1.3.0';
 
+export const APP_VERSION: string = VERSION;
+
 export function defaultDevice(): PlexDevice {
   const base = { product: PRODUCT, version: VERSION, deviceName: PRODUCT };
   if (Platform.OS === 'web') {

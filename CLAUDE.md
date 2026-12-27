@@ -31,6 +31,7 @@ Changements par rapport au modèle (ticket 01) :
 | `yarn theme`                                 | régénère `shared-ui/src/theme/`, copie le logo depuis `docs/identite/` et les polices dans `apps/vega/assets/fonts/` |                                                                   |
 | `yarn lint` / `yarn typecheck` / `yarn test` | une étape de `check`                                                                                                 |                                                                   |
 | `yarn release --dry-run`                     | prochaine version et ses notes, sans rien publier (voir « Versions »)                                                | être sur `main` à jour, jeton GitHub dans `GITHUB_TOKEN`          |
+| `scripts/build-apk.sh <sortie.apk>`          | APK Android TV signé, vérifie la clé et la version                                                                   | `ANDROID_HOME`, Java 17                                           |
 | `yarn dev:android`                           | Android TV (`expo run:android`)                                                                                      | SDK Android, pas installé sur codedev                             |
 | `yarn dev:vega`, `yarn build:vega`           | Metro Vega, puis le `.vpkg`                                                                                          | SDK Vega 0.24, pas encore installé sur codedev (accord de Damien) |
 | déploiement sur la clé                       | `scripts/deploy.sh <adresse> --build`                                                                                | SDK Vega, clé en mode développeur                                 |
@@ -209,11 +210,34 @@ Textes affichés : `shared-ui/src/copy.ts`, repris de la micro-copie d'`identite
 - **Lecteur Android TV et web** : `onError` de react-native-video affiche « Ce fichier n'a pas pu être lu » (avant : écran noir sans issue visible), et l'attente s'affiche avant la première image. Pas essayé sur un appareil Android TV.
 - Tests : `RevueEcrans-test.tsx`, `LecteurGenerique-test.tsx` (refus du lecteur). Captures avant et après dans `docs/captures/revue-ecrans/`.
 
+## Liseré du focus
+
+- `components/FocusRing.tsx` : liseré blanc de tout élément qui a le focus, monté au focus seulement. Posé au bord (`focus.border`) sur les cartes et les rangées de réglages, détaché (`ringOffset`) autour des boutons, onglets, pastilles, touches du clavier et commandes du lecteur, et autour des cartes en Contraste renforcé. `TrackRow` et `LetterRail` gardent le fond plein seul.
+- Une vue défilante coupe ce qui dépasse : lui laisser 11 ux au-dessus et au-dessous d'un bouton (échelle 1,05 plus le liseré), comme `CHIPS_SCROLL_HEIGHT` dans `SeriesDetail.tsx`.
+- Un onglet ou une pastille choisis se lisent au fond et au texte (coche pour les filtres), sans trait d'accent.
+
+## Réglages
+
+- `settings/preferences.ts` : `autoSkip`, `autoNext`, `quality`, `seekStepS`, `autoUpdate`, dans AsyncStorage (`lucarne.settings.preferences`). `usePreferences` pour un rendu, `preferences()` hors de React ; `usePlayback` attend `loadPreferences` avant de décider. Animations et contraste restent dans `AccessibilityProvider`.
+- Qualité maximale (`capFor` dans `usePlayback.ts`) : plafonne la copie et l'échelle, avec le plafond du relais s'il est plus bas. Si le plafond ne laisse aucun plan (4K sans transcodage), la lecture repart sans lui. Pas de ligne sur le web, qui n'a pas de flux serveur.
+- Se déconnecter demande un second appui. La version est en bas de la colonne de gauche.
+- Aperçu web `?apercu=reglages`, captures dans `docs/captures/reglages/`.
+
+## Mise à jour (`shared-ui/src/update/`)
+
+- `createUpdater` (sans React) lit la dernière release publique sur `api.github.com`, sans jeton ni identifiant : 8 s après le lancement, puis au retour au premier plan si 6 h ont passé, jamais pendant une lecture.
+- Android TV : module natif `apps/expo/modules/lucarne-updater`. Télécharge l'APK de la release, vérifie le `digest` SHA-256 donné par GitHub, puis l'installe par `PackageInstaller` quand l'appli passe en arrière-plan. Il faut que « Installer des applis inconnues » soit autorisé pour lucarne : la ligne de Réglages ouvre cet écran au premier appui. Sans APK ou sans `digest`, aucune mise à jour n'est proposée.
+- Vega : aucun moyen trouvé pour qu'une appli installée depuis l'ordinateur se remplace elle-même. Réglages annonce seulement la version. Web : rien.
+- `versionCode` vient de la version (`plugins/withVersionCode.js`, 1.3.0 donne 1003000) : Android refuse un code plus bas.
+- L'APK est signé avec la clé de débogage du modèle Expo, publique : la confiance repose sur HTTPS et sur le dépôt, pas sur la signature. Changer de clé oblige à désinstaller l'appli, donc à perdre la session ; `scripts/build-apk.sh` refuse toute autre clé.
+- Tests : `MiseAJour-test.tsx`, `Preferences-test.ts`, `version-code.test.mjs`.
+
 ## Versions
 
 - semantic-release (`.releaserc.json`, job `release` de `ci.yml`) publie une version à chaque merge dans `main` dont la CI est verte, d'après les Conventional Commits depuis le dernier tag : `fix` et `perf` donnent un correctif, `feat` une mineure, `!` ou `BREAKING CHANGE:` une majeure, le reste (`docs`, `chore`, `test`, `ci`, `refactor`…) rien. Une PR squashée compte pour son titre : un titre hors Conventional Commits ne publie rien, sans erreur.
 - Une version = le tag `vX.Y.Z`, la release GitHub avec ses notes, et le commit `chore(release): vX.Y.Z [skip ci]` que le job pousse dans `main` (seule exception à « une PR par changement »).
 - Le numéro n'est jamais modifié à la main : `scripts/set-version.mjs` l'écrit dans `package.json`, `apps/expo/package.json` (version de l'appli Expo), `apps/vega/manifest.toml` (version du `.vpkg`, lue par `vpm info`) et `packages/shared-ui/src/plex/device.ts` (`X-Plex-Version`). `scripts/__tests__/set-version.test.mjs` échoue si ces fichiers divergent ou si `.releaserc.json` en oublie un.
+- Le job `android` compile ensuite l'APK au tag (`scripts/build-apk.sh`) et l'ajoute à la release : `lucarne-X.Y.Z-androidtv.apk`. S'il échoue, le relancer seul ; d'ici là, les appareils ne voient pas de mise à jour.
 - La release ne porte pas de `.vpkg` : la CI n'a pas le SDK Vega. Après une release, `git pull` avant `scripts/deploy.sh --build`, pour que le paquet porte le bon numéro.
 - Sur `main`, un run de CI n'est plus annulé par le suivant (une release coupée laisserait un tag sans release) : il attend son tour. Si `main` a avancé entre-temps, le job ne publie rien et le run suivant publie le tout. `HUSKY=0` dans le job : sinon le `git push` de la release relancerait `scripts/check.sh`.
 - semantic-release reste en 25 : la 26 exige Node 26.13, le dépôt est en Node 22.

@@ -29,6 +29,7 @@ const TEXT_WIDTH = columns(layout.detail.textColumns);
 const FACTS_WIDTH = columns(layout.detail.textColumns + 1);
 const TITLE_LINES = 2;
 const CHIPS_HEIGHT = layout.buttonHeight + space.sm;
+const CHIPS_SCROLL_HEIGHT = CHIPS_HEIGHT + space.sm;
 const PANEL_TOP = space.md;
 const SUMMARY_HEIGHT = typeScale.meta.lineHeight;
 const PANEL_HEIGHT = PANEL_TOP + CHIPS_HEIGHT + EPISODE_RAIL_HEIGHT + space.xs + SUMMARY_HEIGHT + layout.safeArea.y;
@@ -432,7 +433,7 @@ const styles = StyleSheet.create({
   },
   chips: {
     flex: 1,
-    height: ux(CHIPS_HEIGHT),
+    height: ux(CHIPS_SCROLL_HEIGHT),
   },
   chipsContent: {
     paddingLeft: ux(layout.content.x),

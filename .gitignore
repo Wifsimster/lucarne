@@ -10,6 +10,7 @@ apps/*/ios/
 # Sortie de build Vega (chemins propres à la machine)
 apps/vega/buildinfo.json
 apps/vega/build/
+apps/expo/modules/*/android/build/
 
 # Yarn (cache global standard, rien dans le dépôt)
 .yarn/*

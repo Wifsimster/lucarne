@@ -29,6 +29,7 @@ import {
   typeScale,
   ux,
 } from '../theme';
+import FocusRing from './FocusRing';
 import { useFocusGroup } from './FocusGroup';
 import LanguageBadges from './LanguageBadges';
 import PlexImage from './PlexImage';
@@ -174,9 +175,14 @@ function CardBody({ item, variant, lines, caption, badges, isFocused, dimmed, pr
             pointerEvents="none"
             style={[styles.sheen, { height: ux(size.height * focus.sheen.height), opacity: lift }]}
           />
-          <Animated.View collapsable={false} pointerEvents="none" style={[styles.edge, { opacity: lift }]} />
         </View>
-        {enhanced && isFocused && <View pointerEvents="none" style={styles.ring} testID="focus-ring" />}
+        {isFocused && (
+          <FocusRing
+            radius={card.radius}
+            width={enhanced ? focus.ringWidth : focus.border.width}
+            outset={enhanced ? RING_OUTSET : focus.border.outset}
+          />
+        )}
       </Animated.View>
       <Animated.View
         collapsable={false}
@@ -274,14 +280,6 @@ const styles = StyleSheet.create({
     right: 0,
     experimental_backgroundImage: sheenImage,
   },
-  edge: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: ux(focus.edge.height),
-    backgroundColor: colors.focusEdge,
-  },
   badges: {
     position: 'absolute',
     top: ux(space.xs),
@@ -305,16 +303,6 @@ const styles = StyleSheet.create({
   fill: {
     height: ux(card.progressHeight),
     backgroundColor: colors.accent,
-  },
-  ring: {
-    position: 'absolute',
-    top: -ux(RING_OUTSET),
-    left: -ux(RING_OUTSET),
-    right: -ux(RING_OUTSET),
-    bottom: -ux(RING_OUTSET),
-    borderWidth: ux(focus.ringWidth),
-    borderColor: colors.focusRing,
-    borderRadius: ux(focus.ringRadius),
   },
   caption: {
     paddingTop: ux(space.xs),

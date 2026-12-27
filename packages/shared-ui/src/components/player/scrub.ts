@@ -23,6 +23,7 @@ interface ScrubberOptions {
   getDurationS: () => number;
   onChange: (targetS: number | null) => void;
   onCommit: (targetS: number) => void;
+  tapStepS?: () => number;
 }
 
 export interface Scrubber {
@@ -35,7 +36,13 @@ export interface Scrubber {
 
 type Timer = ReturnType<typeof setTimeout>;
 
-export function createScrubber({ getBaseS, getDurationS, onChange, onCommit }: ScrubberOptions): Scrubber {
+export function createScrubber({
+  getBaseS,
+  getDurationS,
+  onChange,
+  onCommit,
+  tapStepS = () => TAP_STEP_S,
+}: ScrubberOptions): Scrubber {
   let targetS: number | null = null;
   let pressed: ScrubDirection | 0 = 0;
   let holding = false;
@@ -132,7 +139,7 @@ export function createScrubber({ getBaseS, getDurationS, onChange, onCommit }: S
       return;
     }
     tapApplied = true;
-    move(direction * TAP_STEP_S);
+    move(direction * tapStepS());
     commitTimer = setTimeout(commit, SCRUB_COMMIT_MS);
     armSilence(REPEAT_SILENCE_MS);
   };
@@ -151,7 +158,7 @@ export function createScrubber({ getBaseS, getDurationS, onChange, onCommit }: S
     clearHoldTimers();
     pressed = 0;
     if (tapApplied) return;
-    move(direction * TAP_STEP_S);
+    move(direction * tapStepS());
     clearCommitTimer();
     commitTimer = setTimeout(commit, SCRUB_COMMIT_MS);
   };

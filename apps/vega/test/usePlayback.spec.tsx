@@ -8,6 +8,10 @@ import {
 import {underrunMonitorFor} from '@lucarne/shared-ui/src/components/player/underruns';
 import {RECOVERY_MAX} from '@lucarne/shared-ui/src/components/player/recovery';
 import {
+  resetPreferencesForTests,
+  setPreference,
+} from '@lucarne/shared-ui/src/settings/preferences';
+import {
   QUALITY_LADDER,
   RELAY_MAX_KBPS,
   STREAM_PING_INTERVAL_MS,
@@ -83,6 +87,7 @@ const flush = async () => {
 beforeEach(() => {
   jest.clearAllMocks();
   resetQualityMemory();
+  resetPreferencesForTests();
   mockApi.target.connection = 'local';
   mockApi.metadata.mockResolvedValue(mkvItem);
   mockApi.prepareStream.mockImplementation(
@@ -902,5 +907,36 @@ describe('usePlayback', () => {
     renderHook(() => usePlayback('901'));
     await flush();
     expect(requests()[0]?.quality).toEqual(QUALITY_LADDER[2]);
+  });
+
+  it('la qualité maximale choisie dans Réglages plafonne la lecture', async () => {
+    const storage = {
+      getItem: async () => null,
+      setItem: async () => undefined,
+      removeItem: async () => undefined,
+    };
+    await setPreference('quality', '480', storage);
+    const first = renderHook(() => usePlayback('900'));
+    await flush();
+    expect(requests()[0]?.plan.kind).toBe('transcode');
+    expect(requests()[0]?.quality).toEqual(QUALITY_LADDER[3]);
+    first.unmount();
+    await setPreference('quality', 'auto', storage);
+    mockApi.prepareStream.mockClear();
+    renderHook(() => usePlayback('900'));
+    await flush();
+    expect(requests()[0]?.plan.kind).toBe('directStream');
+  });
+
+  it('sans transcodage possible, la qualité choisie n’empêche pas de lire', async () => {
+    await setPreference('quality', '480', {
+      getItem: async () => null,
+      setItem: async () => undefined,
+      removeItem: async () => undefined,
+    });
+    mockApi.metadata.mockResolvedValue(withMedia({videoResolution: '4k'}));
+    renderHook(() => usePlayback('900'));
+    await flush();
+    expect(requests()[0]?.plan.kind).toBe('directStream');
   });
 });

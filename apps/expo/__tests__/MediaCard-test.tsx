@@ -5,9 +5,11 @@ import { DefaultFocus, SpatialNavigationRoot, SpatialNavigationView } from 'reac
 import {
   AccessibilityProvider,
   configureRemoteControl,
+  colors,
   focus,
   layout,
   PlexProvider,
+  scaledPixels,
   type SystemAccessibility,
 } from '@lucarne/shared-ui';
 import { captionShift, cardSize, focusScale } from '@lucarne/shared-ui/src/components/MediaCard';
@@ -94,15 +96,20 @@ const scaleOf = (testID: string): number => {
 };
 
 describe('carte qui se soulève', () => {
-  it('a le focus sans anneau par défaut : un seul élément soulevé, pas de focus-ring', async () => {
+  it('entoure d’un liseré blanc la seule carte qui a le focus', async () => {
     await renderRow(system(false, false));
     expect(screen.getAllByTestId('focus-lift')).toHaveLength(1);
-    expect(screen.queryByTestId('focus-ring')).toBeNull();
+    expect(screen.getAllByTestId('focus-ring')).toHaveLength(1);
+    const ring = StyleSheet.flatten(screen.getByTestId('focus-ring').props.style);
+    expect(ring.borderColor).toBe(colors.focusRing);
+    expect(ring.top).toBeCloseTo(-scaledPixels(focus.border.outset));
   });
 
-  it('montre l’anneau seulement en Contraste renforcé, sur la carte qui a le focus', async () => {
+  it('écarte l’anneau de la carte en Contraste renforcé', async () => {
     await renderRow(system(false, true));
     expect(screen.getAllByTestId('focus-ring')).toHaveLength(1);
+    const ring = StyleSheet.flatten(screen.getByTestId('focus-ring').props.style);
+    expect(ring.top).toBeCloseTo(-scaledPixels(focus.ringOffset + focus.ringWidth));
     expect(screen.getAllByTestId('focus-lift')).toHaveLength(1);
   });
 
@@ -253,10 +260,10 @@ describe('focus lisible à 3 m', () => {
     expect(JSON.stringify(StyleSheet.flatten(screen.getByTestId('card-2').props.style))).toBe(before);
   });
 
-  it('pose un filet clair sur le haut de la carte qui a le focus, sans anneau', async () => {
-    await renderRow(system(true, false));
-    expect(screen.queryByTestId('focus-ring')).toBeNull();
-    expect(focus.edge.height).toBeGreaterThan(0);
+  it.each(['resume', 'landscape', 'poster'] as const)('garde le liseré dans la réserve de focus (%s)', (variant) => {
+    const { height } = cardSize(variant);
+    const reach = (height / 2 + focus.border.outset) * focusScale(variant) - height / 2;
+    expect(reach).toBeLessThanOrEqual(layout.focusInset);
   });
 
   it('garde le reflet et l’ombre renforcés par rapport à tvOS de base', () => {

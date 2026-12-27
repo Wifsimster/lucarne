@@ -6,6 +6,7 @@ import Apercu, { currentApercu } from '../dev/Apercu';
 import DataToggle from '../dev/DataToggle';
 import { PlexProvider } from '../plex/PlexProvider';
 import { colors } from '../theme';
+import { UpdateProvider } from '../update/UpdateProvider';
 import RootNavigator from './RootNavigator';
 
 export interface AppNavigatorProps {
@@ -44,11 +45,13 @@ export default function AppNavigator({ fontsLoaded = true, onReady }: AppNavigat
         {preview ? (
           <Apercu name={preview} />
         ) : (
-          <NavigationContainer theme={navigationTheme}>
-            <GoBackConfiguration />
-            <RootNavigator />
-            <DataToggle />
-          </NavigationContainer>
+          <UpdateProvider>
+            <NavigationContainer theme={navigationTheme}>
+              <GoBackConfiguration />
+              <RootNavigator />
+              <DataToggle />
+            </NavigationContainer>
+          </UpdateProvider>
         )}
       </PlexProvider>
     </AccessibilityProvider>

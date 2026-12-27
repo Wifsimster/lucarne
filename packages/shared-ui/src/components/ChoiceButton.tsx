@@ -1,7 +1,9 @@
 import React, { useCallback, useRef } from 'react';
 import { Animated, Platform, StyleSheet, Text } from 'react-native';
 import { SpatialNavigationFocusableView, type SpatialNavigationNodeRef } from 'react-tv-space-navigation';
-import { card, colors, focus, layout, radius, space, textStyle, ux } from '../theme';
+import { colors, focus, layout, radius, space, textStyle, ux } from '../theme';
+import FocusRing from './FocusRing';
+import { CheckIcon } from './icons';
 import { useLift } from './useLift';
 
 interface ChoiceButtonProps {
@@ -32,24 +34,29 @@ interface ChoiceBodyProps {
   icon?: (color: string) => React.ReactNode;
 }
 
-const labelSelectedColor = (variant: 'tab' | 'chip') => (variant === 'chip' ? colors.accent : colors.text);
+const CHECK_SIZE = 28;
+
 const labelIdleColor = (variant: 'tab' | 'chip') => (variant === 'chip' ? colors.textSubtle : colors.textMuted);
 
 function ChoiceBody({ text, selected, variant, isFocused, toggle, pressRef, icon }: ChoiceBodyProps) {
   const { scale } = useLift(isFocused, focus.scaleButton, pressRef);
-  const labelColor = isFocused ? colors.onFocusFill : selected ? labelSelectedColor(variant) : labelIdleColor(variant);
+  const labelColor = isFocused ? colors.onFocusFill : selected ? colors.text : labelIdleColor(variant);
   return (
     <Animated.View
       collapsable={false}
       style={[
         styles.button,
         variant === 'chip' && styles.chip,
+        selected && (variant === 'chip' ? styles.chipSelected : styles.tabSelected),
         isFocused && styles.buttonFocused,
-        selected && (toggle || !isFocused) && styles.underline,
         { transform: [{ scale }] },
       ]}>
       {icon?.(labelColor)}
-      <Text style={[styles.label, { color: labelColor }, icon && styles.labelWithIcon]}>{text}</Text>
+      {toggle && selected && <CheckIcon size={CHECK_SIZE} color={labelColor} />}
+      <Text style={[styles.label, { color: labelColor }, (icon || (toggle && selected)) && styles.labelWithIcon]}>
+        {text}
+      </Text>
+      {isFocused && <FocusRing radius={radius.lg} />}
     </Animated.View>
   );
 }
@@ -108,8 +115,6 @@ const styles = StyleSheet.create({
     height: ux(layout.buttonHeight),
     paddingHorizontal: ux(space.md),
     borderRadius: ux(radius.lg),
-    borderBottomWidth: ux(card.progressHeight),
-    borderBottomColor: 'transparent',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -120,8 +125,11 @@ const styles = StyleSheet.create({
   buttonFocused: {
     backgroundColor: colors.focusFill,
   },
-  underline: {
-    borderBottomColor: colors.accent,
+  tabSelected: {
+    backgroundColor: colors.control,
+  },
+  chipSelected: {
+    backgroundColor: colors.border,
   },
   label: {
     ...textStyle('label'),

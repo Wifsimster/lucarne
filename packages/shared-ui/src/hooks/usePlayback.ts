@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 import {
   createQualityController,
   generateClientId,
+  MAX_DIRECT_BITRATE_KBPS,
   STREAM_PING_INTERVAL_MS,
   parseTracks,
   planPlayback,
@@ -30,6 +31,7 @@ import { resetUnderrunMonitors } from '../components/player/underruns';
 import { setPlaybackActive } from '../plex/playbackActivity';
 import { usePlex } from '../plex/PlexProvider';
 import { loadSeriesTracks, withSeriesTracks } from '../plex/seriesTracks';
+import { loadPreferences, preferences, qualityCapKbps } from '../settings/preferences';
 import { loadPlaybackCaps } from '../utils/playbackCaps';
 import { playerLog } from '../utils/playerLog';
 
@@ -80,10 +82,18 @@ export type PlaybackState =
 
 let sharedQuality: QualityController = createQualityController();
 let lastConnection: string | undefined;
+let lastCap: number | null = null;
+
+function capFor(connection: string | undefined): number | null {
+  const wanted = Platform.OS === 'web' ? null : qualityCapKbps(preferences().quality);
+  if (connection !== 'relay') return wanted;
+  return wanted === null ? RELAY_MAX_KBPS : Math.min(wanted, RELAY_MAX_KBPS);
+}
 
 export function resetQualityMemory(): void {
   sharedQuality = createQualityController();
   lastConnection = undefined;
+  lastCap = null;
 }
 
 export function qualityRung(): number {
@@ -236,7 +246,7 @@ export function usePlayback(ratingKey: string, offsetMs = 0): PlaybackState {
         noteStable: (playedS: number): void => {
           if (plan.kind !== 'transcode') return;
           const before = sharedQuality.current();
-          const cap = connectionRef.current === 'relay' ? RELAY_MAX_KBPS : undefined;
+          const cap = capFor(connectionRef.current) ?? undefined;
           if (!sharedQuality.noteStable(playedS, cap)) return;
           playerLog('quality', {
             reason: 'stable',
@@ -344,7 +354,12 @@ export function usePlayback(ratingKey: string, offsetMs = 0): PlaybackState {
     const run = runRef.current;
     setState({ status: 'loading' });
     (async () => {
-      const [item, baseCaps] = await Promise.all([api.metadata(ratingKey), loadPlaybackCaps(), loadSeriesTracks()]);
+      const [item, baseCaps] = await Promise.all([
+        api.metadata(ratingKey),
+        loadPlaybackCaps(),
+        loadSeriesTracks(),
+        loadPreferences(),
+      ]);
       if (!item) {
         playerLog('decision', { ratingKey, mode: 'absent' });
         return setState(failed({ kind: 'load' }));
@@ -361,16 +376,27 @@ export function usePlayback(ratingKey: string, offsetMs = 0): PlaybackState {
           : null;
       const connection = api.target?.connection;
       connectionRef.current = connection ?? 'inconnue';
-      const relay = connection === 'relay';
-      if (connection === 'local' && lastConnection === 'relay') sharedQuality = createQualityController();
+      const cap = capFor(connection);
+      const leftRelay = connection === 'local' && lastConnection === 'relay';
+      const raised = lastCap !== null && (cap === null || cap > lastCap);
+      if (leftRelay || (raised && lastConnection === connection)) sharedQuality = createQualityController();
       lastConnection = connection;
-      if (relay) sharedQuality.capTo(RELAY_MAX_KBPS);
-      const caps = relay ? { ...baseCaps, maxDirectKbps: RELAY_MAX_KBPS } : baseCaps;
+      lastCap = cap;
+      if (cap !== null) sharedQuality.capTo(cap);
+      let caps =
+        cap === null
+          ? baseCaps
+          : { ...baseCaps, maxDirectKbps: Math.min(cap, baseCaps.maxDirectKbps ?? MAX_DIRECT_BITRATE_KBPS) };
       tracksRef.current = initialPlaybackTracks(playableTracks(item));
       let decisions = planPlayback(item, caps, tracksRef.current);
       if (decisions[0]?.kind === 'refused' && Object.keys(tracksRef.current).length > 0) {
         tracksRef.current = {};
         decisions = planPlayback(item, caps);
+      }
+      if (decisions[0]?.kind === 'refused' && cap !== null && connection !== 'relay') {
+        caps = baseCaps;
+        tracksRef.current = initialPlaybackTracks(playableTracks(item));
+        decisions = planPlayback(item, caps, tracksRef.current);
       }
       const planned = decisions[0];
       if (planned && planned.kind !== 'refused' && burnsTextSubtitles(planned.kind)) {

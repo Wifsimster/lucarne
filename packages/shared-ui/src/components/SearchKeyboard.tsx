@@ -24,6 +24,7 @@ import {
   type ActionKey,
   type WebKeyEvent,
 } from './searchKeys';
+import FocusRing from './FocusRing';
 import { useLift } from './useLift';
 
 const { key: KEY } = layout.search;
@@ -53,6 +54,7 @@ function KeyBody({ label, isFocused, pressRef, width }: KeyBodyProps) {
     <Animated.View
       style={[styles.key, { width: ux(width) }, isFocused && styles.keyFocused, { transform: [{ scale }] }]}>
       <Text style={[styles.label, isFocused ? styles.labelFocused : styles.labelIdle]}>{label}</Text>
+      {isFocused && <FocusRing radius={radius.lg} />}
     </Animated.View>
   );
 }

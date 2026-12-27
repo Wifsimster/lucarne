@@ -1,3 +1,5 @@
+import type { UpdateStatus } from './update/updater';
+
 export interface HelloCopy {
   title: string;
   body: string;
@@ -63,16 +65,72 @@ export const copy = {
   settings: {
     title: 'Réglages',
     server: (name: string) => `Serveur : ${name}`,
+    version: (version: string, device: string) => `lucarne ${version} · ${device}`,
     back: 'Revenir',
     on: 'activé',
     off: 'désactivé',
+    sections: {
+      playback: 'Lecture',
+      display: 'Affichage',
+      update: 'Mises à jour',
+      account: 'Compte',
+    },
+    autoSkip: {
+      label: 'Passer les génériques',
+      help: 'Dans les séries, après un décompte de quelques secondes.',
+    },
+    autoNext: {
+      label: 'Enchaîner les épisodes',
+      help: 'L’épisode suivant démarre tout seul au générique de fin.',
+    },
+    quality: {
+      label: 'Qualité maximale',
+      help: 'À baisser si la lecture se coupe souvent.',
+      choice: { auto: 'Automatique', '1080': '1080p', '720': '720p', '480': '480p' },
+    },
+    seekStep: {
+      label: 'Avance et recul',
+      help: 'Durée d’un appui sur les flèches pendant la lecture.',
+      choice: (seconds: number) => `${seconds} s`,
+    },
     motion: {
       label: 'Réduire les animations',
-      help: 'Les cartes changent de taille sans glisser, et les fondus sont plus courts.',
+      help: 'Les cartes grandissent sans glisser, les fondus sont plus courts.',
     },
     contrast: {
       label: 'Contraste renforcé',
-      help: 'Un anneau blanc entoure la carte qui a le focus.',
+      help: 'Les panneaux deviennent opaques et le contour du focus s’écarte.',
+    },
+    autoUpdate: {
+      label: 'Mise à jour automatique',
+      help: 'La nouvelle version s’installe quand tu quittes lucarne.',
+    },
+    update: {
+      status: {
+        idle: () => ({ label: 'Chercher une mise à jour', detail: 'Pas encore vérifié depuis l’ouverture.' }),
+        checking: () => ({ label: 'Chercher une mise à jour', detail: 'Vérification en cours…' }),
+        current: () => ({ label: 'Chercher une mise à jour', detail: 'Tu as la dernière version.' }),
+        available: (version: string, installable: boolean) =>
+          installable
+            ? { label: `Installer la version ${version}`, detail: 'lucarne se fermera pendant l’installation.' }
+            : { label: `Version ${version} disponible`, detail: 'Elle s’installe depuis l’ordinateur.' },
+        downloading: (version: string) => ({ label: `Version ${version}`, detail: 'Téléchargement en cours…' }),
+        ready: (version: string) => ({
+          label: `Installer la version ${version}`,
+          detail: 'Téléchargée. lucarne se fermera pendant l’installation.',
+        }),
+        permission: (version: string) => ({
+          label: `Installer la version ${version}`,
+          detail: 'Autorise d’abord lucarne à installer des applis.',
+        }),
+        installing: (version: string) => ({ label: `Version ${version}`, detail: 'Installation en cours…' }),
+        failed: () => ({ label: 'Chercher une mise à jour', detail: 'La mise à jour a échoué. Réessaie plus tard.' }),
+      } satisfies Record<UpdateStatus, (version: string, installable: boolean) => { label: string; detail: string }>,
+    },
+    signOut: {
+      label: 'Se déconnecter',
+      confirm: 'Appuie encore pour te déconnecter',
+      help: 'Il faudra un nouveau code pour relier lucarne à Plex.',
     },
   },
   loading: 'Chargement en cours',

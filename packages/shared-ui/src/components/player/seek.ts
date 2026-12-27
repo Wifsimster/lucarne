@@ -10,14 +10,14 @@ export const SEEK_STEP_S = 10;
  * Déplacement dans la vidéo pour une touche, en secondes : + pour avancer, - pour reculer,
  * 0 si la touche ne déplace pas la lecture. Partagé par PlayerScreen.tsx et PlayerScreen.vega.tsx.
  */
-export function seekDelta(key: SupportedKeys): number {
+export function seekDelta(key: SupportedKeys, stepS: number = SEEK_STEP_S): number {
   switch (key) {
     case SupportedKeys.Right:
     case SupportedKeys.FastForward:
-      return SEEK_STEP_S;
+      return stepS;
     case SupportedKeys.Left:
     case SupportedKeys.Rewind:
-      return -SEEK_STEP_S;
+      return -stepS;
     default:
       return 0;
   }
