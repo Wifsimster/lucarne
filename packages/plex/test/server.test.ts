@@ -363,6 +363,29 @@ describe('API du serveur', () => {
     assert.equal(calls.length, 7);
   });
 
+  it('marque un élément vu ou non vu, puis relit sa fiche et sa saison', async () => {
+    const { api: server, calls } = api(() => ({ body: { MediaContainer: { Metadata: [] } } }));
+    await server.children('200');
+    await server.setWatched('101', true);
+    await server.setWatched('101', false);
+    await server.children('200');
+    assert.deepEqual(
+      calls.map((call) => [call.init.method ?? 'GET', call.url.split(':32400')[1]]),
+      [
+        ['GET', '/library/metadata/200/children'],
+        ['PUT', '/:/scrobble?identifier=com.plexapp.plugins.library&key=101'],
+        ['PUT', '/:/unscrobble?identifier=com.plexapp.plugins.library&key=101'],
+        ['GET', '/library/metadata/200/children'],
+      ],
+    );
+    assert.equal(calls[1].init.headers?.['X-Plex-Token'], TARGET.token);
+  });
+
+  it('un marquage refusé par le serveur est une erreur', async () => {
+    const { api: server } = api(() => ({ status: 404 }));
+    await assert.rejects(server.setWatched('101', true), PlexHttpError);
+  });
+
   it('met en cache une sonde média réussie mais réessaie après un échec', async () => {
     let attempt = 0;
     const { api: server, calls } = api(() => {

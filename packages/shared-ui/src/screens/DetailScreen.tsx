@@ -23,7 +23,8 @@ import { backdropPath, resumeIndex } from '../format';
 import type { RootStackParamList } from '../navigation/types';
 import { useNextRelease } from '../hooks/useNextRelease';
 import { usePlex } from '../plex/PlexProvider';
-import { forgetProgress, progressOf, whenStopsSettled, withProgress } from '../plex/playbackProgress';
+import { forgetProgress, progressOf, trackStop, whenStopsSettled, withProgress } from '../plex/playbackProgress';
+import { withWatched } from '../plex/watched';
 import { useRevalidateOnFocus, useServerResource, type Resource } from '../plex/useServerResource';
 import { playParams } from '../navigation/playParams';
 import FilmView, { FILM_BLOCK_BOTTOM } from './FilmDetail';
@@ -68,6 +69,8 @@ interface DetailViewProps {
   resume?: PlexItem | null;
   onPlay?: (item: PlexItem, fromStart: boolean) => void;
   onTracks?: (item: PlexItem) => void;
+  onWatched?: (item: PlexItem, watched: boolean) => void;
+  notice?: string | null;
   isActive?: boolean;
   release?: EpisodeRelease | null;
 }
@@ -79,6 +82,8 @@ export function DetailView(props: DetailViewProps) {
         item={props.item}
         onPlay={props.onPlay}
         onTracks={props.onTracks}
+        onWatched={props.onWatched}
+        notice={props.notice}
         isActive={props.isActive}
         release={props.release}
       />
@@ -126,6 +131,10 @@ export default function DetailScreen() {
 
   const loaded = resource.status === 'ready' ? resource.data : null;
   const [, setForgotten] = useState<number>(0);
+  const [mark, setMark] = useState<{ watched: boolean; revalidate: number } | null>(null);
+  const [markNotice, setMarkNotice] = useState<string | null>(null);
+  const markingRef = useRef(false);
+  const marked = mark?.watched ?? null;
   const pending = progressOf(ratingKey);
   const resumeKey = loaded?.resume?.ratingKey ?? null;
   const pendingResume = resumeKey ? progressOf(resumeKey) : null;
@@ -134,11 +143,11 @@ export default function DetailScreen() {
       loaded
         ? {
             ...loaded,
-            item: withProgress(loaded.item, pending),
+            item: withProgress(withWatched(loaded.item, marked), pending),
             resume: loaded.resume && withProgress(loaded.resume, pendingResume),
           }
         : null,
-    [loaded, pending, pendingResume],
+    [loaded, marked, pending, pendingResume],
   );
   const staleRef = useRef({ revalidate, loaded });
   if (staleRef.current.revalidate !== revalidate) staleRef.current = { revalidate, loaded };
@@ -149,6 +158,7 @@ export default function DetailScreen() {
         if (known?.resume) forgetProgress(known.resume.ratingKey);
       }
       setForgotten((value) => value + 1);
+      setMark((current) => (current && current.revalidate === revalidate ? current : null));
     }
   }, [loaded, revalidate, ratingKey]);
   const detailItem = data?.item ?? null;
@@ -201,13 +211,35 @@ export default function DetailScreen() {
     },
     [tracks, choice, api, detailItem],
   );
+  const markWatched = useCallback(
+    (item: PlexItem, watched: boolean) => {
+      if (!api || markingRef.current) return;
+      markingRef.current = true;
+      setMarkNotice(null);
+      const request = api.setWatched(item.ratingKey, watched);
+      trackStop(request);
+      request
+        .then(
+          () => {
+            forgetProgress(item.ratingKey);
+            setMark({ watched, revalidate });
+          },
+          () => setMarkNotice(copy.detail.markFailed),
+        )
+        .finally(() => {
+          markingRef.current = false;
+        });
+    },
+    [api, revalidate],
+  );
   const seasonKey = chosen ?? (data ? firstSeasonKey(data.seasons) : null);
   const preloadedRef = useRef<PlexItem[] | null>(null);
   preloadedRef.current = data && data.seasonKey === seasonKey ? data.episodes : null;
   const loadEpisodes = useCallback(
-    (api: PlexServerApi) => {
-      if (!seasonKey) return Promise.resolve([]);
-      if (preloadedRef.current && revalidate === 0) return Promise.resolve(preloadedRef.current);
+    async (api: PlexServerApi) => {
+      if (!seasonKey) return [];
+      if (preloadedRef.current && revalidate === 0) return preloadedRef.current;
+      if (revalidate > 0) await whenStopsSettled();
       return api.children(seasonKey);
     },
     [seasonKey, revalidate],
@@ -279,6 +311,8 @@ export default function DetailScreen() {
           onRetryEpisodes={retryEpisodes}
           onPlay={play}
           onTracks={tracks ? openTracks : undefined}
+          onWatched={markWatched}
+          notice={markNotice}
           isActive={isFocused && !sheetOpen}
           release={release}
         />
