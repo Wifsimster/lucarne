@@ -10,7 +10,7 @@ import { EPISODE_LOOKAHEAD, EPISODE_PAGE } from '@lucarne/shared-ui/src/componen
 import { chipOffset, chipWidth } from '@lucarne/shared-ui/src/screens/SeriesDetail';
 import { useBackAction } from '@lucarne/shared-ui/src/hooks/useBackAction';
 import type { PlexItem } from '@lucarne/plex';
-import { SupportedKeys, expectFocused, isFocused, pressSettled as press } from '../test-support/remote';
+import { SupportedKeys, expectFocused, holdOk, isFocused, pressSettled as press, tapOk } from '../test-support/remote';
 import { expectMicroCopyOf } from '../test-support/microCopy';
 
 jest.mock('react-native-keyevent', () => ({
@@ -283,11 +283,23 @@ describe('fiche série', () => {
     expect(screen.getByTestId('episode-summary')).toHaveTextContent('Résumé 4.');
   });
 
-  it('OK sur un épisode l’ouvre', async () => {
+  it('OK sur un épisode le lance à sa position', async () => {
     await open();
     await press(SupportedKeys.Down);
     await press(SupportedKeys.Down);
-    await press(SupportedKeys.Enter);
+    await tapOk();
+    expect(onPlay).toHaveBeenCalledTimes(1);
+    expect(onPlay).toHaveBeenLastCalledWith(episodesFor('s2')[3], false);
+    expect(onEpisode).not.toHaveBeenCalled();
+  });
+
+  it('appui long sur un épisode : ouvre sa fiche, et la rangée le dit', async () => {
+    await open();
+    expect(screen.getByTestId('episode-hint')).toHaveTextContent(copy.holdHint);
+    await press(SupportedKeys.Down);
+    await press(SupportedKeys.Down);
+    await holdOk();
+    expect(onPlay).not.toHaveBeenCalled();
     expect(onEpisode).toHaveBeenCalledTimes(1);
     expect(onEpisode.mock.calls[0][0].ratingKey).toMatch(/^e2-/);
   });

@@ -20,6 +20,7 @@ import { GRID_COLUMNS, wrapTarget } from '@lucarne/shared-ui/src/screens/Library
 import { Directions } from 'react-tv-space-navigation';
 import RemoteControlManager from '@lucarne/shared-ui/src/app/remote-control/RemoteControlManager';
 import { SupportedKeys } from '@lucarne/shared-ui/src/app/remote-control/SupportedKeys';
+import { holdOk } from '../test-support/remote';
 
 jest.mock('react-native-keyevent', () => ({
   __esModule: true,
@@ -478,7 +479,7 @@ describe('fiches', () => {
     await startWith();
     await screen.findByRole('header', { name: 'Reprendre' });
     await waitFor(() => expect(focusedCardIn('row-resume-0')).toBe(true));
-    await press(SupportedKeys.Enter);
+    await holdOk();
 
     expect(await screen.findByTestId('detail-screen')).toBeTruthy();
     expect(screen.getByRole('header', { name: 'La Lanterne du phare' })).toBeTruthy();
@@ -528,7 +529,7 @@ describe('fiches', () => {
     await screen.findByRole('header', { name: 'Reprendre' });
     await waitFor(() => expect(focusedCardIn('row-resume-0')).toBe(true));
     await press(SupportedKeys.Right);
-    await press(SupportedKeys.Enter);
+    await holdOk();
     await screen.findByRole('header', { name: 'Le retour des marées' });
     const detail = await screen.findByTestId('detail-screen');
     const hasLayout = (node: { props: { onLayout?: unknown } }) => typeof node.props.onLayout === 'function';
@@ -562,7 +563,7 @@ describe('fiches', () => {
     await press(SupportedKeys.Down);
     await press(SupportedKeys.Down);
     expect(focusedCardIn('episode-1')).toBe(true);
-    await press(SupportedKeys.Enter);
+    await holdOk();
     await waitFor(() => expect(screen.getByRole('header', { name: 'Le retour des marées' })).toBeTruthy());
     expect(screen.getByText('45 min')).toBeTruthy();
     expect(within(screen.getByTestId('detail-quality')).getByText('720p')).toBeTruthy();
@@ -645,7 +646,7 @@ describe('fiches', () => {
     await startWith();
     await screen.findByRole('header', { name: 'Reprendre' });
     await waitFor(() => expect(focusedCardIn('row-resume-0')).toBe(true));
-    await press(SupportedKeys.Enter);
+    await holdOk();
     expect(await screen.findByText('Cette fiche n’existe plus sur le serveur.')).toBeTruthy();
     expect(buttonFocused('Revenir')).toBe(true);
   });
@@ -655,7 +656,7 @@ describe('fiches', () => {
     await startWith();
     await screen.findByRole('header', { name: 'Reprendre' });
     await waitFor(() => expect(focusedCardIn('row-resume-0')).toBe(true));
-    await press(SupportedKeys.Enter);
+    await holdOk();
     expect(await screen.findByRole('header', { name: 'Le serveur Plex ne répond pas' })).toBeTruthy();
     expect(buttonFocused('Réessayer')).toBe(true);
     await press(SupportedKeys.Back);

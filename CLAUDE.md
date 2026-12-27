@@ -158,6 +158,13 @@ Textes affichés : `shared-ui/src/copy.ts`, repris de la micro-copie d'`identite
 
 - Marquer vu ou non vu (fiche d'épisode seulement, `episode-watched`) : `PlexServerApi.setWatched` envoie `PUT /:/scrobble` ou `/:/unscrobble` (`identifier=com.plexapp.plugins.library`, `key`), puis vide les caches des fiches et des saisons. La fiche ne change qu'après la réponse (`withWatched` : vu ou non vu, sans reprise, comme Plex) et le focus reste sur le bouton ; un refus s'affiche au-dessus des boutons. La requête passe par `trackStop`, donc la fiche série et l'accueil l'attendent avant de se relire. Le bouton est opaque : l'image n'est presque plus voilée à cet endroit. Pas essayé sur un serveur réel. Tests : `MarquerVu-test.tsx`.
 
+## Lecture en un appui
+
+- OK lance la lecture tout de suite sur une carte de Reprendre ou d'À suivre (film ou épisode ; une série ouvre sa fiche) et sur un épisode de la fiche série, à la position gardée (`withProgress`, puis `playParams`). Ajoutés récemment, Films, Séries et Recherche ouvrent la fiche. L'appui long (`OK_HOLD_MS`, 500 ms) ouvre la fiche ; `copy.holdHint` le dit à côté du titre de la première rangée concernée et du nombre d'épisodes.
+- `utils/okHold.ts` : seule une `MediaCard` avec `onLongSelect` attend le relâchement ; tout le reste répond à l'appui. Après un appui long, les répétitions d'OK sont ignorées jusqu'au relâchement (ou 700 ms de silence), sinon elles lanceraient le bouton Lire de la fiche qui s'ouvre. Un relâchement perdu ouvre la fiche. Une activation sans télécommande (souris, lecteur d'écran) lance la lecture, l'action `longpress` du lecteur d'écran ouvre la fiche.
+- `settledProgress` : l'accueil et les fiches oublient les positions locales une fois relues sur le serveur.
+- Tests : `LectureDirecte-test.tsx`, `FicheSerie-test.tsx` (aides `tapOk` et `holdOk`). Appui long pas essayé sur un appareil.
+
 ## Prochain épisode
 
 - La fiche du dernier épisode présent sur le serveur, et la fiche série, affichent « Prochain épisode : S2 · É5, jeudi 3 janvier » (`hooks/useNextRelease.ts`, `releaseLabel`). Le serveur ne connaît pas les épisodes à venir : `PlexClient.releases` (`packages/plex/src/releases.ts`) lit les deux dernières saisons sur `metadata.provider.plex.tv` avec le jeton du compte, gardées une heure. Fiche d'épisode : aucune demande si `nextEpisode` trouve une suite sur le serveur.

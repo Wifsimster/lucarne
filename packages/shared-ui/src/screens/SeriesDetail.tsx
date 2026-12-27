@@ -195,10 +195,13 @@ export default function SeriesView({
     if (resume) onPlay?.(resume, true);
   }, [resume, onPlay]);
 
+  const playEpisode = useMemo(() => (onPlay ? (episode: PlexItem) => onPlay(episode, false) : undefined), [onPlay]);
+
   const list = episodes.status === 'ready' ? episodes.data : null;
   const initial = list ? resumeIndex(list) : 0;
   const current = shown ?? (list && list.length > 0 ? list[initial] : null);
   const count = list ? copy.detail.episodeCount(list.length) : null;
+  const holdable = playEpisode !== undefined && list !== null && list.length > 0;
   const noSeason = seasons.length === 0;
 
   const body = useMemo(() => {
@@ -235,13 +238,25 @@ export default function SeriesView({
         key={seasonKey ?? 'none'}
         episodes={episodes.data}
         initialIndex={initial}
-        onSelect={onEpisode}
+        onSelect={playEpisode ?? onEpisode}
+        onLongSelect={playEpisode ? onEpisode : undefined}
         onFocusEpisode={onFocusEpisode}
         isEntering={isEntering}
         testID="episode"
       />
     );
-  }, [noSeason, episodes, seasonKey, initial, onEpisode, onFocusEpisode, isEntering, inRail, onRetryEpisodes]);
+  }, [
+    noSeason,
+    episodes,
+    seasonKey,
+    initial,
+    onEpisode,
+    playEpisode,
+    onFocusEpisode,
+    isEntering,
+    inRail,
+    onRetryEpisodes,
+  ]);
 
   return (
     <SpatialNavigationRoot isActive={isActive}>
@@ -328,6 +343,11 @@ export default function SeriesView({
                     onEnter={enterChips}
                     nodes={nodes}
                   />
+                )}
+                {holdable && (
+                  <Text style={styles.count} testID="episode-hint">
+                    {copy.holdHint}
+                  </Text>
                 )}
                 {count && (
                   <Text style={styles.count} testID="episode-count">

@@ -47,6 +47,15 @@ export function progressOf(ratingKey: string): PlaybackProgress | null {
   return entries.get(ratingKey) ?? null;
 }
 
+export function settledProgress(): () => void {
+  const known = [...entries];
+  return () => {
+    for (const [ratingKey, progress] of known) {
+      if (entries.get(ratingKey) === progress) entries.delete(ratingKey);
+    }
+  };
+}
+
 export function resetProgress(): void {
   entries.clear();
   inflight.clear();

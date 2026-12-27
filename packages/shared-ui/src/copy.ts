@@ -134,6 +134,8 @@ export const copy = {
     },
   },
   loading: 'Chargement en cours',
+  holdHint: 'Appui long : fiche',
+  openDetail: 'Ouvrir la fiche',
   tabs: {
     label: 'Navigation',
     home: 'Accueil',

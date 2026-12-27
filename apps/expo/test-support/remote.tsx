@@ -3,6 +3,7 @@ import { StyleSheet } from 'react-native';
 import { colors, configureRemoteControl } from '@lucarne/shared-ui';
 import RemoteControlManager from '@lucarne/shared-ui/src/app/remote-control/RemoteControlManager';
 import { SupportedKeys } from '@lucarne/shared-ui/src/app/remote-control/SupportedKeys';
+import { OK_HOLD_MS } from '@lucarne/shared-ui/src/utils/okHold';
 
 export { SupportedKeys };
 
@@ -14,6 +15,23 @@ export const pressSettled = (key: SupportedKeys) =>
   act(async () => {
     RemoteControlManager.emitKeyDown(key);
   });
+
+export const tapOk = () =>
+  act(async () => {
+    RemoteControlManager.emitKeyDown(SupportedKeys.Enter);
+    RemoteControlManager.emitKeyUp(SupportedKeys.Enter);
+  });
+
+export const holdOk = async () => {
+  await act(async () => {
+    RemoteControlManager.emitKeyDown(SupportedKeys.Enter);
+    await new Promise((resolve) => setTimeout(resolve, OK_HOLD_MS + 50));
+  });
+  await act(async () => {
+    RemoteControlManager.emitKeyDown(SupportedKeys.Enter);
+    RemoteControlManager.emitKeyUp(SupportedKeys.Enter);
+  });
+};
 
 export const pressAll = (keys: readonly SupportedKeys[]) => {
   for (const key of keys) press(key);

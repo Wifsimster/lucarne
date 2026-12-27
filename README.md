@@ -11,6 +11,7 @@ The official Plex app on Vega OS felt slow, with laggy navigation and a sluggish
 
 - Sign-in with a code or QR code at plex.tv/link: Lucarne never asks for your password.
 - Home with Continue watching, Up next and Recently added.
+- One press on OK resumes a movie or plays an episode. Hold OK to open its page instead.
 - Movie and series libraries with genres, sorting, watched filters and an A to Z rail, plus search.
 - Direct play when the device supports the file, then remux or transcoding by the server.
 - Audio and subtitle selection, remembered for each series.

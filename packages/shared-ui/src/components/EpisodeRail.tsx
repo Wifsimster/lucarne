@@ -25,6 +25,7 @@ interface EpisodeRailProps {
   episodes: readonly PlexItem[];
   initialIndex: number;
   onSelect: (item: PlexItem) => void;
+  onLongSelect?: (item: PlexItem) => void;
   onFocusEpisode: (item: PlexItem) => void;
   isEntering: () => boolean;
   testID?: string;
@@ -34,6 +35,7 @@ export default function EpisodeRail({
   episodes,
   initialIndex,
   onSelect,
+  onLongSelect,
   onFocusEpisode,
   isEntering,
   testID,
@@ -79,6 +81,7 @@ export default function EpisodeRail({
         item={item}
         variant={VARIANT}
         onSelect={onSelect}
+        onLongSelect={onLongSelect}
         onFocus={() => focusIndex(index, item)}
         focusRef={(node) => {
           nodes.current.set(index, node);
@@ -88,7 +91,7 @@ export default function EpisodeRail({
         testID={testID ? `${testID}-${index}` : undefined}
       />
     ),
-    [onSelect, focusIndex, testID],
+    [onSelect, onLongSelect, focusIndex, testID],
   );
 
   return (

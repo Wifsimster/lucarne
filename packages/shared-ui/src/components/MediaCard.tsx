@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useRef } from 'react';
-import { Animated, Platform, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Animated, Platform, StyleSheet, Text, View, type AccessibilityActionEvent } from 'react-native';
 import { SpatialNavigationFocusableView, type SpatialNavigationNodeRef } from 'react-tv-space-navigation';
 import type { PlexItem } from '@lucarne/plex';
 import {
@@ -35,6 +35,7 @@ import LanguageBadges from './LanguageBadges';
 import PlexImage from './PlexImage';
 import WatchedMark, { WATCHED_MARK_ROOM } from './WatchedMark';
 import { focusPace } from '../utils/focusPace';
+import { createOkHold } from '../utils/okHold';
 import { useLift, useTrailing } from './useLift';
 
 const POSTER_TITLE_LINES = 2;
@@ -90,6 +91,9 @@ const webProps =
     ? { tabIndex: -1 as const, onMouseDown: (event: { preventDefault: () => void }) => event.preventDefault() }
     : {};
 
+const OPEN_ACTION = 'longpress';
+const OPEN_ACTIONS = [{ name: OPEN_ACTION, label: copy.openDetail }];
+
 const defaultCaption = (variant: CardVariant) => (item: PlexItem) => cardCaption(item, variant);
 
 export const artPath = (item: PlexItem, variant: CardVariant): string | null => {
@@ -101,6 +105,7 @@ interface MediaCardProps {
   item: PlexItem;
   variant: CardVariant;
   onSelect: (item: PlexItem) => void;
+  onLongSelect?: (item: PlexItem) => void;
   onFocus?: () => void;
   onBlur?: () => void;
   focusRef?: React.Ref<SpatialNavigationNodeRef>;
@@ -201,7 +206,19 @@ function CardBody({ item, variant, lines, caption, badges, isFocused, dimmed, pr
 }
 
 const MediaCard = React.memo(
-  ({ item, variant, onSelect, onFocus, onBlur, focusRef, testID, titleLines: lines, captionOf }: MediaCardProps) => {
+  ({
+    item,
+    variant,
+    onSelect,
+    onLongSelect,
+    onFocus,
+    onBlur,
+    focusRef,
+    testID,
+    titleLines: lines,
+    captionOf,
+  }: MediaCardProps) => {
+    const [hold] = useState(createOkHold);
     const size = SIZES[variant];
     const badges = useLanguageBadges(item);
     const pressRef = useRef<(() => void) | null>(null);
@@ -214,14 +231,29 @@ const MediaCard = React.memo(
       onFocus?.();
     }, [enter, owner, onFocus]);
     const handleBlur = useCallback(() => {
+      hold.cancel();
       leave(owner);
       onBlur?.();
-    }, [leave, owner, onBlur]);
+    }, [hold, leave, owner, onBlur]);
     useEffect(() => () => leave(owner), [leave, owner]);
+    useEffect(() => hold.cancel, [hold, item.ratingKey]);
     const select = useCallback(() => {
       pressRef.current?.();
-      onSelect(item);
-    }, [onSelect, item]);
+      if (onLongSelect)
+        hold.press(
+          () => onSelect(item),
+          () => onLongSelect(item),
+        );
+      else onSelect(item);
+    }, [hold, onSelect, onLongSelect, item]);
+    const holdProps = onLongSelect
+      ? {
+          accessibilityActions: OPEN_ACTIONS,
+          onAccessibilityAction: (event: AccessibilityActionEvent) => {
+            if (event.nativeEvent.actionName === OPEN_ACTION) onLongSelect(item);
+          },
+        }
+      : {};
     const caption = (captionOf ?? defaultCaption(variant))(item);
     const name = isPlaceholder(item) ? copy.loading : cardAccessibleName(caption, badges, watchedPhrase(item));
 
@@ -232,7 +264,7 @@ const MediaCard = React.memo(
         onFocus={handleFocus}
         onBlur={handleBlur}
         style={{ width: ux(size.width), marginRight: ux(size.gap) }}
-        viewProps={{ testID, accessibilityLabel: name, ...webProps }}>
+        viewProps={{ testID, accessibilityLabel: name, ...holdProps, ...webProps }}>
         {({ isFocused }) => (
           <CardBody
             item={item}
