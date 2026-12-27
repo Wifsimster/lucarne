@@ -6,6 +6,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import {
   NO_SUBTITLE_ID,
   parseTracks,
+  type EpisodeRelease,
   type PlexItem,
   type PlexServerApi,
   type SelectStreamsRequest,
@@ -20,6 +21,7 @@ import { copy } from '../copy';
 import { loadSeriesTracks, rememberSeriesTracks, withSeriesTracks } from '../plex/seriesTracks';
 import { backdropPath, resumeIndex } from '../format';
 import type { RootStackParamList } from '../navigation/types';
+import { useNextRelease } from '../hooks/useNextRelease';
 import { usePlex } from '../plex/PlexProvider';
 import { forgetProgress, progressOf, whenStopsSettled, withProgress } from '../plex/playbackProgress';
 import { useRevalidateOnFocus, useServerResource, type Resource } from '../plex/useServerResource';
@@ -67,11 +69,20 @@ interface DetailViewProps {
   onPlay?: (item: PlexItem, fromStart: boolean) => void;
   onTracks?: (item: PlexItem) => void;
   isActive?: boolean;
+  release?: EpisodeRelease | null;
 }
 
 export function DetailView(props: DetailViewProps) {
   if (props.item.type === 'movie' || props.item.type === 'episode') {
-    return <FilmView item={props.item} onPlay={props.onPlay} onTracks={props.onTracks} isActive={props.isActive} />;
+    return (
+      <FilmView
+        item={props.item}
+        onPlay={props.onPlay}
+        onTracks={props.onTracks}
+        isActive={props.isActive}
+        release={props.release}
+      />
+    );
   }
   if (props.item.type === 'show') return <SeriesView {...props} />;
   return (
@@ -141,6 +152,7 @@ export default function DetailScreen() {
     }
   }, [loaded, revalidate, ratingKey]);
   const detailItem = data?.item ?? null;
+  const release = useNextRelease(detailItem);
   const resumeEpisode = data?.resume ?? null;
   useEffect(() => {
     if (!isFocused || !api || detailItem?.type !== 'show' || !resumeEpisode) return;
@@ -268,6 +280,7 @@ export default function DetailScreen() {
           onPlay={play}
           onTracks={tracks ? openTracks : undefined}
           isActive={isFocused && !sheetOpen}
+          release={release}
         />
       </RefocusFade>
       <SheetPresence>

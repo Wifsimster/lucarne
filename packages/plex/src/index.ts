@@ -164,3 +164,5 @@ export {
 export type { PlaybackTracks, PlexTrack, PlexTracks, SelectStreamsRequest, SubtitleDelivery } from './tracks.ts';
 export { parseCues, shiftCues, SUBTITLE_MAX_BYTES } from './subtitles.ts';
 export type { SubtitleCue } from './subtitles.ts';
+export { localDay, nextRelease, showIdOf } from './releases.ts';
+export type { EpisodePlace, EpisodeRelease } from './releases.ts';

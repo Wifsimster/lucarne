@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { DefaultFocus, SpatialNavigationRoot, SpatialNavigationView } from 'react-tv-space-navigation';
-import type { PlexItem } from '@lucarne/plex';
+import type { EpisodeRelease, PlexItem } from '@lucarne/plex';
 import Backdrop from '../components/Backdrop';
 import FocusablePressable from '../components/FocusablePressable';
 import LanguageBadges from '../components/LanguageBadges';
@@ -18,6 +18,7 @@ import {
   progressRatio,
   qualityLabel,
   ratingLabel,
+  releaseLabel,
   remainingLabel,
   trackSummary,
 } from '../format';
@@ -42,9 +43,10 @@ interface FilmViewProps {
   onPlay?: (item: PlexItem, fromStart: boolean) => void;
   onTracks?: (item: PlexItem) => void;
   isActive?: boolean;
+  release?: EpisodeRelease | null;
 }
 
-export default function FilmView({ item, onPlay, onTracks, isActive = true }: FilmViewProps) {
+export default function FilmView({ item, onPlay, onTracks, isActive = true, release = null }: FilmViewProps) {
   const { width: screenWidth } = useWindowDimensions();
   const panelSize = { width: screenWidth - 2 * ux(layout.content.x), height: ux(PANEL_HEIGHT) };
   const badges = useLanguageBadges(item);
@@ -115,6 +117,11 @@ export default function FilmView({ item, onPlay, onTracks, isActive = true }: Fi
                 )}
                 <LanguageBadges badges={badges} />
               </View>
+              {release !== null && (
+                <Text style={styles.release} numberOfLines={1} testID="detail-next-release">
+                  {releaseLabel(release, new Date())}
+                </Text>
+              )}
               {item.summary !== '' && (
                 <Text style={styles.summary} numberOfLines={layout.detail.summaryLines}>
                   {item.summary}
@@ -251,6 +258,11 @@ const styles = StyleSheet.create({
   qualityText: {
     ...textStyle('meta'),
     color: colors.text,
+  },
+  release: {
+    ...textStyle('label'),
+    color: colors.text,
+    maxWidth: ux(TEXT_WIDTH),
   },
   summary: {
     ...textStyle('body'),

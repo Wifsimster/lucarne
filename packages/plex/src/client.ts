@@ -1,6 +1,7 @@
 import { chooseConnection, type ConnectionChoice } from './connections.ts';
 import { PlexHttpError } from './errors.ts';
 import { parsePin, parseResources, serversOf } from './parse.ts';
+import { loadReleases, PLEX_METADATA, RELEASES_CACHE_TTL_MS, type EpisodeRelease } from './releases.ts';
 import type { FetchLike, PlexConnection, PlexDevice, PlexPin, PlexResource, PlexServer } from './types.ts';
 
 export const PLEX_TV = 'https://plex.tv';
@@ -39,6 +40,7 @@ export interface PlexClient {
   probe(uri: string, token: string, signal?: AbortSignal): Promise<boolean>;
   connect(server: PlexServer, token: string, signal?: AbortSignal): Promise<PlexConnection | null>;
   choose(server: PlexServer, token: string, signal?: AbortSignal): Promise<ConnectionChoice | null>;
+  releases(token: string, showId: string): Promise<EpisodeRelease[]>;
 }
 
 export function createPlexClient(options: PlexClientOptions): PlexClient {
@@ -104,6 +106,8 @@ export function createPlexClient(options: PlexClientOptions): PlexClient {
     }
   }
 
+  const releasesCache = new Map<string, { value: EpisodeRelease[]; expiresAt: number }>();
+
   const client: PlexClient = {
     async createPin() {
       return parsePin(await getJson(`${plexTv}/api/v2/pins`, { method: 'POST' }));
@@ -131,6 +135,13 @@ export function createPlexClient(options: PlexClientOptions): PlexClient {
     },
     async connect(server, token, signal) {
       return (await client.choose(server, token, signal))?.connection ?? null;
+    },
+    async releases(token, showId) {
+      const cached = releasesCache.get(showId);
+      if (cached && cached.expiresAt > Date.now()) return cached.value;
+      const value = await loadReleases((path) => getJson(`${PLEX_METADATA}${path}`, { token }), showId);
+      releasesCache.set(showId, { value, expiresAt: Date.now() + RELEASES_CACHE_TTL_MS });
+      return value;
     },
   };
   return client;

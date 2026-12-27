@@ -144,6 +144,9 @@ export interface PlexItem {
   media: PlexMedia[];
   markers?: PlexMarker[];
   chapters?: PlexChapter[];
+  guid?: string | null;
+  grandparentGuid?: string | null;
+  releaseDate?: string | null;
 }
 
 export interface PlexLetter {

@@ -345,6 +345,8 @@ const ficheEpisodePire = (): PlexItem => ({
   media: [],
 });
 
+const RELEASE = { season: 12, episode: 148, date: '2030-09-25' };
+
 function FicheEpisode({ worst }: { worst: boolean }) {
   return (
     <View style={styles.fonds} testID="apercu-fiche-episode">
@@ -357,6 +359,7 @@ function FicheEpisode({ worst }: { worst: boolean }) {
         onEpisode={noop}
         onBack={noop}
         onRetryEpisodes={noop}
+        release={RELEASE}
       />
     </View>
   );
@@ -480,6 +483,7 @@ function FicheSerie({ worst }: { worst: boolean }) {
         seasons={seasons}
         seasonKey={seasonKey}
         resume={resume}
+        release={RELEASE}
         episodes={{ status: 'ready', data: showEpisodes(season, worst) }}
         onSeason={onSeason}
         onEpisode={noop}

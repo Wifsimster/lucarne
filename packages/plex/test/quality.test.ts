@@ -172,6 +172,7 @@ function clientAnswering(open: (uri: string) => boolean): PlexClient {
     probe,
     choose,
     connect: async (s, t, signal) => (await choose(s, t, signal))?.connection ?? null,
+    releases: async () => [],
   };
 }
 
