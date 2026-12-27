@@ -169,6 +169,8 @@ Textes affichés : `shared-ui/src/copy.ts`, repris de la micro-copie d'`identite
 - `settledProgress` : l'accueil et les fiches oublient les positions locales une fois relues sur le serveur.
 - Tests : `LectureDirecte-test.tsx`, `FicheSerie-test.tsx` (aides `tapOk` et `holdOk`). Appui long pas essayé sur un appareil.
 
+- Saison et série entières (fiche série, `season-watched` et `show-watched`) : même requête avec la clé de la saison affichée ou de la série, puis relecture de la fiche, que la requête ait réussi ou non. La saison marquée reste affichée. La série demande un second appui, annulé en quittant le bouton. Pas de bouton de saison quand il n'y en a qu'une. Tests : `MarquerSerie-test.tsx`. Pas essayé sur un serveur réel.
+
 ## Prochain épisode
 
 - La fiche du dernier épisode présent sur le serveur, et la fiche série, affichent « Prochain épisode : S2 · É5, jeudi 3 janvier » (`hooks/useNextRelease.ts`, `releaseLabel`). Le serveur ne connaît pas les épisodes à venir : `PlexClient.releases` (`packages/plex/src/releases.ts`) lit les deux dernières saisons sur `metadata.provider.plex.tv` avec le jeton du compte, gardées une heure. Fiche d'épisode : aucune demande si `nextEpisode` trouve une suite sur le serveur.

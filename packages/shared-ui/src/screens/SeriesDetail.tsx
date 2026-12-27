@@ -20,6 +20,7 @@ import { episodeLabel, formatClock, qualityLabel, releaseLabel, resumeIndex } fr
 import { useBackAction } from '../hooks/useBackAction';
 import { genreName } from '../plex/genres';
 import { useLanguageBadges } from '../plex/useLanguageBadges';
+import { isWatched } from '../plex/watched';
 import type { Resource } from '../plex/useServerResource';
 import { colors, heroTitleStyle, layout, motion, radius, space, textStyle, typeScale, ux } from '../theme';
 
@@ -56,6 +57,8 @@ interface SeriesViewProps {
   onBack: () => void;
   onRetryEpisodes: () => void;
   onPlay?: (item: PlexItem, fromStart: boolean) => void;
+  onWatched?: (item: PlexItem, watched: boolean) => void;
+  notice?: string | null;
   isActive?: boolean;
   release?: EpisodeRelease | null;
 }
@@ -122,6 +125,8 @@ export default function SeriesView({
   onBack,
   onRetryEpisodes,
   onPlay,
+  onWatched,
+  notice = null,
   isActive = true,
   release = null,
 }: SeriesViewProps) {
@@ -196,6 +201,16 @@ export default function SeriesView({
   }, [resume, onPlay]);
 
   const playEpisode = useMemo(() => (onPlay ? (episode: PlexItem) => onPlay(episode, false) : undefined), [onPlay]);
+
+  const season = seasons.length > 1 ? seasons.find((entry) => entry.ratingKey === seasonKey) : undefined;
+  const seasonWatched = season !== undefined && isWatched(season);
+  const showWatched = isWatched(item);
+  const [asked, setAsked] = useState(false);
+  const forgetAsked = useCallback(() => setAsked(false), []);
+  const toggleShow = () => {
+    if (asked) onWatched?.(item, !showWatched);
+    setAsked(!asked);
+  };
 
   const list = episodes.status === 'ready' ? episodes.data : null;
   const initial = list ? resumeIndex(list) : 0;
@@ -280,10 +295,16 @@ export default function SeriesView({
                 )}
                 <LanguageBadges badges={badges} />
               </View>
-              {release !== null && (
-                <Text style={styles.release} numberOfLines={1} testID="detail-next-release">
-                  {releaseLabel(release, new Date())}
+              {notice !== null ? (
+                <Text style={styles.release} numberOfLines={1} accessibilityLiveRegion="polite" testID="detail-notice">
+                  {notice}
                 </Text>
+              ) : (
+                release !== null && (
+                  <Text style={styles.release} numberOfLines={1} testID="detail-next-release">
+                    {releaseLabel(release, new Date())}
+                  </Text>
+                )
               )}
               {item.summary !== '' && (
                 <Text style={styles.summary} numberOfLines={layout.hero.summaryLines}>
@@ -324,6 +345,25 @@ export default function SeriesView({
                       testID="detail-back"
                     />
                   </DefaultFocus>
+                )}
+                {onWatched && season && (
+                  <FocusablePressable
+                    text={copy.detail.markSeason(!seasonWatched)}
+                    onSelect={() => onWatched(season, !seasonWatched)}
+                    onFocus={inTop}
+                    surface="plain"
+                    testID="season-watched"
+                  />
+                )}
+                {onWatched && !noSeason && (
+                  <FocusablePressable
+                    text={asked ? copy.detail.markShowConfirm : copy.detail.markShow(!showWatched)}
+                    onSelect={toggleShow}
+                    onFocus={inTop}
+                    onBlur={forgetAsked}
+                    surface="plain"
+                    testID="show-watched"
+                  />
                 )}
               </SpatialNavigationView>
             </Rise>

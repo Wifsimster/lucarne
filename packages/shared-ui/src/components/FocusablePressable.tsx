@@ -11,6 +11,7 @@ interface FocusablePressableProps {
   text: string;
   onSelect: () => void;
   onFocus?: () => void;
+  onBlur?: () => void;
   /** Placement du bouton (marges, position) : porté par le nœud focusable lui-même. */
   style?: ViewStyle;
   testID?: string;
@@ -54,7 +55,16 @@ function ButtonBody({ text, surface, isFocused, pressRef }: ButtonBodyProps) {
 }
 
 const FocusablePressable = React.memo(
-  ({ text, onSelect, onFocus, style, testID, surface = 'plain', accessibilityLabel }: FocusablePressableProps) => {
+  ({
+    text,
+    onSelect,
+    onFocus,
+    onBlur,
+    style,
+    testID,
+    surface = 'plain',
+    accessibilityLabel,
+  }: FocusablePressableProps) => {
     const pressRef = useRef<(() => void) | null>(null);
     const select = useCallback(() => {
       pressRef.current?.();
@@ -64,6 +74,7 @@ const FocusablePressable = React.memo(
       <SpatialNavigationFocusableView
         onSelect={select}
         onFocus={onFocus}
+        onBlur={onBlur}
         style={StyleSheet.flatten([styles.node, style])}
         viewProps={{ testID, accessibilityLabel: accessibilityLabel ?? text, ...webProps }}>
         {({ isFocused }) => <ButtonBody text={text} surface={surface} isFocused={isFocused} pressRef={pressRef} />}

@@ -129,7 +129,8 @@ export default function DetailScreen() {
     },
     [ratingKey],
   );
-  const revalidate = useRevalidateOnFocus(isFocused);
+  const [groupMarks, setGroupMarks] = useState(0);
+  const revalidate = useRevalidateOnFocus(isFocused) + groupMarks;
   const { resource, retry } = useServerResource(load, revalidate);
   const [chosen, setChosen] = useState<string | null>(null);
   const [sheetOpen, setSheetOpen] = useState<boolean>(false);
@@ -240,6 +241,23 @@ export default function DetailScreen() {
     },
     [api, revalidate],
   );
+  const markGroup = useCallback(
+    (item: PlexItem, watched: boolean) => {
+      if (!api || markingRef.current) return;
+      markingRef.current = true;
+      setMarkNotice(null);
+      if (item.type === 'season') setChosen(item.ratingKey);
+      const request = api.setWatched(item.ratingKey, watched);
+      trackStop(request);
+      request
+        .catch(() => setMarkNotice(copy.detail.markFailed))
+        .finally(() => {
+          markingRef.current = false;
+          setGroupMarks((value) => value + 1);
+        });
+    },
+    [api],
+  );
   const seasonKey = chosen ?? (data ? firstSeasonKey(data.seasons) : null);
   const channelRef = useRef(false);
   channelRef.current = data !== null && isChannel(data.item, data.seasons);
@@ -323,7 +341,7 @@ export default function DetailScreen() {
           onRetryEpisodes={retryEpisodes}
           onPlay={play}
           onTracks={tracks ? openTracks : undefined}
-          onWatched={markWatched}
+          onWatched={data.item.type === 'show' ? markGroup : markWatched}
           notice={markNotice}
           isActive={isFocused && !sheetOpen}
           release={release}
