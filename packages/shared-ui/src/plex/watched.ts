@@ -9,6 +9,11 @@ export function isWatched(item: PlexItem): boolean {
   return item.viewCount > 0;
 }
 
+export function withWatched(item: PlexItem, watched: boolean | null): PlexItem {
+  if (watched === null) return item;
+  return { ...item, viewCount: watched ? Math.max(1, item.viewCount) : 0, viewOffset: null };
+}
+
 export type WatchedState = { watched: boolean; left: number };
 
 const NOTHING: WatchedState = { watched: false, left: 0 };

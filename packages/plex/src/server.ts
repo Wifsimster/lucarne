@@ -84,6 +84,7 @@ export interface PlexServerApi {
   stopStream(session: string): Promise<void>;
   pingStream(session: string): Promise<boolean>;
   selectStreams(request: SelectStreamsRequest): Promise<void>;
+  setWatched(ratingKey: string, watched: boolean): Promise<void>;
   search(query: string, signal?: AbortSignal): Promise<PlexSearchResults>;
 }
 
@@ -103,6 +104,7 @@ export const LIBRARIES_CACHE_TTL_MS = 300000;
 export const CHILDREN_CACHE_TTL_MS = 60000;
 export const METADATA_CACHE_TTL_MS = 30000;
 const CACHE_MAX_ENTRIES = 100;
+const LIBRARY_PROVIDER = 'com.plexapp.plugins.library';
 
 interface CacheEntry<T> {
   value: T;
@@ -272,6 +274,22 @@ export function createPlexServerApi(options: PlexServerApiOptions): PlexServerAp
       });
       if (!response.ok) throw new PlexHttpError(response.status);
       metadataCache.clear();
+    },
+    async setWatched(ratingKey, watched) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), requestTimeoutMs);
+      try {
+        const action = watched ? 'scrobble' : 'unscrobble';
+        const response = await options.fetch(
+          `${base}/:/${action}?identifier=${LIBRARY_PROVIDER}&key=${segment(ratingKey)}`,
+          { method: 'PUT', headers: plexHeaders(device, clientId, target.token), signal: controller.signal },
+        );
+        if (!response.ok) throw new PlexHttpError(response.status);
+      } finally {
+        clearTimeout(timer);
+      }
+      metadataCache.clear();
+      childrenCache.clear();
     },
     async timeline(report) {
       const key = segment(report.ratingKey);

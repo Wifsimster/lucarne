@@ -837,10 +837,10 @@ describe('fiche film', () => {
       expect(onBack).not.toHaveBeenCalled();
     });
 
-    it('entamé : Reprendre à, Depuis le début, Audio et sous-titres', async () => {
+    it('entamé : Reprendre à, Depuis le début, Audio et sous-titres, Marquer comme vu', async () => {
       const item = episode({ viewOffset: 2472000 });
       await renderFilm(item);
-      expect(screen.getAllByRole('button')).toHaveLength(3);
+      expect(screen.getAllByRole('button')).toHaveLength(4);
       expectFocused('Reprendre à 41:12');
       await press(SupportedKeys.Enter);
       expect(onPlay).toHaveBeenLastCalledWith(item, false);
@@ -855,7 +855,7 @@ describe('fiche film', () => {
       ['contraste renforcé', true],
     ])('chaque bouton focalisé a un libellé onFocusFill sur focusFill (%s)', async (_mode, contrast) => {
       await renderFilm(episode({ viewOffset: 2472000 }), true, contrast);
-      const names = ['Reprendre à 41:12', copy.detail.fromStart, copy.detail.tracksButton];
+      const names = ['Reprendre à 41:12', copy.detail.fromStart, copy.detail.tracksButton, copy.detail.markWatched];
       for (const name of names) {
         expectFocused(name);
         for (const other of names.filter((n) => n !== name))
@@ -916,7 +916,7 @@ describe('fiche film', () => {
         const panel = within(screen.getByTestId('detail-tracks'));
         expect(panel.getAllByText(copy.detail.none)).toHaveLength(2);
         expect(screen.getByText('Saison ? · Épisode ?')).toBeTruthy();
-        expect(screen.getAllByRole('button')).toHaveLength(1);
+        expect(screen.getAllByRole('button')).toHaveLength(2);
         expectFocused(copy.detail.play);
       });
     });

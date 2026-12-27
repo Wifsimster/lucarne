@@ -24,6 +24,7 @@ import {
 } from '../format';
 import { genreName } from '../plex/genres';
 import { useLanguageBadges } from '../plex/useLanguageBadges';
+import { watchedState } from '../plex/watched';
 import { card, colors, heroTitleStyle, layout, motion, radius, space, textStyle, ux } from '../theme';
 
 const columns = (count: number): number => count * layout.grid.column + (count - 1) * layout.grid.gutter;
@@ -42,11 +43,21 @@ interface FilmViewProps {
   item: PlexItem;
   onPlay?: (item: PlexItem, fromStart: boolean) => void;
   onTracks?: (item: PlexItem) => void;
+  onWatched?: (item: PlexItem, watched: boolean) => void;
+  notice?: string | null;
   isActive?: boolean;
   release?: EpisodeRelease | null;
 }
 
-export default function FilmView({ item, onPlay, onTracks, isActive = true, release = null }: FilmViewProps) {
+export default function FilmView({
+  item,
+  onPlay,
+  onTracks,
+  onWatched,
+  notice = null,
+  isActive = true,
+  release = null,
+}: FilmViewProps) {
   const { width: screenWidth } = useWindowDimensions();
   const panelSize = { width: screenWidth - 2 * ux(layout.content.x), height: ux(PANEL_HEIGHT) };
   const badges = useLanguageBadges(item);
@@ -54,7 +65,10 @@ export default function FilmView({ item, onPlay, onTracks, isActive = true, rele
   const progress = progressRatio(item);
   const remaining = remainingLabel(item);
   const resuming = item.viewOffset !== null && item.viewOffset > 0;
+  const isEpisode = item.type === 'episode';
+  const { watched } = watchedState(item);
   const facts = [
+    isEpisode && watched ? copy.detail.watched : null,
     item.year === null ? null : String(item.year),
     item.duration ? formatDuration(item.duration) : null,
     item.genre && genreName(item.genre),
@@ -64,7 +78,6 @@ export default function FilmView({ item, onPlay, onTracks, isActive = true, rele
     .join(' · ');
   const file = fileSummary(item);
   const tracks = trackSummary(item);
-  const isEpisode = item.type === 'episode';
   const art = backdropPath(item);
   const surface = art ? 'image' : 'plain';
   const overline = isEpisode ? item.grandparentTitle : copy.detail.overline;
@@ -75,6 +88,7 @@ export default function FilmView({ item, onPlay, onTracks, isActive = true, rele
   const playFromStart = () => onPlay?.(item, true);
   const playResume = () => onPlay?.(item, !resuming);
   const openTracks = () => onTracks?.(item);
+  const toggleWatched = () => onWatched?.(item, !watched);
   const primary = (
     <FocusablePressable
       text={resuming ? copy.detail.resumeAt(formatClock(item.viewOffset ?? 0)) : copy.detail.play}
@@ -140,6 +154,11 @@ export default function FilmView({ item, onPlay, onTracks, isActive = true, rele
                   </View>
                 </View>
               )}
+              {notice !== null && (
+                <Text style={styles.release} accessibilityLiveRegion="polite" testID="detail-notice">
+                  {notice}
+                </Text>
+              )}
             </Rise>
             <Rise stage={1}>
               <SpatialNavigationView direction="horizontal" style={styles.actions}>
@@ -158,6 +177,14 @@ export default function FilmView({ item, onPlay, onTracks, isActive = true, rele
                     onSelect={openTracks}
                     surface={surface}
                     testID={ids.tracks}
+                  />
+                )}
+                {isEpisode && (
+                  <FocusablePressable
+                    text={watched ? copy.detail.markUnwatched : copy.detail.markWatched}
+                    onSelect={toggleWatched}
+                    surface="plain"
+                    testID="episode-watched"
                   />
                 )}
               </SpatialNavigationView>
