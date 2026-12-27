@@ -116,15 +116,27 @@ export default function DetailScreen() {
   const loaded = resource.status === 'ready' ? resource.data : null;
   const [, setForgotten] = useState<number>(0);
   const pending = progressOf(ratingKey);
+  const resumeKey = loaded?.resume?.ratingKey ?? null;
+  const pendingResume = resumeKey ? progressOf(resumeKey) : null;
   const data = useMemo(
-    () => (loaded ? { ...loaded, item: withProgress(loaded.item, pending) } : null),
-    [loaded, pending],
+    () =>
+      loaded
+        ? {
+            ...loaded,
+            item: withProgress(loaded.item, pending),
+            resume: loaded.resume && withProgress(loaded.resume, pendingResume),
+          }
+        : null,
+    [loaded, pending, pendingResume],
   );
   const staleRef = useRef({ revalidate, loaded });
   if (staleRef.current.revalidate !== revalidate) staleRef.current = { revalidate, loaded };
   useEffect(() => {
     if (loaded && revalidate > 0 && loaded !== staleRef.current.loaded) {
       forgetProgress(ratingKey);
+      for (const known of [staleRef.current.loaded, loaded]) {
+        if (known?.resume) forgetProgress(known.resume.ratingKey);
+      }
       setForgotten((value) => value + 1);
     }
   }, [loaded, revalidate, ratingKey]);

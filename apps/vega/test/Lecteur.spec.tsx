@@ -702,6 +702,87 @@ describe('écran du lecteur Vega', () => {
     expect(fallback).toHaveBeenCalledWith(2482000, 'seek');
   });
 
+  describe('reprise en lecture directe', () => {
+    const mountResuming = async (fallback = jest.fn(() => true)) => {
+      const seek = jest.fn();
+      const play = jest.fn();
+      (VideoHandler as unknown as jest.Mock).mockImplementation(
+        (ref: {current: unknown}) => {
+          ref.current = {
+            setSurfaceHandle: jest.fn(),
+            clearSurfaceHandle: jest.fn(),
+          };
+          return {
+            ...handlers,
+            stage: 'initialisation',
+            isPaused: () => false,
+            seek,
+            play,
+          };
+        },
+      );
+      const callbacks = await mountReady({fallback});
+      const showSurface = () =>
+        act(() =>
+          screen
+            .getByTestId('kepler-video-surface-view')
+            .props.onSurfaceViewCreated('surface'),
+        );
+      return {callbacks, seek, play, fallback, showSurface};
+    };
+
+    it('une position 0 reçue avant la surface ne fait pas repartir au début', async () => {
+      const {callbacks, seek, play, showSurface} = await mountResuming();
+      act(() => callbacks.onMetadata(6720));
+      act(() => callbacks.onTime(0));
+      showSurface();
+      expect(seek).toHaveBeenCalledWith(2472);
+      expect(play).toHaveBeenCalledTimes(1);
+    });
+
+    it('un lecteur qui ignore la reprise bascule sur le remux à la position de reprise, sans envoyer 0 à Plex', async () => {
+      const {callbacks, fallback, showSurface} = await mountResuming();
+      act(() => callbacks.onMetadata(6720));
+      showSurface();
+      act(() => callbacks.onTime(0));
+      act(() => callbacks.onFirstFrame());
+      act(() => callbacks.onTime(2));
+      expect(fallback).not.toHaveBeenCalled();
+      act(() => callbacks.onTime(4));
+      act(() => callbacks.onTime(4.5));
+      expect(fallback).toHaveBeenCalledTimes(1);
+      expect(fallback).toHaveBeenCalledWith(2472000, 'resume');
+      for (const [, timeMs] of mockTimelineSync.mock.calls)
+        expect(timeMs).toBe(2472000);
+    });
+
+    it('une reprise honorée, même un peu avant la cible, ne bascule pas', async () => {
+      const {callbacks, fallback, showSurface} = await mountResuming();
+      act(() => callbacks.onMetadata(6720));
+      showSurface();
+      act(() => callbacks.onTime(0));
+      act(() => callbacks.onFirstFrame());
+      act(() => callbacks.onTime(2466));
+      act(() => callbacks.onTime(2480));
+      expect(fallback).not.toHaveBeenCalled();
+      expect(mockTimelineSync).toHaveBeenLastCalledWith('playing', 2480000);
+    });
+
+    it('sans autre plan, la lecture continue et sa vraie position est envoyée', async () => {
+      const {callbacks, fallback, showSurface} = await mountResuming(
+        jest.fn(() => false),
+      );
+      act(() => callbacks.onMetadata(6720));
+      showSurface();
+      act(() => callbacks.onFirstFrame());
+      act(() => callbacks.onTime(0));
+      act(() => callbacks.onTime(4));
+      act(() => callbacks.onTime(9));
+      expect(fallback).toHaveBeenCalledTimes(1);
+      expect(mockTimelineSync).toHaveBeenLastCalledWith('playing', 9000);
+    });
+  });
+
   it('pendant le redémarrage d’un saut, ni écran noir ni grand indicateur : fond, barre, heure cible et petit indicateur', async () => {
     (usePlayback as jest.Mock).mockReturnValue({
       status: 'loading',

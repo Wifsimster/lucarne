@@ -12,6 +12,12 @@ import {
   STOP_WAIT_MS,
   withProgress,
 } from '@lucarne/shared-ui/src/plex/playbackProgress';
+import { SupportedKeys, press } from '../test-support/remote';
+
+jest.mock('react-native-keyevent', () => ({
+  __esModule: true,
+  default: { onKeyDownListener: jest.fn(), removeKeyDownListener: jest.fn() },
+}));
 
 const mockApi = {
   metadata: jest.fn(),
@@ -23,11 +29,12 @@ const mockApi = {
   recentlyAdded: jest.fn(async () => []),
 };
 let mockFocused = true;
+const mockNavigate = jest.fn();
 
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
   useRoute: () => ({ params: { ratingKey: '42' } }),
-  useNavigation: () => ({ navigate: jest.fn(), goBack: jest.fn(), canGoBack: () => true, push: jest.fn() }),
+  useNavigation: () => ({ navigate: mockNavigate, goBack: jest.fn(), canGoBack: () => true, push: jest.fn() }),
   useIsFocused: () => mockFocused,
 }));
 jest.mock('@lucarne/shared-ui/src/plex/PlexProvider', () => ({
@@ -100,6 +107,50 @@ describe('reprise au retour du lecteur', () => {
 
     await waitFor(() => expect(progressOf('42')).toBeNull());
     await waitFor(() => expect(screen.queryByTestId('film-from-start')).toBeNull());
+  });
+
+  it('fiche série : le bouton reprend l’épisode à la position de sortie avant la réponse du serveur', async () => {
+    const show = parseItem({ ratingKey: '42', type: 'show', title: 'Série' }) as PlexItem;
+    const season = parseItem({
+      ratingKey: '50',
+      type: 'season',
+      title: 'Saison 1',
+      index: 1,
+      leafCount: 2,
+    }) as PlexItem;
+    const episode = parseItem({
+      ratingKey: '51',
+      type: 'episode',
+      title: 'Pilote',
+      index: 1,
+      parentIndex: 1,
+      duration: 2700000,
+    }) as PlexItem;
+    const serve = (item: PlexItem) =>
+      mockApi.children.mockImplementation(async (key?: string) => (key === '42' ? [season] : [item]) as never);
+    mockApi.metadata.mockResolvedValue(show);
+    serve(episode);
+    const view = render(<DetailScreen />);
+    await waitFor(() => expect(screen.getByTestId('show-play')).toBeTruthy());
+    expect(screen.queryByTestId('show-from-start')).toBeNull();
+
+    mockFocused = false;
+    view.rerender(<DetailScreen />);
+    rememberProgress('51', 600000, 2700000);
+    let answer: (item: PlexItem) => void = () => undefined;
+    mockApi.metadata.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    mockFocused = true;
+    view.rerender(<DetailScreen />);
+
+    expect(screen.getByTestId('show-from-start')).toBeTruthy();
+    mockNavigate.mockClear();
+    press(SupportedKeys.Enter);
+    expect(mockNavigate).toHaveBeenCalledWith('Player', { ratingKey: '51', offsetMs: 600000 });
+
+    serve({ ...episode, viewOffset: 610000 });
+    await act(async () => answer(show));
+    await waitFor(() => expect(progressOf('51')).toBeNull());
+    mockApi.children.mockImplementation(async () => []);
   });
 
   it('ne propose pas de reprendre un film presque terminé', () => {
