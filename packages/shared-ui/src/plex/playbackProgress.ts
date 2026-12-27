@@ -1,9 +1,13 @@
 import type { PlexItem } from '@lucarne/plex';
+import { nextSequence } from '../utils/sequence';
 
 export interface PlaybackProgress {
   positionMs: number;
   durationMs: number;
+  at?: number;
 }
+
+export const WATCHED_RATIO = 0.9;
 
 const entries = new Map<string, PlaybackProgress>();
 const inflight = new Set<Promise<unknown>>();
@@ -36,7 +40,7 @@ export async function whenStopsSettled(): Promise<void> {
 }
 
 export function rememberProgress(ratingKey: string, positionMs: number, durationMs: number): void {
-  entries.set(ratingKey, { positionMs, durationMs });
+  entries.set(ratingKey, { positionMs, durationMs, at: nextSequence() });
 }
 
 export function forgetProgress(ratingKey: string): void {
@@ -65,6 +69,6 @@ export function withProgress(item: PlexItem, progress: PlaybackProgress | null):
   if (!progress || progress.positionMs <= 0) return item;
   if (item.type !== 'movie' && item.type !== 'episode') return item;
   const duration = item.duration ?? progress.durationMs;
-  if (duration > 0 && progress.positionMs >= duration * 0.9) return item;
+  if (duration > 0 && progress.positionMs >= duration * WATCHED_RATIO) return item;
   return { ...item, viewOffset: progress.positionMs, duration: item.duration ?? progress.durationMs };
 }

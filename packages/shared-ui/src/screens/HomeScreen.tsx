@@ -12,7 +12,8 @@ import { useBackAction } from '../hooks/useBackAction';
 import { playParams } from '../navigation/playParams';
 import type { RootStackParamList } from '../navigation/types';
 import { NO_FILTERS, type LibraryFilters, type WatchedFilter } from '../plex/libraryFilters';
-import { progressOf, withProgress } from '../plex/playbackProgress';
+import { rememberItem } from '../plex/knownItems';
+import { currentItem } from '../plex/watchMarks';
 import { usePlex } from '../plex/PlexProvider';
 import { useGenres } from '../plex/useGenres';
 import { colors } from '../theme';
@@ -123,7 +124,10 @@ export default function HomeScreen() {
   const onSignOut = useCallback(() => void signOut(), [signOut]);
   const onSettings = useCallback(() => navigation.navigate('Settings'), [navigation]);
   const open = useCallback(
-    (item: PlexItem) => navigation.navigate('Detail', { ratingKey: item.ratingKey }),
+    (item: PlexItem) => {
+      rememberItem(item);
+      navigation.navigate('Detail', { ratingKey: item.ratingKey });
+    },
     [navigation],
   );
 
@@ -133,7 +137,7 @@ export default function HomeScreen() {
         open(item);
         return;
       }
-      navigation.navigate('Player', playParams(withProgress(item, progressOf(item.ratingKey)), false));
+      navigation.navigate('Player', playParams(currentItem(item), false));
     },
     [navigation, open],
   );

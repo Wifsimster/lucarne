@@ -3,6 +3,8 @@ import { render, screen } from '@testing-library/react-native';
 import { parseItem, type PlexItem } from '@lucarne/plex';
 import { isChannel, newestEpisodesFirst } from '@lucarne/shared-ui/src/plex/channelOrder';
 import { resetProgress } from '@lucarne/shared-ui/src/plex/playbackProgress';
+import { resetKnownItems } from '@lucarne/shared-ui/src/plex/knownItems';
+import { resetWatchMarks } from '@lucarne/shared-ui/src/plex/watchMarks';
 import DetailScreen from '@lucarne/shared-ui/src/screens/DetailScreen';
 import { expectFocused, pressSettled, SupportedKeys } from '../test-support/remote';
 
@@ -60,6 +62,8 @@ const open = async (guid?: string) => {
 beforeEach(() => {
   jest.clearAllMocks();
   resetProgress();
+  resetWatchMarks();
+  resetKnownItems();
 });
 
 describe('chaîne vidéo', () => {

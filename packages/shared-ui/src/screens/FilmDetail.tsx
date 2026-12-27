@@ -68,7 +68,7 @@ export default function FilmView({
   const isEpisode = item.type === 'episode';
   const { watched } = watchedState(item);
   const facts = [
-    isEpisode && watched ? copy.detail.watched : null,
+    watched ? copy.detail.watched : null,
     item.year === null ? null : String(item.year),
     item.duration ? formatDuration(item.duration) : null,
     item.genre && genreName(item.genre),
@@ -83,8 +83,8 @@ export default function FilmView({
   const overline = isEpisode ? item.grandparentTitle : copy.detail.overline;
   const place = isEpisode ? copy.detail.episode(item.parentIndex, item.index) : null;
   const ids = isEpisode
-    ? { play: 'episode-play', fromStart: 'episode-from-start', tracks: 'episode-tracks' }
-    : { play: 'film-play', fromStart: 'film-from-start', tracks: 'film-tracks' };
+    ? { play: 'episode-play', fromStart: 'episode-from-start', tracks: 'episode-tracks', watched: 'episode-watched' }
+    : { play: 'film-play', fromStart: 'film-from-start', tracks: 'film-tracks', watched: 'film-watched' };
   const playFromStart = () => onPlay?.(item, true);
   const playResume = () => onPlay?.(item, !resuming);
   const openTracks = () => onTracks?.(item);
@@ -179,12 +179,12 @@ export default function FilmView({
                     testID={ids.tracks}
                   />
                 )}
-                {isEpisode && (
+                {(isEpisode || onWatched) && (
                   <FocusablePressable
                     text={watched ? copy.detail.markUnwatched : copy.detail.markWatched}
                     onSelect={toggleWatched}
                     surface="plain"
-                    testID="episode-watched"
+                    testID={ids.watched}
                   />
                 )}
               </SpatialNavigationView>

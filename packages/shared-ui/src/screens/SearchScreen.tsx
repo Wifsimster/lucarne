@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import ChoiceButton from '../components/ChoiceButton';
 import { SpatialNavigationNode, SpatialNavigationView } from 'react-tv-space-navigation';
@@ -13,6 +13,7 @@ import { copy } from '../copy';
 import { filterByWatched, WATCHED_FILTERS, type WatchedFilter } from '../plex/libraryFilters';
 import { useRecentSearches } from '../plex/recentSearches';
 import { usePlex } from '../plex/PlexProvider';
+import { currentItems, useWatchMarks } from '../plex/watchMarks';
 import { useSearch, type SearchState } from '../plex/useSearch';
 import { useServerResource } from '../plex/useServerResource';
 import { colors, layout, radius, space, textStyle, ux } from '../theme';
@@ -352,6 +353,8 @@ interface SearchContentProps {
   control?: React.Ref<SearchHandle>;
 }
 
+const NO_ITEMS: PlexItem[] = [];
+
 export default function SearchContent({
   value,
   onChange,
@@ -366,7 +369,19 @@ export default function SearchContent({
   const search = useSearch(api, value, { onUnauthorized });
   const { recents, add, clear } = useRecentSearches();
   const { resource } = useServerResource(useCallback((server: NonNullable<typeof api>) => server.recentlyAdded(), []));
-  const recent = resource.status === 'ready' ? resource.data : [];
+  const marks = useWatchMarks();
+  const loadedRecent = resource.status === 'ready' ? resource.data : NO_ITEMS;
+  const recent = useMemo(
+    () => currentItems(loadedRecent),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [loadedRecent, marks, active],
+  );
+  const { results } = search;
+  const shown = useMemo(
+    () => ({ ...results, movies: currentItems(results.movies), shows: currentItems(results.shows) }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [results, marks, active],
+  );
 
   const wasActive = useRef(active);
   const { revalidate } = search;
@@ -390,7 +405,7 @@ export default function SearchContent({
     <SearchView
       value={value}
       onChange={onChange}
-      search={search}
+      search={{ ...search, results: shown }}
       recents={recents}
       recent={recent}
       serverName={session?.server.name ?? ''}

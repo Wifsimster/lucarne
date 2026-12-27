@@ -10,6 +10,8 @@ import {
   resetProgress,
   settledProgress,
 } from '@lucarne/shared-ui/src/plex/playbackProgress';
+import { resetKnownItems } from '@lucarne/shared-ui/src/plex/knownItems';
+import { resetWatchMarks } from '@lucarne/shared-ui/src/plex/watchMarks';
 import HomeScreen from '@lucarne/shared-ui/src/screens/HomeScreen';
 import { OK_HOLD_MS } from '@lucarne/shared-ui/src/utils/okHold';
 import RemoteControlManager from '@lucarne/shared-ui/src/app/remote-control/RemoteControlManager';
@@ -47,6 +49,8 @@ const openHome = async () => {
 beforeEach(() => {
   jest.clearAllMocks();
   resetProgress();
+  resetWatchMarks();
+  resetKnownItems();
   mockApi.continueWatching.mockResolvedValue([make('1', 'episode', { viewOffset: 60000 })]);
   mockApi.onDeck.mockResolvedValue([make('2', 'episode'), make('3', 'show')]);
   mockApi.recentlyAdded.mockResolvedValue([make('4', 'movie')]);

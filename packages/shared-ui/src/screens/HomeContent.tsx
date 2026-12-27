@@ -13,6 +13,7 @@ import { copy } from '../copy';
 import { backdropPath, type CardVariant } from '../format';
 import { useHomeHero } from '../hooks/useHomeHero';
 import { settledProgress, whenStopsSettled } from '../plex/playbackProgress';
+import { currentItems, useWatchMarks } from '../plex/watchMarks';
 import { useRevalidateOnFocus, useServerResource, type Resource } from '../plex/useServerResource';
 import { colors, easing, layout, motion, textStyle, typeScale, ux } from '../theme';
 import { useScrollDuration } from '../utils/scrollMotion';
@@ -235,11 +236,27 @@ export default function HomeContent({
   }, []);
   const revalidate = useRevalidateOnFocus(isFocused);
   const { resource, retry } = useServerResource(load, revalidate);
+  const marks = useWatchMarks();
+  const shown = useMemo<Resource<HomeData>>(
+    () =>
+      resource.status === 'ready'
+        ? {
+            status: 'ready',
+            data: {
+              resume: currentItems(resource.data.resume),
+              onDeck: currentItems(resource.data.onDeck),
+              recent: currentItems(resource.data.recent),
+            },
+          }
+        : resource,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [resource, marks, isFocused],
+  );
   const focusable = homeFocusable(resource);
   useEffect(() => onFocusable?.(focusable), [onFocusable, focusable]);
   return (
     <HomeContentView
-      resource={resource}
+      resource={shown}
       onOpen={onOpen}
       onPlay={onPlay}
       onRetry={retry}

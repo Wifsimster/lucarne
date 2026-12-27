@@ -4,6 +4,8 @@ import { parseItem, type PlexItem } from '@lucarne/plex';
 import { SpatialNavigationRoot } from 'react-tv-space-navigation';
 import { usePlayerTimeline } from '@lucarne/shared-ui/src/hooks/usePlayerTimeline';
 import HomeContent from '@lucarne/shared-ui/src/screens/HomeContent';
+import { resetKnownItems } from '@lucarne/shared-ui/src/plex/knownItems';
+import { resetWatchMarks } from '@lucarne/shared-ui/src/plex/watchMarks';
 import DetailScreen from '@lucarne/shared-ui/src/screens/DetailScreen';
 import {
   progressOf,
@@ -54,6 +56,8 @@ const film = (viewOffset?: number): PlexItem =>
 describe('reprise au retour du lecteur', () => {
   beforeEach(() => {
     resetProgress();
+    resetWatchMarks();
+    resetKnownItems();
     mockFocused = true;
     mockApi.metadata.mockReset();
     mockApi.timeline.mockReset();
