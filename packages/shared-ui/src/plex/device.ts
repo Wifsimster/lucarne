@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 import type { PlexDevice } from '@lucarne/plex';
 
 const PRODUCT = 'lucarne';
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 
 export function defaultDevice(): PlexDevice {
   const base = { product: PRODUCT, version: VERSION, deviceName: PRODUCT };
