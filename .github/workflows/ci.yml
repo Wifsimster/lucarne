@@ -86,6 +86,10 @@ jobs:
         with:
           node-version: 22
           cache: yarn
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: 17
       - run: yarn install --immutable
       - run: scripts/build-apk.sh "lucarne-${TAG#v}-androidtv.apk"
       - run: gh release upload "$TAG" "lucarne-${TAG#v}-androidtv.apk" --clobber
