@@ -490,6 +490,7 @@ function FicheSerie({ worst }: { worst: boolean }) {
         onBack={noop}
         onRetryEpisodes={noop}
         onPlay={noop}
+        onWatched={noop}
       />
     </View>
   );
