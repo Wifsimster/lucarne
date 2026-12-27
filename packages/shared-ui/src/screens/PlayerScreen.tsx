@@ -42,6 +42,7 @@ import { HIDE_CONTROLS_MS, seekDelta } from '../components/player/seek';
 import { VideoRef } from 'react-native-video';
 import VideoPlayer from '../components/player/VideoPlayer';
 import { useBackAction } from '../hooks/useBackAction';
+import { preferences } from '../settings/preferences';
 import { useNextEpisode } from '../hooks/useNextEpisode';
 import { usePlayback } from '../hooks/usePlayback';
 import { usePlayerTimeline } from '../hooks/usePlayerTimeline';
@@ -179,7 +180,8 @@ export default function PlayerScreen() {
         onChange: setSkipView,
         onNext: () => startNextRef.current(),
         onSkip: () => selectSkipRef.current(),
-        autoSkip: () => autoSkipRef.current,
+        autoSkip: () => autoSkipRef.current && preferences().autoSkip,
+        autoNext: () => preferences().autoNext,
       }),
     [],
   );
@@ -366,7 +368,7 @@ export default function PlayerScreen() {
             showControls();
             break;
           }
-          seek(currentTimeRef.current + seekDelta(key));
+          seek(currentTimeRef.current + seekDelta(key, preferences().seekStepS));
           break;
         case SupportedKeys.PlayPause:
           togglePausePlay();

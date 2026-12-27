@@ -2,6 +2,7 @@ import React, { useCallback, useRef } from 'react';
 import { Animated, Platform, StyleSheet, Text } from 'react-native';
 import { SpatialNavigationFocusableView } from 'react-tv-space-navigation';
 import { colors, focus, layout, radius, space, textStyle, ux } from '../theme';
+import FocusRing from './FocusRing';
 import { ClockIcon } from './icons';
 import { useLift } from './useLift';
 
@@ -34,6 +35,7 @@ function Body({ text, isFocused, pressRef }: BodyProps) {
       <Text numberOfLines={1} style={[styles.label, { color }]}>
         {text}
       </Text>
+      {isFocused && <FocusRing radius={radius.lg} />}
     </Animated.View>
   );
 }

@@ -834,7 +834,16 @@ export default function Apercu({ name }: { name: ApercuName }) {
   if (name.startsWith('grille')) return <Grille name={name} />;
   if (name === 'accueil' || name === 'accueil-contraste') return <Accueil contrast={name === 'accueil-contraste'} />;
   if (name.startsWith('recherche')) return <Recherche name={name} />;
-  if (name === 'reglages') return <SettingsView onBack={noop} serverName="Salon" />;
+  if (name === 'reglages') {
+    return (
+      <SettingsView
+        onBack={noop}
+        onSignOut={noop}
+        serverName="Salon"
+        update={{ status: 'available', latest: '9.9.9', installable: true, select: noop }}
+      />
+    );
+  }
   if (name === 'fiche' || name === 'fiche-pire') return <Fiche worst={name === 'fiche-pire'} />;
   if (name === 'fiche-episode' || name === 'fiche-episode-pire') {
     return <FicheEpisode worst={name === 'fiche-episode-pire'} />;

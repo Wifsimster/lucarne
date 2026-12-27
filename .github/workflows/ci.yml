@@ -43,6 +43,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
     env:
       COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
       HUSKY: "0"
@@ -60,3 +62,32 @@ jobs:
       - run: yarn release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - id: tag
+        run: echo "tag=$(git tag --points-at HEAD 'v*' | tail -n 1)" >> "$GITHUB_OUTPUT"
+
+  android:
+    needs: release
+    if: needs.release.outputs.tag != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    env:
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+      HUSKY: "0"
+      TAG: ${{ needs.release.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ needs.release.outputs.tag }}
+          persist-credentials: false
+      - run: corepack enable
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+          cache: yarn
+      - run: yarn install --immutable
+      - run: scripts/build-apk.sh "lucarne-${TAG#v}-androidtv.apk"
+      - run: gh release upload "$TAG" "lucarne-${TAG#v}-androidtv.apk" --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

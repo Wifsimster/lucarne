@@ -21,7 +21,7 @@ Les grandes surfaces sont froides (bleu nuit). La couleur chaude, la « lueur »
 | `textSubtle` | `#8C95A5` | pastilles au repos, rail A à Z, touches éteintes, sur fond uni seulement (24 px minimum) ; jamais sur une image ni sur le matériau |
 | `accent` | `#EFAA90` | lueur : progression, onglet actif, marque |
 | `accentLight` | `#F8D2BF` | haut du dégradé de la marque |
-| `focusRing` | `#FFFFFF` | anneau du mode Contraste renforcé seulement : par défaut, le focus se lit sans anneau |
+| `focusRing` | `#FFFFFF` | liseré de tout élément qui a le focus, détaché de la carte en Contraste renforcé |
 | `focusFill` / `onFocusFill` | `#F4F1EC` / `#0D1017` | bouton qui a le focus (fond clair, texte nuit) |
 | `danger` | `#FF8A8A` | erreurs |
 | `scrim` | `#0D1017` à 80 % | voile sous un texte posé sur une image |
@@ -72,8 +72,9 @@ Un résumé tient en 3 lignes au plus (2 dans le hero), sur les 7 premières col
 
 Un seul élément a le focus à la fois, et on doit le repérer d'un coup d'œil en revenant à l'écran.
 
-- **Carte** : agrandie à 1,10 dans Reprendre (`focus.scale`), 1,12 dans À suivre (`focus.scaleLandscape`), 1,15 pour les affiches (`focus.scalePoster`), en 200 ms (`motion.focus`), sans anneau. Ombre noire à 70 %, décalée de 28, flou de 56 (`focus.shadow`) ; repli en PNG pré-calculé (`focus.shadowFallback`, `live` depuis la mesure du ticket 07.1 sur la clé, `image` si l'ombre disparaît). Reflet `focusSheen` sur la moitié haute de la carte (`focus.sheen.height`) et filet clair de 3 au bord haut (`focus.edge`). Appui sur OK : retour à 0,97 de l'échelle en 100 ms (`focus.pressedScale`). Le titre sous la carte passe de `textMuted` à `text`, et la ligne de métadonnées apparaît.
-- **Anneau** : seulement en mode Contraste renforcé : blanc `#FFFFFF` de 4, décalé de 4, rayon 20 (12 + 4 + 4, coins concentriques).
+- **Carte** : agrandie à 1,10 dans Reprendre (`focus.scale`), 1,12 dans À suivre (`focus.scaleLandscape`), 1,15 pour les affiches (`focus.scalePoster`), en 200 ms (`motion.focus`), avec un liseré blanc de 4 posé sur son bord (`focus.border`). Ombre noire à 70 %, décalée de 28, flou de 56 (`focus.shadow`) ; repli en PNG pré-calculé (`focus.shadowFallback`, `live` depuis la mesure du ticket 07.1 sur la clé, `image` si l'ombre disparaît). Reflet `focusSheen` sur la moitié haute de la carte (`focus.sheen.height`). Appui sur OK : retour à 0,97 de l'échelle en 100 ms (`focus.pressedScale`). Le titre sous la carte passe de `textMuted` à `text`, et la ligne de métadonnées apparaît.
+- **Liseré** (`FocusRing`) : blanc `#FFFFFF`. Posé au bord sur les cartes et les rangées de réglages ; détaché de 4 autour des boutons, des onglets, des pastilles, des touches du clavier et, en Contraste renforcé, autour des cartes. Les coins restent concentriques.
+- **Choisi** : un onglet ou une pastille choisis se lisent au fond plus clair et au texte plein, avec une coche pour les filtres. Pas de trait d'accent : l'accent reste à la progression et au curseur.
 - **Bouton** : rayon 20 (`radius.lg`), hauteur 68 (`layout.buttonHeight`), échelle 1,05 (`focus.scaleButton`) au focus, 0,97 à l'appui. Fond `focusFill`, texte `onFocusFill` avec le focus. Au repos : `surfaceRaised` sur fond uni (y compris une fiche sans image), `control` sur une image voilée. Les deux boutons ronds de la barre du haut restent en `surfaceRaised`, opaques, et l'heure sur `scrim` : à droite, l'image de l'accueil n'est pas voilée.
 - **Transition** : 200 ms à la prise du focus, 150 ms à la perte, `cubic-bezier(0.2, 0, 0, 1)`. Les cartes sans focus passent à 55 % (`focus.dim`) tant qu'une carte de la rangée ou de la grille a le focus. Mouvement réduit (`motion.reduced`) : l'échelle change sans animation, fondus de 120 ms, ni glissement ni parallaxe.
 - **Parallaxe** (palier 2) : `focus.parallax.enabled` reste `false` tant que la mesure sur la clé n'est pas faite.

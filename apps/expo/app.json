@@ -21,6 +21,7 @@
     "plugins": [
       "./plugins/withKotlinJvmTarget",
       "./plugins/withKeyEvent",
+      "./plugins/withVersionCode",
       [
         "@react-native-tvos/config-tv",
         {

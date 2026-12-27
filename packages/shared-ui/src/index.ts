@@ -32,4 +32,6 @@ export type { PlexContextValue, PlexStatus } from './plex/PlexProvider';
 export { languageBadges } from './plex/languageBadges';
 export type { LanguageBadge, PlexStream } from './plex/languageBadges';
 
+export { UpdateProvider } from './update/UpdateProvider';
+
 export { scaledPixels } from './hooks/useScale';

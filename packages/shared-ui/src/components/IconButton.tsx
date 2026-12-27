@@ -2,6 +2,7 @@ import React, { useCallback, useRef } from 'react';
 import { Animated, Platform, StyleSheet } from 'react-native';
 import { SpatialNavigationFocusableView } from 'react-tv-space-navigation';
 import { colors, focus, layout, radius, ux } from '../theme';
+import FocusRing from './FocusRing';
 import { useLift } from './useLift';
 
 interface IconButtonProps {
@@ -30,6 +31,7 @@ function IconBody({ icon, isFocused, pressRef }: BodyProps) {
       collapsable={false}
       style={[styles.button, isFocused && styles.buttonFocused, { transform: [{ scale }] }]}>
       {icon(isFocused ? colors.onFocusFill : colors.text)}
+      {isFocused && <FocusRing radius={radius.lg} />}
     </Animated.View>
   );
 }

@@ -19,7 +19,7 @@ La qualité d'origine dépend du spike de lecture (ticket 2 du cadrage). Tant qu
 ## Trois principes de design
 
 1. **Le film d'abord.** Au lancement, le focus est déjà sur la première carte de Reprendre, et OK relance la lecture là où elle s'était arrêtée. Pas d'écran d'accueil promotionnel, pas de bande-annonce qui démarre seule, rien ne bouge sans qu'on appuie sur une touche.
-2. **Lisible depuis le canapé.** Les phrases font au moins 28 px en 1080p et les libellés au moins 24. Un seul élément a le focus, et on le repère à 3 m : il est agrandi, avec une ombre et un reflet, et ses voisins sont atténués (l'anneau blanc ne sert qu'en Contraste renforcé). Rien d'important hors de la zone sûre.
+2. **Lisible depuis le canapé.** Les phrases font au moins 28 px en 1080p et les libellés au moins 24. Un seul élément a le focus, et on le repère à 3 m : il est agrandi, avec une ombre et un reflet, et ses voisins sont atténués (un liseré blanc l'entoure). Rien d'important hors de la zone sûre.
 3. **Dire ce qui se passe vraiment.** La qualité affichée est celle qui joue. Si Plex convertit le fichier, l'écran l'indique en clair (« Converti par Plex · 1080p »). Chaque erreur dit quoi faire ensuite.
 
 ## Ton et micro-copie

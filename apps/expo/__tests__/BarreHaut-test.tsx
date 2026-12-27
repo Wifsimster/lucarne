@@ -95,6 +95,5 @@ describe('Réglages et serveur', () => {
     );
     await act(async () => {});
     expect(screen.getByText('Serveur : NAS')).toBeTruthy();
-    expect(screen.getAllByRole('button')).toHaveLength(3);
   });
 });

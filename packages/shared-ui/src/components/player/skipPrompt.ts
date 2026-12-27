@@ -27,6 +27,7 @@ interface SkipPromptOptions {
   onNext: () => void;
   onSkip?: () => void;
   autoSkip?: () => boolean;
+  autoNext?: () => boolean;
   idleMs?: number;
   countdownS?: number;
   autoCountdownS?: number;
@@ -54,6 +55,7 @@ export function createSkipPrompt({
   onNext,
   onSkip = () => undefined,
   autoSkip = () => false,
+  autoNext = () => true,
   idleMs = motion.skip.idleMs,
   countdownS = motion.skip.countdownS,
   autoCountdownS = motion.skip.autoCountdownS,
@@ -148,7 +150,7 @@ export function createSkipPrompt({
       publish({ ...current, marker, kind });
     }
     const idle = !cancelled && tickTimer === null && current.visible;
-    if (kind === 'next' && idle) startCountdown(countdownS, onNext);
+    if (kind === 'next' && idle && autoNext()) startCountdown(countdownS, onNext);
     else if (kind !== 'next' && idle && autoSkip() && autoTotal(marker, positionMs) >= 1)
       startCountdown(autoTotal(marker, positionMs), onSkip);
     else if (current.visible && tickTimer === null && idleTimer === null) armIdle();

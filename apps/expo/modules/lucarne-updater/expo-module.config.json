@@ -1,0 +1,6 @@
+{
+  "platforms": ["android"],
+  "android": {
+    "modules": ["ovh.battistella.lucarne.updater.UpdaterModule"]
+  }
+}
