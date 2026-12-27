@@ -18,6 +18,7 @@ import TracksSheet from '../components/TracksSheet';
 import { choiceOf, type TrackChoice } from '../components/player/trackChange';
 import { SkeletonDetail } from '../components/Skeletons';
 import { copy } from '../copy';
+import { isChannel, newestEpisodesFirst, newestSeasonsFirst } from '../plex/channelOrder';
 import { loadSeriesTracks, rememberSeriesTracks, withSeriesTracks } from '../plex/seriesTracks';
 import { backdropPath, resumeIndex } from '../format';
 import type { RootStackParamList } from '../navigation/types';
@@ -50,9 +51,12 @@ export async function loadDetail(api: PlexServerApi, ratingKey: string): Promise
   const item = await api.metadata(ratingKey);
   if (!item) return null;
   const children = item.type === 'show' ? await api.children(ratingKey) : [];
-  const seasons = children.filter((season) => season.type === 'season');
+  const found = children.filter((season) => season.type === 'season');
+  const channel = isChannel(item, found);
+  const seasons = channel ? newestSeasonsFirst(found) : found;
   const key = firstSeasonKey(seasons);
-  const episodes = key ? await api.children(key).catch(() => null) : [];
+  const listed = key ? await api.children(key).catch(() => null) : [];
+  const episodes = listed && channel ? newestEpisodesFirst(listed) : listed;
   const resume = episodes ? (episodes[resumeIndex(episodes)] ?? null) : null;
   return { item, seasons, resume, seasonKey: key, episodes };
 }
@@ -237,6 +241,8 @@ export default function DetailScreen() {
     [api, revalidate],
   );
   const seasonKey = chosen ?? (data ? firstSeasonKey(data.seasons) : null);
+  const channelRef = useRef(false);
+  channelRef.current = data !== null && isChannel(data.item, data.seasons);
   const preloadedRef = useRef<PlexItem[] | null>(null);
   preloadedRef.current = data && data.seasonKey === seasonKey ? data.episodes : null;
   const loadEpisodes = useCallback(
@@ -244,7 +250,8 @@ export default function DetailScreen() {
       if (!seasonKey) return [];
       if (preloadedRef.current && revalidate === 0) return preloadedRef.current;
       if (revalidate > 0) await whenStopsSettled();
-      return api.children(seasonKey);
+      const listed = await api.children(seasonKey);
+      return channelRef.current ? newestEpisodesFirst(listed) : listed;
     },
     [seasonKey, revalidate],
   );

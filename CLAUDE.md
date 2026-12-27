@@ -158,6 +158,10 @@ Textes affichés : `shared-ui/src/copy.ts`, repris de la micro-copie d'`identite
 
 - Marquer vu ou non vu (fiche d'épisode seulement, `episode-watched`) : `PlexServerApi.setWatched` envoie `PUT /:/scrobble` ou `/:/unscrobble` (`identifier=com.plexapp.plugins.library`, `key`), puis vide les caches des fiches et des saisons. La fiche ne change qu'après la réponse (`withWatched` : vu ou non vu, sans reprise, comme Plex) et le focus reste sur le bouton ; un refus s'affiche au-dessus des boutons. La requête passe par `trackStop`, donc la fiche série et l'accueil l'attendent avant de se relire. Le bouton est opaque : l'image n'est presque plus voilée à cet endroit. Pas essayé sur un serveur réel. Tests : `MarquerVu-test.tsx`.
 
+## Chaînes vidéo (YouTube)
+
+- Une série dont toutes les saisons numérotées sont des années et que Plex n'a pas identifiée dans un catalogue (`guid`) est une chaîne (`plex/channelOrder.ts`, `isChannel`). Sa fiche va du plus récent au plus ancien : années, puis vidéos par `releaseDate`, sinon par numéro. Le bouton principal vise la vidéo entamée, sinon la plus récente non vue. `resolveNextEpisode` reste chronologique. Règle établie sans avoir lu les données du serveur. Tests : `Chaine-test.tsx`.
+
 ## Lecture en un appui
 
 - OK lance la lecture tout de suite sur une carte de Reprendre ou d'À suivre (film ou épisode ; une série ouvre sa fiche) et sur un épisode de la fiche série, à la position gardée (`withProgress`, puis `playParams`). Ajoutés récemment, Films, Séries et Recherche ouvrent la fiche. L'appui long (`OK_HOLD_MS`, 500 ms) ouvre la fiche ; `copy.holdHint` le dit à côté du titre de la première rangée concernée et du nombre d'épisodes.
