@@ -480,6 +480,7 @@ export default function PlayerScreen() {
                   currentTime={currentTime}
                   duration={durationRef.current}
                   {...(item ? playerHeading(item) : {})}
+                  chapters={item?.chapters}
                   quality={playback.quality ?? (item?.media[0] ? playedQuality(item.media[0], undefined) : null)}
                   isBuffering={isVideoBuffering}
                   onTracks={tracks ? openTracks : undefined}

@@ -16,7 +16,12 @@ const SeekTransition: React.FC<SeekTransitionProps> = React.memo(({ item, positi
   return (
     <View style={styles.container} testID="seek-transition">
       <Backdrop path={item.art ?? item.thumb} />
-      <ScrubOverlay targetTime={positionMs / 1000} duration={durationMs / 1000} {...playerHeading(item)} />
+      <ScrubOverlay
+        targetTime={positionMs / 1000}
+        duration={durationMs / 1000}
+        chapters={item.chapters}
+        {...playerHeading(item)}
+      />
       <View style={styles.spinner} testID="seek-spinner" pointerEvents="none">
         <ActivityIndicator size="small" color={colors.text} />
       </View>

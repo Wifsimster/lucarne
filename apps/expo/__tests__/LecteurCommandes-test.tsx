@@ -322,6 +322,44 @@ describe('commandes du lecteur : apparition et disparition', () => {
   });
 });
 
+describe('chapitres', () => {
+  const chapters = [
+    { startMs: 0, title: 'Chapter 1' },
+    { startMs: 1350000, title: 'La traque' },
+    { startMs: 2700000, title: '00:45:00.000' },
+    { startMs: DURATION * 1000, title: 'Fin' },
+  ];
+  const marks = () => screen.queryAllByTestId('seek-bar-chapter').map((mark) => StyleSheet.flatten(mark.props.style));
+
+  it('une marque au début de chaque chapitre, sauf aux deux bouts de la barre', () => {
+    renderOverlay({ chapters });
+    expect(marks().map((style) => style.left)).toEqual(['25%', '50%']);
+  });
+
+  it('nomme le chapitre en cours, « Chapitre N » quand le titre est générique', () => {
+    const { rerender } = renderOverlay({ chapters });
+    expect(screen.getByTestId('player-chapter')).toHaveTextContent('La traque');
+    rerender({ chapters, currentTime: 10 });
+    expect(screen.getByTestId('player-chapter')).toHaveTextContent('Chapitre 1');
+    rerender({ chapters, currentTime: 2700 });
+    expect(screen.getByTestId('player-chapter')).toHaveTextContent('Chapitre 3');
+  });
+
+  it('le défilement montre le chapitre de l’heure visée', () => {
+    render(<ScrubOverlay targetTime={1400} duration={DURATION} title="Neige" chapters={chapters} />);
+    expect(screen.getByTestId('player-chapter')).toHaveTextContent('La traque');
+    expect(marks()).toHaveLength(2);
+  });
+
+  it('sans chapitre, ou un seul, ni marque ni nom', () => {
+    const { rerender } = renderOverlay();
+    expect(screen.queryByTestId('player-chapter')).toBeNull();
+    rerender({ chapters: chapters.slice(0, 1) });
+    expect(screen.queryByTestId('player-chapter')).toBeNull();
+    expect(marks()).toHaveLength(0);
+  });
+});
+
 describe('défilement', () => {
   it('même barre au même endroit, curseur visible, heure visée à gauche et reste à droite', () => {
     render(<ScrubOverlay targetTime={2492} duration={DURATION} title="Neige" />);

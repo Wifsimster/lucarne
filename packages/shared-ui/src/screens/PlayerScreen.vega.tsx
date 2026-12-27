@@ -799,7 +799,13 @@ function ReadyPlayer({
       />
       {isVideoBuffering && !controlsVisible && <LoadingIndicator />}
       {scrubTime !== null && (
-        <ScrubOverlay targetTime={scrubTime} duration={duration} {...playerHeading(item)} quality={quality} />
+        <ScrubOverlay
+          targetTime={scrubTime}
+          duration={duration}
+          {...playerHeading(item)}
+          quality={quality}
+          chapters={item.chapters}
+        />
       )}
       {duration > 0 && (
         <VideoOverlay
@@ -812,6 +818,7 @@ function ReadyPlayer({
           currentTime={currentTime}
           duration={duration}
           {...playerHeading(item)}
+          chapters={item.chapters}
           quality={quality}
           isBuffering={isVideoBuffering}
           onTracks={tracks ? openTracksSheet : undefined}

@@ -1,9 +1,11 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import type { PlexChapter } from '@lucarne/plex';
 import { copy } from '../../copy';
 import { formatClock, formatDuration } from '../../format';
 import { colors, gradientStyle, layout, radius, space, textStyle, ux } from '../../theme';
 import SeekBar from './SeekBar';
+import { chapterLabel } from './chapters';
 import { endClock, remainingClock } from './heading';
 import { ICON_INSET } from './TransportButton';
 
@@ -70,17 +72,26 @@ interface ProgressLineProps {
   duration: number;
   thumb?: boolean;
   elapsedTestID?: string;
+  chapters?: readonly PlexChapter[];
 }
 
-export function ProgressLine({ currentTime, duration, thumb = false, elapsedTestID }: ProgressLineProps) {
+export function ProgressLine({ currentTime, duration, thumb = false, elapsedTestID, chapters }: ProgressLineProps) {
   const elapsed = Math.min(Math.max(0, currentTime), duration || currentTime);
+  const chapter = chapterLabel(chapters, elapsed);
   return (
     <View testID="player-progress">
-      <SeekBar currentTime={elapsed} duration={duration} thumb={thumb} />
+      <SeekBar currentTime={elapsed} duration={duration} thumb={thumb} chapters={chapters} />
       <View style={styles.times}>
-        <Text style={styles.time} testID={elapsedTestID ?? 'player-elapsed'}>
-          {formatClock(elapsed * 1000)}
-        </Text>
+        <View style={styles.start}>
+          <Text style={styles.time} testID={elapsedTestID ?? 'player-elapsed'}>
+            {formatClock(elapsed * 1000)}
+          </Text>
+          {chapter !== null && (
+            <Text style={styles.chapter} numberOfLines={1} testID="player-chapter">
+              {chapter}
+            </Text>
+          )}
+        </View>
         <View style={styles.end}>
           {duration > 0 && (
             <Text style={styles.endsAt} testID="player-ends-at">
@@ -169,8 +180,20 @@ const styles = StyleSheet.create({
     ...textStyle('meta'),
     color: colors.text,
   },
+  start: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: ux(space.sm),
+    flexShrink: 1,
+  },
+  chapter: {
+    ...textStyle('label'),
+    color: colors.textMuted,
+    flexShrink: 1,
+  },
   end: {
     flexDirection: 'row',
+    flexShrink: 0,
     alignItems: 'baseline',
     gap: ux(space.sm),
   },
@@ -182,6 +205,7 @@ const styles = StyleSheet.create({
   times: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    gap: ux(space.lg),
     marginTop: ux(space.xs),
   },
   time: {

@@ -239,6 +239,7 @@ export const copy = {
     exit: 'Quitter',
     back: 'Revenir',
     progress: 'Progression de la lecture',
+    chapter: (index: number) => `Chapitre ${index}`,
     endsAt: (hours: number, minutes: string) => `fin à ${hours} h ${minutes}`,
     quality: (label: string) => `Qualité ${label}`,
     skip: {
