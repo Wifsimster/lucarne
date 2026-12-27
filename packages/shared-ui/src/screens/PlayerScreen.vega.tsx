@@ -37,6 +37,7 @@ import {
   STALLED_MESSAGE,
   type StallWatchdog,
 } from '../components/player/recovery';
+import { createResumeGuard, type ResumeGuard } from '../components/player/resume';
 import { underrunMonitorFor } from '../components/player/underruns';
 import SkipPrompt from '../components/player/SkipPrompt';
 import {
@@ -187,6 +188,7 @@ function ReadyPlayer({
   const playerPositionRef = useRef<number>(direct ? startSeconds : baseSeconds);
   const verifyRef = useRef<{ target: number; before: number; at: number } | null>(null);
   const pendingSeekRef = useRef<number | null>(null);
+  const resumeGuardRef = useRef<ResumeGuard | null>(startSeconds > 0 ? createResumeGuard(startSeconds) : null);
   const handoffRef = useRef<boolean>(false);
   const bufferingSinceRef = useRef<number | null>(null);
   const bufferingPausedAtRef = useRef<number | null>(null);
@@ -294,6 +296,7 @@ function ReadyPlayer({
         try {
           const clampedTime = Math.max(0, Math.min(time, durationRef.current));
           const before = playerPositionRef.current;
+          resumeGuardRef.current = null;
           if (direct) videoHandlerRef.current.seek(clampedTime);
           commitTime(clampedTime, true);
           syncSkip(clampedTime);
@@ -562,6 +565,18 @@ function ReadyPlayer({
           clearTimeout(verifyTimerRef.current);
           verifyTimerRef.current = null;
           verifyRef.current = null;
+        }
+        if (resumeGuardRef.current) {
+          if (handoffRef.current) return;
+          const resumed = resumeGuardRef.current.check(position);
+          if (resumed === 'waiting') return;
+          if (resumed === 'ignored') {
+            playerLog('seek-ignored', { mode, toS: Math.round(startSeconds), atS: Math.round(position) });
+            handoffRef.current = true;
+            if (fallbackRef.current(startSeconds * 1000, 'resume')) return;
+            handoffRef.current = false;
+          }
+          resumeGuardRef.current = null;
         }
         const step = position - currentTimeRef.current;
         if (startedRef.current && step > 0 && step <= 2) playedRef.current += step;

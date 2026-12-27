@@ -401,6 +401,28 @@ describe('lecteur Android TV et web : Passer le générique', () => {
     expect(prompt()).toBeNull();
   });
 
+  it('reprise ignorée par le lecteur : passe au plan suivant à la position de reprise, sans envoyer 0 à Plex', () => {
+    const fallback = jest.fn(() => true);
+    play([], null, 'episode', { startMs: 600000, fallback });
+    at(0);
+    at(2);
+    expect(fallback).not.toHaveBeenCalled();
+    at(4);
+    expect(fallback).toHaveBeenCalledTimes(1);
+    expect(fallback).toHaveBeenCalledWith(600000, 'resume');
+    for (const [, timeMs] of mockTimeline.sync.mock.calls) expect(timeMs).toBe(600000);
+  });
+
+  it('reprise honorée : la position suit le lecteur, sans changer de plan', () => {
+    const fallback = jest.fn(() => true);
+    play([], null, 'episode', { startMs: 600000, fallback });
+    at(0);
+    at(598);
+    at(605);
+    expect(fallback).not.toHaveBeenCalled();
+    expect(mockTimeline.sync).toHaveBeenLastCalledWith('playing', 605000);
+  });
+
   it('générique de fin avec suite : décompte, puis l’épisode suivant remplace le lecteur', () => {
     play([lastCredits], nextEpisode);
     at(2600);

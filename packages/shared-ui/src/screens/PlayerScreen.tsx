@@ -17,6 +17,7 @@ import { SupportedKeys } from '../app/remote-control/SupportedKeys';
 import LoadingIndicator from '../components/LoadingIndicator';
 import PlayerError from '../components/player/PlayerError';
 import { endedEarly, INTERRUPTED_MESSAGE } from '../components/player/recovery';
+import { createResumeGuard, type ResumeGuard } from '../components/player/resume';
 import { SCRUB_COMMIT_MS } from '../components/player/scrub';
 import SeekTransition from '../components/player/SeekTransition';
 import SkipPrompt from '../components/player/SkipPrompt';
@@ -91,6 +92,7 @@ export default function PlayerScreen() {
   const durationRef = useRef<number>(0);
   const startedRef = useRef<boolean>(false);
   const loadedRef = useRef<boolean>(false);
+  const resumeGuardRef = useRef<ResumeGuard | null>(null);
   const timelineRef = useRef(timeline);
   timelineRef.current = timeline;
 
@@ -125,6 +127,7 @@ export default function PlayerScreen() {
       } else if (time > durationRef.current) {
         time = durationRef.current;
       }
+      resumeGuardRef.current = null;
       if (current.mode !== 'direct') {
         if (restartTimerRef.current) clearTimeout(restartTimerRef.current);
         const target = time;
@@ -146,6 +149,8 @@ export default function PlayerScreen() {
   useLayoutEffect(() => {
     loadedRef.current = false;
     if (ready) currentTimeRef.current = ready.startMs / 1000;
+    resumeGuardRef.current =
+      ready && ready.mode === 'direct' && ready.startMs > 0 ? createResumeGuard(ready.startMs / 1000) : null;
     return () => {
       if (restartTimerRef.current) clearTimeout(restartTimerRef.current);
       restartTimerRef.current = null;
@@ -413,6 +418,19 @@ export default function PlayerScreen() {
                   if (streamed && loadedRef.current && time < currentTimeRef.current - STREAM_REWIND_S) {
                     onStreamCut();
                     return;
+                  }
+                  if (resumeGuardRef.current) {
+                    const resumed = resumeGuardRef.current.check(time);
+                    if (resumed === 'waiting') return;
+                    resumeGuardRef.current = null;
+                    if (resumed === 'ignored') {
+                      playerLog('seek-ignored', {
+                        mode: playback.mode,
+                        toS: Math.round(startS),
+                        atS: Math.round(time),
+                      });
+                      if (playback.fallback(startS * 1000, 'resume')) return;
+                    }
                   }
                   currentTimeRef.current = time;
                   commitTime(time, false);
