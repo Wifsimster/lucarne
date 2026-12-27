@@ -6,7 +6,7 @@ schema-version = 1
 
 [package]
 title = "lucarne"
-version = "1.6.0"
+version = "1.7.0"
 id = "ovh.battistella.lucarne"
 icon = "@image/app_icon.png"
 
