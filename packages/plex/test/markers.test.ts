@@ -4,6 +4,7 @@ import {
   activeMarker,
   createPlexServerApi,
   isLastCredits,
+  parseChapters,
   parseItem,
   parseMarkers,
   reachesEnd,
@@ -53,6 +54,26 @@ describe('lecture des marqueurs Plex', () => {
     });
     assert.deepEqual(item?.markers, [intro]);
     assert.deepEqual(parseItem({ ratingKey: '9', type: 'movie', title: 'A' })?.markers, []);
+  });
+});
+
+describe('lecture des chapitres Plex', () => {
+  it('garde le début et le titre, triés, sans doublon ni début absent ou négatif', () => {
+    const raw = [
+      { id: 2, index: 2, startTimeOffset: 300000, endTimeOffset: 600000, tag: 'La traque' },
+      { id: 1, index: 1, startTimeOffset: 0, endTimeOffset: 300000 },
+      { index: 3, startTimeOffset: 300000, tag: 'Doublon' },
+      { index: 4, tag: 'Sans début' },
+      { index: 5, startTimeOffset: -1 },
+      null,
+    ];
+    const expected = [
+      { startMs: 0, title: null },
+      { startMs: 300000, title: 'La traque' },
+    ];
+    assert.deepEqual(parseChapters(raw), expected);
+    assert.deepEqual(parseItem({ ratingKey: '9', type: 'movie', title: 'A', Chapter: raw })?.chapters, expected);
+    assert.deepEqual(parseChapters(undefined), []);
   });
 });
 
@@ -252,7 +273,7 @@ describe('API serveur', () => {
   it('demande les marqueurs avec les métadonnées', async () => {
     const urls: string[] = [];
     const item = await api(urls).metadata('1');
-    assert.ok(urls[0].endsWith('/library/metadata/1?includeMarkers=1'));
+    assert.ok(urls[0].endsWith('/library/metadata/1?includeMarkers=1&includeChapters=1'));
     assert.deepEqual(item?.markers, [{ type: 'intro', startMs: 1000, endMs: 2000 }]);
   });
 

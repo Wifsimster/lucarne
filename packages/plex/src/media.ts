@@ -5,6 +5,7 @@ import type {
   PlexItemType,
   PlexLetter,
   PlexLibrary,
+  PlexChapter,
   PlexMarker,
   PlexMedia,
   PlexPage,
@@ -119,6 +120,17 @@ export function parseMarkers(raw: unknown): PlexMarker[] {
     .sort((a, b) => a.startMs - b.startMs);
 }
 
+export function parseChapters(raw: unknown): PlexChapter[] {
+  const chapters: PlexChapter[] = [];
+  for (const entry of asArray(raw)) {
+    if (!isDict(entry)) continue;
+    const startMs = optionalCount(entry.startTimeOffset);
+    if (startMs === null || startMs < 0 || chapters.some((chapter) => chapter.startMs === startMs)) continue;
+    chapters.push({ startMs, title: optionalText(entry.tag) });
+  }
+  return chapters.sort((a, b) => a.startMs - b.startMs);
+}
+
 export function parseItem(raw: unknown): PlexItem | null {
   if (!isDict(raw)) return null;
   const ratingKey = key(raw.ratingKey);
@@ -154,6 +166,7 @@ export function parseItem(raw: unknown): PlexItem | null {
       .map(parseMedia)
       .filter((m): m is PlexMedia => m !== null),
     markers: parseMarkers(raw.Marker),
+    chapters: parseChapters(raw.Chapter),
   };
 }
 

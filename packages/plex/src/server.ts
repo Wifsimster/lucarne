@@ -241,7 +241,9 @@ export function createPlexServerApi(options: PlexServerApiOptions): PlexServerAp
       return metadataCache.fetchOrReuse(
         ratingKey,
         async () =>
-          parseMetadata(await get(`/library/metadata/${segment(ratingKey)}?includeMarkers=1`, undefined, signal)),
+          parseMetadata(
+            await get(`/library/metadata/${segment(ratingKey)}?includeMarkers=1&includeChapters=1`, undefined, signal),
+          ),
         signal === undefined,
       );
     },

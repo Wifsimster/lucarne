@@ -317,14 +317,14 @@ describe('API du serveur', () => {
     }));
     assert.equal((await server.metadata('101'))?.title, 'La Lanterne du phare');
     assert.equal((await server.children('200')).length, 2);
-    assert.ok(calls[0].url.endsWith('/library/metadata/101?includeMarkers=1'));
+    assert.ok(calls[0].url.endsWith('/library/metadata/101?includeMarkers=1&includeChapters=1'));
     assert.ok(calls[1].url.endsWith('/library/metadata/200/children'));
   });
 
   it('encode l’identifiant dans le chemin', async () => {
     const { api: server, calls } = api(() => ({ body: fixture('metadata-movie') }));
     await server.metadata('1/../../x');
-    assert.ok(calls[0].url.endsWith('/library/metadata/1%2F..%2F..%2Fx?includeMarkers=1'));
+    assert.ok(calls[0].url.endsWith('/library/metadata/1%2F..%2F..%2Fx?includeMarkers=1&includeChapters=1'));
   });
 
   it('remonte le code HTTP d’une réponse en erreur et l’échec réseau', async () => {

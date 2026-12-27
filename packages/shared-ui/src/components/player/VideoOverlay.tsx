@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, Platform, StyleSheet, View, type AccessibilityActionEvent } from 'react-native';
 import { DefaultFocus, SpatialNavigationFocusableView, SpatialNavigationView } from 'react-tv-space-navigation';
+import type { PlexChapter } from '@lucarne/plex';
 import { useMotionPreference } from '../../accessibility/AccessibilityProvider';
 import { copy } from '../../copy';
 import { easing, layout, motion } from '../../theme';
@@ -42,6 +43,7 @@ interface VideoOverlayProps {
   nextTitle?: string;
   focusZoneRef?: React.MutableRefObject<PlayerFocusZone>;
   instant?: boolean;
+  chapters?: readonly PlexChapter[];
 }
 
 export function overlayFadeMs(visible: boolean, reduced: boolean): number {
@@ -75,6 +77,7 @@ const VideoOverlay: React.FC<VideoOverlayProps> = React.memo(
     nextTitle,
     focusZoneRef,
     instant = false,
+    chapters,
   }) => {
     const { reduced } = useMotionPreference();
     const opacity = useRef(new Animated.Value(0)).current;
@@ -172,7 +175,12 @@ const VideoOverlay: React.FC<VideoOverlayProps> = React.memo(
                     }}
                     viewProps={{ testID: 'player-bar-focus' }}>
                     {({ isFocused }) => (
-                      <ProgressLine currentTime={currentTime} duration={duration} thumb={isFocused} />
+                      <ProgressLine
+                        currentTime={currentTime}
+                        duration={duration}
+                        thumb={isFocused}
+                        chapters={chapters}
+                      />
                     )}
                   </SpatialNavigationFocusableView>
                 </DefaultFocus>
@@ -199,7 +207,7 @@ const VideoOverlay: React.FC<VideoOverlayProps> = React.memo(
             </SpatialNavigationView>
           ) : (
             <View style={chromeStyles.stack}>
-              <ProgressLine currentTime={currentTime} duration={duration} />
+              <ProgressLine currentTime={currentTime} duration={duration} chapters={chapters} />
               <View style={chromeStyles.controlRow} testID="player-controls">
                 {controls.map((control) => (
                   <StaticTransportButton

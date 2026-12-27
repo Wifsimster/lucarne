@@ -110,6 +110,11 @@ export interface PlexMarker {
   endMs: number;
 }
 
+export interface PlexChapter {
+  startMs: number;
+  title: string | null;
+}
+
 export interface PlexItem {
   ratingKey: string;
   type: PlexItemType;
@@ -138,6 +143,7 @@ export interface PlexItem {
   childCount: number | null;
   media: PlexMedia[];
   markers?: PlexMarker[];
+  chapters?: PlexChapter[];
 }
 
 export interface PlexLetter {
