@@ -24,6 +24,7 @@ interface MediaRowProps {
   items: readonly PlexItem[];
   variant: CardVariant;
   onSelect: (item: PlexItem) => void;
+  onLongSelect?: (item: PlexItem) => void;
   onFocusItem?: (item: PlexItem) => void;
   defaultFocus?: boolean;
   testID?: string;
@@ -38,6 +39,7 @@ export default function MediaRow({
   items,
   variant,
   onSelect,
+  onLongSelect,
   onFocusItem,
   defaultFocus,
   testID,
@@ -69,6 +71,7 @@ export default function MediaRow({
           item={item}
           variant={variant}
           onSelect={onSelect}
+          onLongSelect={onLongSelect}
           onFocus={() => {
             focusIndex(index);
             onFocusItem?.(item);
@@ -79,7 +82,7 @@ export default function MediaRow({
       );
       return <DefaultFocus enable={Boolean(defaultFocus) && index === 0}>{cardNode}</DefaultFocus>;
     },
-    [variant, onSelect, focusIndex, onFocusItem, defaultFocus, testID, titleLines],
+    [variant, onSelect, onLongSelect, focusIndex, onFocusItem, defaultFocus, testID, titleLines],
   );
 
   const rowHeight = ux(cardHeight(variant, titleLines) + ROW_OVERLAP);

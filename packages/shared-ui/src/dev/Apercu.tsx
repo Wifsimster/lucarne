@@ -489,6 +489,7 @@ function FicheSerie({ worst }: { worst: boolean }) {
         onEpisode={noop}
         onBack={noop}
         onRetryEpisodes={noop}
+        onPlay={noop}
       />
     </View>
   );
@@ -520,6 +521,7 @@ function Accueil({ contrast = false }: { contrast?: boolean }) {
         <HomeContentView
           resource={{ status: 'ready', data }}
           onOpen={noop}
+          onPlay={noop}
           onRetry={noop}
           onChangeServer={noop}
           onBackdrop={onBackdrop}

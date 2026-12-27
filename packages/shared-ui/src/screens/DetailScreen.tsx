@@ -23,7 +23,14 @@ import { backdropPath, resumeIndex } from '../format';
 import type { RootStackParamList } from '../navigation/types';
 import { useNextRelease } from '../hooks/useNextRelease';
 import { usePlex } from '../plex/PlexProvider';
-import { forgetProgress, progressOf, trackStop, whenStopsSettled, withProgress } from '../plex/playbackProgress';
+import {
+  forgetProgress,
+  progressOf,
+  settledProgress,
+  trackStop,
+  whenStopsSettled,
+  withProgress,
+} from '../plex/playbackProgress';
 import { withWatched } from '../plex/watched';
 import { useRevalidateOnFocus, useServerResource, type Resource } from '../plex/useServerResource';
 import { playParams } from '../navigation/playParams';
@@ -153,14 +160,11 @@ export default function DetailScreen() {
   if (staleRef.current.revalidate !== revalidate) staleRef.current = { revalidate, loaded };
   useEffect(() => {
     if (loaded && revalidate > 0 && loaded !== staleRef.current.loaded) {
-      forgetProgress(ratingKey);
-      for (const known of [staleRef.current.loaded, loaded]) {
-        if (known?.resume) forgetProgress(known.resume.ratingKey);
-      }
+      settledProgress()();
       setForgotten((value) => value + 1);
       setMark((current) => (current && current.revalidate === revalidate ? current : null));
     }
-  }, [loaded, revalidate, ratingKey]);
+  }, [loaded, revalidate]);
   const detailItem = data?.item ?? null;
   const release = useNextRelease(detailItem);
   const resumeEpisode = data?.resume ?? null;
@@ -256,7 +260,8 @@ export default function DetailScreen() {
   );
 
   const play = useCallback(
-    (item: PlexItem, fromStart: boolean) => navigation.navigate('Player', playParams(item, fromStart)),
+    (item: PlexItem, fromStart: boolean) =>
+      navigation.navigate('Player', playParams(withProgress(item, progressOf(item.ratingKey)), fromStart)),
     [navigation],
   );
 

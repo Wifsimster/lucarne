@@ -12,7 +12,7 @@ import StateMessage from '../components/StateMessage';
 import { copy } from '../copy';
 import { backdropPath, type CardVariant } from '../format';
 import { useHomeHero } from '../hooks/useHomeHero';
-import { whenStopsSettled } from '../plex/playbackProgress';
+import { settledProgress, whenStopsSettled } from '../plex/playbackProgress';
 import { useRevalidateOnFocus, useServerResource, type Resource } from '../plex/useServerResource';
 import { colors, easing, layout, motion, textStyle, typeScale, ux } from '../theme';
 import { useScrollDuration } from '../utils/scrollMotion';
@@ -37,6 +37,7 @@ export async function loadHome(api: PlexServerApi): Promise<HomeData> {
 interface HomeContentViewProps {
   resource: Resource<HomeData>;
   onOpen: (item: PlexItem) => void;
+  onPlay?: (item: PlexItem) => void;
   onRetry: () => void;
   onChangeServer: () => void;
   onBackdrop?: HomeBackdrop;
@@ -66,7 +67,14 @@ export const homeFocusable = (resource: Resource<HomeData>): boolean =>
   resource.status !== 'ready' ||
   resource.data.resume.length + resource.data.onDeck.length + resource.data.recent.length > 0;
 
-export function HomeContentView({ resource, onOpen, onRetry, onChangeServer, onBackdrop }: HomeContentViewProps) {
+export function HomeContentView({
+  resource,
+  onOpen,
+  onPlay,
+  onRetry,
+  onChangeServer,
+  onBackdrop,
+}: HomeContentViewProps) {
   const startedLoading = useRef(resource.status === 'loading');
   if (resource.status === 'loading') return <SkeletonHome />;
   if (resource.status === 'error') {
@@ -84,7 +92,7 @@ export function HomeContentView({ resource, onOpen, onRetry, onChangeServer, onB
   }
   return (
     <FadeIn animate={startedLoading.current}>
-      <HomeRows data={resource.data} onOpen={onOpen} onBackdrop={onBackdrop} />
+      <HomeRows data={resource.data} onOpen={onOpen} onPlay={onPlay} onBackdrop={onBackdrop} />
     </FadeIn>
   );
 }
@@ -92,10 +100,11 @@ export function HomeContentView({ resource, onOpen, onRetry, onChangeServer, onB
 interface HomeRowsProps {
   data: HomeData;
   onOpen: (item: PlexItem) => void;
+  onPlay?: (item: PlexItem) => void;
   onBackdrop?: HomeBackdrop;
 }
 
-function HomeRows({ data, onOpen, onBackdrop }: HomeRowsProps) {
+function HomeRows({ data, onOpen, onPlay, onBackdrop }: HomeRowsProps) {
   const { resume, onDeck, recent } = data;
   const { reduced } = useMotionPreference();
   const { target, raised, onFocusCard } = useHomeHero(data);
@@ -142,7 +151,9 @@ function HomeRows({ data, onOpen, onBackdrop }: HomeRowsProps) {
           title={copy.rows.resume}
           items={resume}
           variant="resume"
-          onSelect={onOpen}
+          onSelect={onPlay ?? onOpen}
+          onLongSelect={onPlay && onOpen}
+          count={onPlay && copy.holdHint}
           onFocusItem={focusResume}
           defaultFocus={firstFilled === 'resume'}
           testID="row-resume"
@@ -160,7 +171,9 @@ function HomeRows({ data, onOpen, onBackdrop }: HomeRowsProps) {
           title={copy.rows.onDeck}
           items={onDeck}
           variant="landscape"
-          onSelect={onOpen}
+          onSelect={onPlay ?? onOpen}
+          onLongSelect={onPlay && onOpen}
+          count={onPlay && firstFilled === 'onDeck' ? copy.holdHint : undefined}
           onFocusItem={focusOnDeck}
           defaultFocus={firstFilled === 'onDeck'}
           testID="row-on-deck"
@@ -198,6 +211,7 @@ function HomeRows({ data, onOpen, onBackdrop }: HomeRowsProps) {
 
 interface HomeContentProps {
   onOpen: (item: PlexItem) => void;
+  onPlay?: (item: PlexItem) => void;
   onChangeServer: () => void;
   onFocusable?: (focusable: boolean) => void;
   onBackdrop?: HomeBackdrop;
@@ -206,6 +220,7 @@ interface HomeContentProps {
 
 export default function HomeContent({
   onOpen,
+  onPlay,
   onChangeServer,
   onFocusable,
   onBackdrop,
@@ -213,7 +228,10 @@ export default function HomeContent({
 }: HomeContentProps) {
   const load = useCallback(async (api: PlexServerApi) => {
     await whenStopsSettled();
-    return loadHome(api);
+    const forget = settledProgress();
+    const data = await loadHome(api);
+    forget();
+    return data;
   }, []);
   const revalidate = useRevalidateOnFocus(isFocused);
   const { resource, retry } = useServerResource(load, revalidate);
@@ -223,6 +241,7 @@ export default function HomeContent({
     <HomeContentView
       resource={resource}
       onOpen={onOpen}
+      onPlay={onPlay}
       onRetry={retry}
       onChangeServer={onChangeServer}
       onBackdrop={onBackdrop}

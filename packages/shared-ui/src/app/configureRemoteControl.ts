@@ -1,6 +1,7 @@
 import { Directions, SpatialNavigation } from 'react-tv-space-navigation';
 import { SupportedKeys } from './remote-control/SupportedKeys';
 import RemoteControlManager from './remote-control/RemoteControlManager';
+import { pressOk } from '../utils/okHold';
 
 const mapping: { [key in SupportedKeys]?: Directions | null } = {
   [SupportedKeys.Right]: Directions.RIGHT,
@@ -24,7 +25,9 @@ export function configureRemoteControl(): void {
     remoteControlSubscriber: (callback) =>
       RemoteControlManager.addNavigationListener((keyEvent: SupportedKeys) => {
         const direction = mapping[keyEvent];
-        if (direction !== undefined) callback(direction);
+        if (direction === undefined) return;
+        if (keyEvent === SupportedKeys.Enter) pressOk(() => callback(direction));
+        else callback(direction);
       }),
     remoteControlUnsubscriber: (remoteControlListener) => {
       RemoteControlManager.removeNavigationListener(remoteControlListener);

@@ -9,8 +9,10 @@ import LibrarySheet, { type BrowseColumn } from '../components/LibrarySheet';
 import SheetPresence from '../components/SheetPresence';
 import TopBar, { type Tab, type TopBarHandle } from '../components/TopBar';
 import { useBackAction } from '../hooks/useBackAction';
+import { playParams } from '../navigation/playParams';
 import type { RootStackParamList } from '../navigation/types';
 import { NO_FILTERS, type LibraryFilters, type WatchedFilter } from '../plex/libraryFilters';
+import { progressOf, withProgress } from '../plex/playbackProgress';
 import { usePlex } from '../plex/PlexProvider';
 import { useGenres } from '../plex/useGenres';
 import { colors } from '../theme';
@@ -125,6 +127,17 @@ export default function HomeScreen() {
     [navigation],
   );
 
+  const play = useCallback(
+    (item: PlexItem) => {
+      if (item.type !== 'movie' && item.type !== 'episode') {
+        open(item);
+        return;
+      }
+      navigation.navigate('Player', playParams(withProgress(item, progressOf(item.ratingKey)), false));
+    },
+    [navigation, open],
+  );
+
   const [searchValue, setSearchValue] = useState('');
   const [searchWatched, setSearchWatched] = useState<WatchedFilter>('all');
   const searchControl = useRef<SearchHandle>(null);
@@ -174,6 +187,7 @@ export default function HomeScreen() {
         {tab === 'home' && (
           <HomeContent
             onOpen={open}
+            onPlay={play}
             onChangeServer={onSignOut}
             onFocusable={onFocusable}
             onBackdrop={onBackdrop}
