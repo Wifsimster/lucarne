@@ -156,7 +156,7 @@ Textes affichés : `shared-ui/src/copy.ts`, repris de la micro-copie d'`identite
 - Aperçus web : `?apercu=fiche-serie` et `?apercu=fiche-serie-pire` (une saison, 40 épisodes, titres longs, un épisode sans image). Captures dans `docs/captures/fiche-serie/`.
 - Fiche d’épisode : même composant que la fiche film (`FilmDetail`, `DetailView` y envoie `movie` et `episode`). Fond : `art` de l’épisode, sinon `grandparentArt`, sinon la vignette. Sur-titre « Série · Saison 1 · Épisode 1 », pas de bouton Revenir (Retour ramène à la fiche série, focus sur l’épisode). Aperçus `?apercu=fiche-episode` et `?apercu=fiche-episode-pire`, captures dans `docs/captures/fiche-episode/`.
 
-- Marquer vu ou non vu (fiche d'épisode seulement, `episode-watched`) : `PlexServerApi.setWatched` envoie `PUT /:/scrobble` ou `/:/unscrobble` (`identifier=com.plexapp.plugins.library`, `key`), puis vide les caches des fiches et des saisons. La fiche ne change qu'après la réponse (`withWatched` : vu ou non vu, sans reprise, comme Plex) et le focus reste sur le bouton ; un refus s'affiche au-dessus des boutons. La requête passe par `trackStop`, donc la fiche série et l'accueil l'attendent avant de se relire. Le bouton est opaque : l'image n'est presque plus voilée à cet endroit. Pas essayé sur un serveur réel. Tests : `MarquerVu-test.tsx`.
+- Marquer vu ou non vu (fiches film et épisode, `film-watched` et `episode-watched`) : `PlexServerApi.setWatched` envoie `PUT /:/scrobble` ou `/:/unscrobble` (`identifier=com.plexapp.plugins.library`, `key`), puis vide les caches des fiches et des saisons. L'écran change avant la réponse (voir « Interface optimiste »). Le bouton est opaque : l'image n'est presque plus voilée à cet endroit. Tests : `MarquerVu-test.tsx`.
 
 ## Chaînes vidéo (YouTube)
 
@@ -170,6 +170,14 @@ Textes affichés : `shared-ui/src/copy.ts`, repris de la micro-copie d'`identite
 - Tests : `LectureDirecte-test.tsx`, `FicheSerie-test.tsx` (aides `tapOk` et `holdOk`). Appui long pas essayé sur un appareil.
 
 - Saison et série entières (fiche série, `season-watched` et `show-watched`) : même requête avec la clé de la saison affichée ou de la série, puis relecture de la fiche, que la requête ait réussi ou non. La saison marquée reste affichée. La série demande un second appui, annulé en quittant le bouton. Pas de bouton de saison quand il n'y en a qu'une. Tests : `MarquerSerie-test.tsx`. Pas essayé sur un serveur réel.
+
+## Interface optimiste
+
+- `plex/watchMarks.ts` : `markWatched` pose une marque locale, visible tout de suite sur tous les écrans, puis envoie les requêtes une par une, dans l'ordre des appuis. Un refus retire la marque et la fiche affiche `markFailed`. `currentItem` applique à un élément les marques (la sienne, celles de sa saison ou de sa série, et le compte des épisodes vus) puis la position locale du lecteur ; à partir de 90 % (`WATCHED_RATIO`), il est montré comme vu. Le geste le plus récent gagne.
+- `withStamps` (dans `PlexProvider`) note quand chaque réponse a été demandée : une marque ne s'applique pas à une réponse demandée après son enregistrement, le serveur fait alors foi. Une copie d'élément perd cette note : la reporter avec `copyStamp`, et appeler `currentItem` au rendu, jamais avant de stocker.
+- `plex/knownItems.ts` : la fiche s'ouvre avec l'élément de la carte, sans squelette, et Lire marche avant la fin du chargement. Sur une série, l'appui est retenu jusqu'à ce que l'épisode à reprendre soit trouvé.
+- Une pastille de saison qui garde le focus `SEASON_PREVIEW_MS` (250 ms) charge ses épisodes d'avance.
+- Tests : `Optimiste-test.tsx`. Pas essayé sur un serveur réel ni sur un appareil.
 
 ## Prochain épisode
 

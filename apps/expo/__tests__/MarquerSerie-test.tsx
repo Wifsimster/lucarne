@@ -3,6 +3,8 @@ import { render, screen, waitFor } from '@testing-library/react-native';
 import { parseItem, type PlexItem } from '@lucarne/plex';
 import { copy } from '@lucarne/shared-ui/src/copy';
 import { progressOf, rememberProgress, resetProgress } from '@lucarne/shared-ui/src/plex/playbackProgress';
+import { resetKnownItems } from '@lucarne/shared-ui/src/plex/knownItems';
+import { resetWatchMarks } from '@lucarne/shared-ui/src/plex/watchMarks';
 import DetailScreen from '@lucarne/shared-ui/src/screens/DetailScreen';
 import { expectFocused, pressSettled, SupportedKeys } from '../test-support/remote';
 
@@ -49,12 +51,21 @@ const open = async (count = 2) => {
   mockApi.children.mockImplementation(async (key: string) =>
     key === 'serie'
       ? numbers.map((index) =>
-          make({ ratingKey: `s${index}`, type: 'season', index, leafCount: EPISODES, viewedLeafCount: seen[index] }),
+          make({
+            ratingKey: `s${index}`,
+            type: 'season',
+            parentRatingKey: 'serie',
+            index,
+            leafCount: EPISODES,
+            viewedLeafCount: seen[index],
+          }),
         )
       : [1, 2].map((index) =>
           make({
             ratingKey: `${key}e${index}`,
             type: 'episode',
+            parentRatingKey: key,
+            grandparentRatingKey: 'serie',
             index,
             parentIndex: Number(key.slice(1)),
             viewCount: seen[Number(key.slice(1))] > 0 ? 1 : 0,
@@ -72,6 +83,8 @@ const selected = (n: number) => screen.getByTestId(`season-${n}`).props.accessib
 beforeEach(() => {
   jest.clearAllMocks();
   resetProgress();
+  resetWatchMarks();
+  resetKnownItems();
 });
 
 describe('marquer une saison ou une série', () => {

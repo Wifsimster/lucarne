@@ -56,8 +56,9 @@ export default function EpisodeRail({
   }, [initialIndex]);
 
   useEffect(() => {
-    if (initialIndex > 0) list.current?.scrollToOffset({ offset: initialIndex * step, animated: false });
-  }, [initialIndex, step]);
+    if (initialIndex > 0 && isEntering())
+      list.current?.scrollToOffset({ offset: initialIndex * step, animated: false });
+  }, [initialIndex, step, isEntering]);
 
   const focusIndex = useCallback(
     (index: number, item: PlexItem) => {

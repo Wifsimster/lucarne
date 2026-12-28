@@ -1,4 +1,5 @@
 import React, {
+  useMemo,
   useCallback,
   useEffect,
   useRef,
@@ -33,6 +34,7 @@ import { filtersActive, serverFilter, WATCHED_FILTERS, type LibraryFilters } fro
 import { isPlaceholder } from '../plex/placeholder';
 import { logMove } from '../utils/navLog';
 import { useLibrary, type LibraryState } from '../plex/useLibrary';
+import { currentItems, useWatchMarks } from '../plex/watchMarks';
 import { card, colors, layout, motion, space, textStyle, typeScale, ux } from '../theme';
 import { useScrollDuration } from '../utils/scrollMotion';
 
@@ -375,11 +377,17 @@ export default function LibraryContent({
     opened.current = null;
   }, [isFocused, refreshItem]);
   const focusable = libraryFocusable(state, active);
+  const marks = useWatchMarks();
+  const shown = useMemo<LibraryState>(
+    () => (state.status === 'ready' ? { ...state, items: currentItems(state.items) } : state),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [state, marks, isFocused],
+  );
   useEffect(() => onFocusable?.(focusable), [onFocusable, focusable]);
   return (
     <LibraryContentView
       kind={kind}
-      state={state}
+      state={shown}
       onOpen={open}
       onLoadMore={loadMore}
       onRetry={retry}

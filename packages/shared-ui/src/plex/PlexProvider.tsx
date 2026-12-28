@@ -18,10 +18,12 @@ import {
 } from '@lucarne/plex';
 import { createBadgeLoader, type BadgeLoader } from './badgeLoader';
 import { defaultDevice } from './device';
+import { resetKnownItems } from './knownItems';
 import { isPlaybackActive } from './playbackActivity';
 import { RECENT_SEARCHES_KEY } from './recentSearches';
 import { clearSeriesTracks } from './seriesTracks';
 import { storage as defaultStorage } from './storage';
+import { resetWatchMarks, withStamps } from './watchMarks';
 import { loadPlaybackCaps } from '../utils/playbackCaps';
 
 export type PlexStatus = 'loading' | 'out' | 'in';
@@ -174,6 +176,8 @@ export function PlexProvider({
     await clearSession(storage);
     await storage.removeItem(RECENT_SEARCHES_KEY).catch(() => undefined);
     await clearSeriesTracks(storage);
+    resetWatchMarks();
+    resetKnownItems();
     setSession(null);
     setProbed(false);
     setReachable(true);
@@ -199,16 +203,18 @@ export function PlexProvider({
   const api = useMemo(
     () =>
       clientId && session
-        ? createPlexServerApi({
-            fetch: fetchImpl,
-            device: plexDevice,
-            clientId,
-            target: {
-              uri: session.server.uri,
-              token: session.server.accessToken,
-              connection: session.server.connection,
-            },
-          })
+        ? withStamps(
+            createPlexServerApi({
+              fetch: fetchImpl,
+              device: plexDevice,
+              clientId,
+              target: {
+                uri: session.server.uri,
+                token: session.server.accessToken,
+                connection: session.server.connection,
+              },
+            }),
+          )
         : null,
     [clientId, session, fetchImpl, plexDevice],
   );

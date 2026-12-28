@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import {
   DefaultFocus,
@@ -52,7 +52,9 @@ interface SeriesViewProps {
   seasonKey: string | null;
   episodes: Resource<PlexItem[]>;
   resume?: PlexItem | null;
+  pending?: boolean;
   onSeason: (ratingKey: string) => void;
+  onSeasonFocus?: (ratingKey: string) => void;
   onEpisode: (item: PlexItem) => void;
   onBack: () => void;
   onRetryEpisodes: () => void;
@@ -67,11 +69,12 @@ interface SeasonChipsProps {
   seasons: readonly PlexItem[];
   seasonKey: string | null;
   onSeason: (ratingKey: string) => void;
+  onFocusSeason?: (ratingKey: string) => void;
   onEnter: () => boolean;
   nodes: React.MutableRefObject<Map<string, SpatialNavigationNodeRef | null>>;
 }
 
-function SeasonChips({ seasons, seasonKey, onSeason, onEnter, nodes }: SeasonChipsProps) {
+function SeasonChips({ seasons, seasonKey, onSeason, onFocusSeason, onEnter, nodes }: SeasonChipsProps) {
   const scroller = useRef<ScrollView>(null);
   const labels = useMemo(() => seasons.map((season) => copy.detail.season(season.index ?? 0)), [seasons]);
   const reveal = useCallback(
@@ -81,9 +84,10 @@ function SeasonChips({ seasons, seasonKey, onSeason, onEnter, nodes }: SeasonChi
         void Promise.resolve().then(() => redirect.focus());
         return;
       }
+      onFocusSeason?.(ratingKey);
       scroller.current?.scrollTo({ x: ux(chipOffset(labels, index)), animated: true });
     },
-    [onEnter, seasonKey, nodes, labels],
+    [onEnter, onFocusSeason, seasonKey, nodes, labels],
   );
   return (
     <ScrollView
@@ -120,7 +124,9 @@ export default function SeriesView({
   seasonKey,
   episodes,
   resume = null,
+  pending = false,
   onSeason,
+  onSeasonFocus,
   onEpisode,
   onBack,
   onRetryEpisodes,
@@ -185,7 +191,9 @@ export default function SeriesView({
   const resuming = resume !== null && (resume.viewOffset ?? 0) > 0;
   const primaryText =
     resume === null
-      ? null
+      ? pending
+        ? copy.detail.play
+        : null
       : resuming
         ? resumeLabel
           ? copy.detail.resumeEpisode(resumeLabel)
@@ -193,9 +201,16 @@ export default function SeriesView({
         : resumeLabel
           ? copy.detail.playEpisode(resumeLabel)
           : copy.detail.play;
+  const queued = useRef(false);
   const playResume = useCallback(() => {
     if (resume) onPlay?.(resume, !resuming);
-  }, [resume, resuming, onPlay]);
+    else queued.current = pending;
+  }, [resume, resuming, pending, onPlay]);
+  useEffect(() => {
+    if (pending) return;
+    if (queued.current && isActive) playResume();
+    queued.current = false;
+  }, [pending, isActive, playResume]);
   const playFromStart = useCallback(() => {
     if (resume) onPlay?.(resume, true);
   }, [resume, onPlay]);
@@ -220,6 +235,7 @@ export default function SeriesView({
   const noSeason = seasons.length === 0;
 
   const body = useMemo(() => {
+    if (pending) return <View style={styles.railBox} testID="episodes-loading" />;
     if (noSeason) {
       return (
         <View style={styles.railBox}>
@@ -261,6 +277,7 @@ export default function SeriesView({
       />
     );
   }, [
+    pending,
     noSeason,
     episodes,
     seasonKey,
@@ -380,6 +397,7 @@ export default function SeriesView({
                     seasons={seasons}
                     seasonKey={seasonKey}
                     onSeason={onSeason}
+                    onFocusSeason={onSeasonFocus}
                     onEnter={enterChips}
                     nodes={nodes}
                   />

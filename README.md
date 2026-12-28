@@ -17,6 +17,7 @@ The official Plex app on Vega OS felt slow, with laggy navigation and a sluggish
 - Audio and subtitle selection, remembered for each series.
 - Resume where you stopped, chapter marks in the progress bar, fast forward and rewind.
 - Skip intro and credits, next episode.
+- Mark a movie, an episode, a season or a whole series as watched or unwatched.
 - Release date of the next episode, for series Plex has a schedule for.
 - Settings for credits skipping, autoplay, maximum quality, seek step, reduced motion and high contrast.
 - Updates: on Android TV, Lucarne downloads new releases, checks their SHA-256 and installs them itself. On Vega OS it only tells you when one is out.

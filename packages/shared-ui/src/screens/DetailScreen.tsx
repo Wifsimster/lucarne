@@ -24,20 +24,16 @@ import { backdropPath, resumeIndex } from '../format';
 import type { RootStackParamList } from '../navigation/types';
 import { useNextRelease } from '../hooks/useNextRelease';
 import { usePlex } from '../plex/PlexProvider';
-import {
-  forgetProgress,
-  progressOf,
-  settledProgress,
-  trackStop,
-  whenStopsSettled,
-  withProgress,
-} from '../plex/playbackProgress';
-import { withWatched } from '../plex/watched';
+import { forgetProgress, settledProgress, whenStopsSettled } from '../plex/playbackProgress';
+import { currentItem, currentItems, markWatched, useWatchMarks } from '../plex/watchMarks';
+import { knownItem, rememberItem } from '../plex/knownItems';
 import { useRevalidateOnFocus, useServerResource, type Resource } from '../plex/useServerResource';
 import { playParams } from '../navigation/playParams';
 import FilmView, { FILM_BLOCK_BOTTOM } from './FilmDetail';
 import SeriesView from './SeriesDetail';
 import { colors, layout, ux } from '../theme';
+
+const SEASON_PREVIEW_MS = 250;
 
 export interface DetailData {
   item: PlexItem;
@@ -74,6 +70,8 @@ interface DetailViewProps {
   seasonKey: string | null;
   episodes: Resource<PlexItem[]>;
   onSeason: (ratingKey: string) => void;
+  onSeasonFocus?: (ratingKey: string) => void;
+  pending?: boolean;
   onEpisode: (item: PlexItem) => void;
   onBack: () => void;
   onRetryEpisodes: () => void;
@@ -142,24 +140,27 @@ export default function DetailScreen() {
   }, [ratingKey]);
 
   const loaded = resource.status === 'ready' ? resource.data : null;
-  const [, setForgotten] = useState<number>(0);
-  const [mark, setMark] = useState<{ watched: boolean; revalidate: number } | null>(null);
+  const [forgotten, setForgotten] = useState<number>(0);
   const [markNotice, setMarkNotice] = useState<string | null>(null);
-  const markingRef = useRef(false);
-  const marked = mark?.watched ?? null;
-  const pending = progressOf(ratingKey);
-  const resumeKey = loaded?.resume?.ratingKey ?? null;
-  const pendingResume = resumeKey ? progressOf(resumeKey) : null;
-  const data = useMemo(
-    () =>
-      loaded
-        ? {
-            ...loaded,
-            item: withProgress(withWatched(loaded.item, marked), pending),
-            resume: loaded.resume && withProgress(loaded.resume, pendingResume),
-          }
-        : null,
-    [loaded, marked, pending, pendingResume],
+  const marks = useWatchMarks();
+  const loading = resource.status === 'loading';
+  const data = useMemo<DetailData | null>(
+    () => {
+      if (loading) {
+        const known = knownItem(ratingKey);
+        return known && { item: currentItem(known), seasons: [], resume: null, seasonKey: null, episodes: null };
+      }
+      if (!loaded) return null;
+      const episodes = loaded.episodes && currentItems(loaded.episodes);
+      return {
+        ...loaded,
+        item: currentItem(loaded.item),
+        seasons: currentItems(loaded.seasons),
+        resume: episodes ? (episodes[resumeIndex(episodes)] ?? null) : loaded.resume && currentItem(loaded.resume),
+      };
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [loading, loaded, ratingKey, marks, forgotten, isFocused],
   );
   const staleRef = useRef({ revalidate, loaded });
   if (staleRef.current.revalidate !== revalidate) staleRef.current = { revalidate, loaded };
@@ -167,10 +168,9 @@ export default function DetailScreen() {
     if (loaded && revalidate > 0 && loaded !== staleRef.current.loaded) {
       settledProgress()();
       setForgotten((value) => value + 1);
-      setMark((current) => (current && current.revalidate === revalidate ? current : null));
     }
   }, [loaded, revalidate]);
-  const detailItem = data?.item ?? null;
+  const detailItem = loaded ? (data?.item ?? null) : null;
   const release = useNextRelease(detailItem);
   const resumeEpisode = data?.resume ?? null;
   useEffect(() => {
@@ -220,49 +220,26 @@ export default function DetailScreen() {
     },
     [tracks, choice, api, detailItem],
   );
-  const markWatched = useCallback(
+  const seasonKey = chosen ?? loaded?.seasonKey ?? null;
+  const mark = useCallback(
     (item: PlexItem, watched: boolean) => {
-      if (!api || markingRef.current) return;
-      markingRef.current = true;
+      if (!api) return;
       setMarkNotice(null);
-      const request = api.setWatched(item.ratingKey, watched);
-      trackStop(request);
-      request
-        .then(
-          () => {
-            forgetProgress(item.ratingKey);
-            setMark({ watched, revalidate });
-          },
-          () => setMarkNotice(copy.detail.markFailed),
-        )
-        .finally(() => {
-          markingRef.current = false;
-        });
+      if (item.type === 'show' || item.type === 'season') setChosen(seasonKey);
+      markWatched(api, item, watched).then(
+        () => {
+          forgetProgress(item.ratingKey);
+          if (item.type === 'show' || item.type === 'season') setGroupMarks((value) => value + 1);
+        },
+        () => setMarkNotice(copy.detail.markFailed),
+      );
     },
-    [api, revalidate],
+    [api, seasonKey],
   );
-  const markGroup = useCallback(
-    (item: PlexItem, watched: boolean) => {
-      if (!api || markingRef.current) return;
-      markingRef.current = true;
-      setMarkNotice(null);
-      if (item.type === 'season') setChosen(item.ratingKey);
-      const request = api.setWatched(item.ratingKey, watched);
-      trackStop(request);
-      request
-        .catch(() => setMarkNotice(copy.detail.markFailed))
-        .finally(() => {
-          markingRef.current = false;
-          setGroupMarks((value) => value + 1);
-        });
-    },
-    [api],
-  );
-  const seasonKey = chosen ?? (data ? firstSeasonKey(data.seasons) : null);
   const channelRef = useRef(false);
-  channelRef.current = data !== null && isChannel(data.item, data.seasons);
+  channelRef.current = loaded !== null && isChannel(loaded.item, loaded.seasons);
   const preloadedRef = useRef<PlexItem[] | null>(null);
-  preloadedRef.current = data && data.seasonKey === seasonKey ? data.episodes : null;
+  preloadedRef.current = loaded && loaded.seasonKey === seasonKey ? loaded.episodes : null;
   const loadEpisodes = useCallback(
     async (api: PlexServerApi) => {
       if (!seasonKey) return [];
@@ -273,24 +250,45 @@ export default function DetailScreen() {
     },
     [seasonKey, revalidate],
   );
-  const { resource: episodes, retry: retryEpisodes } = useServerResource(loadEpisodes, revalidate);
+  const { resource: listed, retry: retryEpisodes } = useServerResource(loadEpisodes, revalidate);
+  const episodes = useMemo<Resource<PlexItem[]>>(
+    () => (listed.status === 'ready' ? { status: 'ready', data: currentItems(listed.data) } : listed),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [listed, marks, forgotten, isFocused],
+  );
+  const preview = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (preview.current !== null) clearTimeout(preview.current);
+    },
+    [],
+  );
+  const previewSeason = useCallback(
+    (key: string) => {
+      if (preview.current !== null) clearTimeout(preview.current);
+      preview.current = setTimeout(() => void api?.children(key).catch(() => undefined), SEASON_PREVIEW_MS);
+    },
+    [api],
+  );
 
   const goBack = useCallback(() => {
     if (navigation.canGoBack()) navigation.goBack();
   }, [navigation]);
 
   const openEpisode = useCallback(
-    (episode: PlexItem) => navigation.push('Detail', { ratingKey: episode.ratingKey }),
+    (episode: PlexItem) => {
+      rememberItem(episode);
+      navigation.push('Detail', { ratingKey: episode.ratingKey });
+    },
     [navigation],
   );
 
   const play = useCallback(
-    (item: PlexItem, fromStart: boolean) =>
-      navigation.navigate('Player', playParams(withProgress(item, progressOf(item.ratingKey)), fromStart)),
+    (item: PlexItem, fromStart: boolean) => navigation.navigate('Player', playParams(currentItem(item), fromStart)),
     [navigation],
   );
 
-  if (resource.status === 'loading') {
+  if (loading && !data) {
     return (
       <SpatialNavigationRoot isActive={isFocused}>
         <View style={styles.screen} testID="detail-loading">
@@ -335,13 +333,15 @@ export default function DetailScreen() {
           resume={data.resume}
           seasonKey={seasonKey}
           episodes={seasonKey ? episodes : { status: 'ready', data: [] }}
+          pending={loading}
           onSeason={setChosen}
+          onSeasonFocus={previewSeason}
           onEpisode={openEpisode}
           onBack={goBack}
           onRetryEpisodes={retryEpisodes}
           onPlay={play}
           onTracks={tracks ? openTracks : undefined}
-          onWatched={data.item.type === 'show' ? markGroup : markWatched}
+          onWatched={mark}
           notice={markNotice}
           isActive={isFocused && !sheetOpen}
           release={release}

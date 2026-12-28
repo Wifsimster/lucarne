@@ -1,8 +1,10 @@
 import React from 'react';
 import { act, render, screen } from '@testing-library/react-native';
-import { parseItem, type PlexItem } from '@lucarne/plex';
+import { parseItem, type PlexItem, type PlexServerApi } from '@lucarne/plex';
 import { copy } from '@lucarne/shared-ui/src/copy';
 import { progressOf, rememberProgress, resetProgress } from '@lucarne/shared-ui/src/plex/playbackProgress';
+import { resetKnownItems } from '@lucarne/shared-ui/src/plex/knownItems';
+import { resetWatchMarks, withStamps } from '@lucarne/shared-ui/src/plex/watchMarks';
 import DetailScreen from '@lucarne/shared-ui/src/screens/DetailScreen';
 import { expectFocused, press, pressSettled, SupportedKeys } from '../test-support/remote';
 
@@ -12,6 +14,7 @@ const mockApi = {
   nextEpisode: jest.fn(async () => null),
   setWatched: jest.fn(),
 };
+let mockServer: PlexServerApi;
 let mockFocused = true;
 
 jest.mock('@react-navigation/native', () => ({
@@ -23,7 +26,7 @@ jest.mock('@react-navigation/native', () => ({
 jest.mock('@lucarne/shared-ui/src/plex/PlexProvider', () => ({
   ...jest.requireActual('@lucarne/shared-ui/src/plex/PlexProvider'),
   usePlex: () => ({
-    api: mockApi,
+    api: mockServer,
     reachable: true,
     refresh: jest.fn(async () => undefined),
     signOut: jest.fn(),
@@ -54,7 +57,10 @@ async function open(extra: object) {
 beforeEach(() => {
   jest.clearAllMocks();
   resetProgress();
+  resetWatchMarks();
+  resetKnownItems();
   mockFocused = true;
+  mockServer = withStamps(mockApi as unknown as PlexServerApi);
   mockApi.setWatched.mockResolvedValue(undefined);
 });
 
@@ -96,16 +102,18 @@ describe('marquer un épisode vu ou non vu', () => {
     expectFocused(markUnwatched);
   });
 
-  it('un second appui pendant l’envoi ne part pas', async () => {
+  it('un second appui pendant l’envoi inverse le choix, envoyé après le premier', async () => {
     let finish: () => void = () => undefined;
     mockApi.setWatched.mockReturnValue(new Promise<void>((resolve) => (finish = resolve)));
     await open({});
     press(SupportedKeys.Right);
     await pressSettled(SupportedKeys.Enter);
     await pressSettled(SupportedKeys.Enter);
+    expectFocused(markWatched);
     expect(mockApi.setWatched).toHaveBeenCalledTimes(1);
     await act(async () => finish());
-    expectFocused(markUnwatched);
+    expect(mockApi.setWatched).toHaveBeenLastCalledWith('42', false);
+    expectFocused(markWatched);
   });
 
   it('au retour sur la fiche, l’état du serveur remplace le marquage', async () => {
@@ -120,8 +128,12 @@ describe('marquer un épisode vu ou non vu', () => {
     expect(await screen.findByText(markWatched)).toBeTruthy();
   });
 
-  it('un film garde ses boutons', async () => {
+  it('un film a le même bouton', async () => {
     await open({ type: 'movie' });
-    expect(screen.queryByTestId('episode-watched')).toBeNull();
+    await pressSettled(SupportedKeys.Right);
+    expectFocused(markWatched);
+    await pressSettled(SupportedKeys.Enter);
+    expect(mockApi.setWatched).toHaveBeenLastCalledWith('42', true);
+    expectFocused(markUnwatched);
   });
 });

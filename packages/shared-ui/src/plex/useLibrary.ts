@@ -12,6 +12,7 @@ import {
 import { extendTo, missingPages, withPage, withWatchState } from './libraryPages';
 import { whenStopsSettled } from './playbackProgress';
 import { usePlex } from './PlexProvider';
+import { copyStamp } from './watchMarks';
 
 export type LibraryState =
   | { status: 'loading' }
@@ -170,6 +171,10 @@ export function useLibrary(kind: PlexLibraryKind, filter?: LibraryFilter): Libra
           setState((previous) => {
             if (previous.status !== 'ready') return previous;
             const items = withWatchState(previous.items, fresh);
+            copyStamp(
+              fresh,
+              items.find((item) => item.ratingKey === fresh.ratingKey),
+            );
             return items === previous.items ? previous : { ...previous, items };
           });
         })

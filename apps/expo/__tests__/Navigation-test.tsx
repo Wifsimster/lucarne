@@ -512,9 +512,11 @@ describe('fiches', () => {
     await press(SupportedKeys.Right);
     expect(buttonFocused('Audio et sous-titres')).toBe(true);
     await press(SupportedKeys.Right);
-    expect(buttonFocused('Audio et sous-titres')).toBe(true);
+    expect(buttonFocused('Marquer comme vu')).toBe(true);
+    await press(SupportedKeys.Right);
+    expect(buttonFocused('Marquer comme vu')).toBe(true);
     await press(SupportedKeys.Down);
-    expect(buttonFocused('Audio et sous-titres')).toBe(true);
+    expect(buttonFocused('Marquer comme vu')).toBe(true);
 
     await press(SupportedKeys.Back);
     await waitFor(() => expect(screen.queryByTestId('detail-screen')).toBeNull());
