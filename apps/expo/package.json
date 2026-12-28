@@ -1,7 +1,7 @@
 {
   "name": "@lucarne/expo",
   "main": "node_modules/expo/AppEntry.js",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "private": true,
   "scripts": {
     "start": "EXPO_TV=1 expo start",
